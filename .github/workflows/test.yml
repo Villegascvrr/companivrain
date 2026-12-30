@@ -20,7 +20,7 @@ jobs:
           if git rev-parse -q --verify HEAD^ >/dev/null && git diff --quiet HEAD^ HEAD -- .claude .agents .codex .cursor scripts tests blank .github CLAUDE.md AGENTS.md engine.json; then
             echo "The engine is the one of the last save"
           else
-            python3 -m unittest discover -s tests -v
+            python3 tests/all.py
           fi
   web:
     runs-on: ubuntu-latest

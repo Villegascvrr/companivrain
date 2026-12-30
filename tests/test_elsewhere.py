@@ -97,6 +97,16 @@ class Elsewhere(Team):
                 with self.subTest(tool=tool, goes=given):
                     self.assertEqual("", self.does(tool, name, given))
 
+    @unittest.skipIf(os.name == "nt", "a link needs permission on Windows")
+    def test_a_folder_with_two_names_keeps_its_keys(self):
+        link = os.path.join(self.tmp, "link")
+        os.symlink(self.ana, link)
+        for tool in TOOLS:
+            for path in (os.path.join(link, ".env"), os.path.join(self.ana, ".env")):
+                with self.subTest(tool=tool, path=path):
+                    self.assertTrue(self.does(tool, "Read", {"file_path": path}))
+            self.assertEqual("", self.does(tool, "Read", {"file_path": os.path.join(link, "STATE.md")}))
+
     MAIL = {"to": ["marta@example.org"], "subject": "Your quote", "body": "Hello Marta. Can you ring me on Tuesday?"}
     SEND = "mcp__gmail__send_message"
 

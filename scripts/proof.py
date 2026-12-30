@@ -17,6 +17,7 @@ import re
 import sys
 
 from common import COMPANIES, PEOPLE, ROOT, all_tables, documents, front_matter, plain, read, records, today, tokens
+from engine import name_here
 from outside import NOTE, flat, quoted as marked, warning
 
 CLAIMS, ANSWERS = "playbooks/claims.md", "playbooks/answers.md"  # what a person has cleared to be said outside
@@ -150,7 +151,7 @@ def outside(path, reader=(), only_names=False):
     out, wrong = [] if only_names else ["FIGURES"], False
     found = [] if only_names else figures(text)
     seen, loose = set(), []
-    hits = where_from(found, {os.path.relpath(os.path.abspath(path), ROOT).replace(os.sep, "/"), path})
+    hits = where_from(found, {name_here(path), path})
     elsewhere = {f[1]: h for f, h in zip(found, hits) if h}
     for (written, v, around, n), hit in zip(found, hits):
         hit = hit or (elsewhere.get(v) if v[0] > 12 else None)  # said twice in the text: one of the two has the words around it

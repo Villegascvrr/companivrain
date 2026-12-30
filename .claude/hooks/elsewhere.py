@@ -262,13 +262,20 @@ def forbidden(name, given):
     rules = settings()["permissions"]
     home = os.path.expanduser("~")
 
+    def real(p):
+        """A rule with the links of its folders followed. What comes after the first * is a pattern and not a name."""
+        fixed, star, rest = p.partition("*")
+        head, tail = os.path.split(fixed)
+        return os.path.join(os.path.realpath(head), tail) + star + rest
+
     def closed(path):
-        full = os.path.normpath(os.path.join(ROOT, os.path.expanduser(re.sub(r"^\$\{?HOME\}?(?=/)", "~", path)))).replace("\\", "/")
+        full = os.path.normpath(os.path.join(ROOT, os.path.expanduser(re.sub(r"^\$\{?HOME\}?(?=/)", "~", path))))
         for r in rules["deny"]:
             m = re.fullmatch(r"Read\((.+)\)", r)
             if m:
                 p = m[1].replace("~", home, 1) if m[1].startswith("~") else os.path.join(ROOT, m[1])
-                if fnmatch.fnmatch(full, p.replace("\\", "/").replace("/**", "/*")):
+                # the same file has two names when a folder on the way is a link, as /var is on a Mac
+                if any(fnmatch.fnmatch(f.replace("\\", "/"), q.replace("\\", "/").replace("/**", "/*")) for f in (full, os.path.realpath(full)) for q in (p, real(p))):
                     return "%s keeps keys, and no work here needs to read it." % path
         return ""
 

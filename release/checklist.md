@@ -15,7 +15,7 @@ For whoever publishes it. The first part is done once, on GitHub, before the rep
 ## Each version
 
 - [ ] `VERSION` and the top of `CHANGELOG.md` say the same number.
-- [ ] `python3 -m unittest discover -s tests`, `python3 scripts/validate.py`, `python3 scripts/schema.py --check`, and in `web`, `npm ci`, `npm audit`, `npm test` and `npm run build`.
+- [ ] `python3 tests/all.py`, `python3 scripts/validate.py`, `python3 scripts/schema.py --check`, and in `web`, `npm ci`, `npm audit`, `npm test` and `npm run build`.
 - [ ] The numbers of `python3 tests/attacks/test_attacks.py page` are the ones of [SECURITY.md](../SECURITY.md). A test compares them.
 - [ ] **The actions in `.github/workflows`.** Each one goes by the hash of a version, with the version next to it. To change one, read the hash from its own repository, `git ls-remote --tags https://github.com/actions/checkout`, and never from another page.
 - [ ] `python3 release/record.py`, last, and commit what it writes.

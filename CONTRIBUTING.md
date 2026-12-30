@@ -8,7 +8,7 @@ First, what will not go in: a package that has to be installed to run the script
 
 ```bash
 git clone https://github.com/Villegascvrr/companivrain && cd companivrain
-python3 -m unittest discover -s tests           # the engine: git, Python 3.9 or newer, and nothing else
+python3 tests/all.py                            # the engine: git, Python 3.9 or newer, and nothing else
 cd web && npm install && npm test && npm run dev    # the app: Node 22.12 or newer
 ```
 

@@ -141,7 +141,7 @@ HeavyDeals, a company of two, has run on a private version of this since Septemb
 ## How it is tested
 
 ```bash
-python3 -m unittest discover -s tests    # the engine, with real git repositories
+python3 tests/all.py    # the engine, with real git repositories
 cd web && npm install && npm test        # the app, and that it agrees with the scripts
 ```
 

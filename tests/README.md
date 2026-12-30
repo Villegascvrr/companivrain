@@ -1,7 +1,7 @@
 # The tests of the engine
 
 ```bash
-python3 -m unittest discover -s tests                      # all of them, some minutes
+python3 tests/all.py                                       # all of them, some minutes
 python3 -m unittest discover -s tests -p "test_team.py"    # one file
 ```
 
@@ -22,6 +22,7 @@ Nothing to install. They make real git repositories in a temporary folder and ne
 | [`test_computers.py`](test_computers.py) [`test_odd.py`](test_odd.py) [`test_speed.py`](test_speed.py) | Windows, macOS and Excel, strange data, and how long a person waits |
 | [`test_skills.py`](test_skills.py) | The scripts that the selling skills use |
 | [`test_docs.py`](test_docs.py) [`test_words.py`](test_words.py) | That the documents tell the truth, and that no word of an older example is left |
+| [`all.py`](all.py) | Runs all the files at once, one in each core of the computer |
 | `skills/` | A question with a trap for each skill, and what a good answer has. Only in the repository of compani vrain, not in a brain |
 
 The `.json` files here are the cases that these tests and the ones of the app share, so that both give the same answer. The tests of the app are in `web/tests`.

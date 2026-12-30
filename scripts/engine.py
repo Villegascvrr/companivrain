@@ -46,10 +46,18 @@ def runs(path):
     return any(rules()[k].fullmatch(path) for k in ("engine", "yours", "anywhere"))
 
 
+def name_here(path):
+    """The name of a file from the folder of the brain. The links are followed on both sides, because /var on a Mac is one, and on Windows a file can be in another drive."""
+    full = os.path.realpath(path)
+    try:
+        return os.path.relpath(full, os.path.realpath(ROOT)).replace(os.sep, "/")
+    except ValueError:
+        return "../" + full.replace(os.sep, "/")
+
+
 def for_text(path):
     """Where a script may leave what it read. It runs without asking, so it does not write over what runs, here or in the home of the person, nor over any file outside this folder."""
-    full = os.path.realpath(path)
-    inside = os.path.relpath(full, os.path.realpath(ROOT)).replace(os.sep, "/")
+    full, inside = os.path.realpath(path), name_here(path)
     if not full.lower().endswith((".md", ".txt", ".csv", ".json")) or runs(inside if not inside.startswith("..") else os.path.basename(full)) or "/." in full.replace(os.sep, "/").replace(os.path.realpath(ROOT).replace(os.sep, "/"), "", 1):
         raise SystemExit("NOTHING WRITTEN. %s is not a place for text. Choose a .md, .txt, .csv or .json file that nothing runs, for example in notes/." % path)
     if inside.startswith("..") and os.path.lexists(path):
