@@ -6,7 +6,7 @@ import data from "./rules.json";
 
 type Rule = { id: string; group: string; rule: string; story: string; cost: string; how: string; where: string; file?: string };
 const rules = data as Rule[];
-const HOW: Record<string, string> = { hook: "Watched by a hook", check: "Checked by a script", script: "Built into a script", skill: "Part of a skill", habit: "A habit, nothing checks it" };
+export const HOW: Record<string, string> = { hook: "Watched by a hook", check: "Checked by a script", script: "Built into a script", skill: "Part of a skill", habit: "A habit, nothing checks it" };
 const FIRST: [string, string][] = [
   ["search-before-answering", "Look in the files before answering"],
   ["nothing-stays-in-the-chat", "Write it down before you close the conversation"],

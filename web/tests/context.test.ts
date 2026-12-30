@@ -247,6 +247,11 @@ test("the page and the README promise no plan, price or system that nobody has t
 
 test("the two warnings after the call are in the files that the page names", () => {
   for (const w of EXAMPLE.call.warnings) assert.ok(read(w.file).includes(w.quote), `${w.file} does not say: ${w.quote}`);
+  for (const r of EXAMPLE.ask.read) assert.ok(read(r.file).includes(r.quote), `${r.file} does not say: ${r.quote}`);
+  // the page of the customer and the pipeline of the front page say what that conversation leaves in the table
+  const { call } = EXAMPLE, wrote = sessions[0].steps.flatMap((s) => ("diffs" in s && s.diffs) || []).flatMap((d) => d.lines).find((l) => l.startsWith(`+${call.deal},`))!;
+  assert.ok(wrote.includes(`,${call.value},`) && wrote.includes(`,${call.date},`), wrote);
+  assert.ok(call.page[0][2].includes(call.value.toLocaleString("en-GB")) && call.page[0][1].includes((+rows("crm/deals.csv").find((d) => d.deal_id === call.deal)!.value_eur).toLocaleString("en-GB")));
 });
 
 test("every link of the page, the README and the guide goes somewhere", () => {

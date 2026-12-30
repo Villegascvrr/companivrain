@@ -13,7 +13,18 @@ export const EXAMPLE = {
       ["What was decided on prices", ["decisions.md", "playbooks/pricing.md"]],
       ["How many ribs Tom has on the hook", ["notes/2027-03-10-stock-and-lead-times.md"]],
     ] as [string, string[]][],
-    writes: ["The call", "Declan, who does the money", "Eight chuletones a week, €14,560", "A quote due on Thursday", "A question for Tom about storms"],
+    // The page of the customer: what it said that morning, and what the call leaves in it
+    page: [
+      ["The deal", "Six a week, €10,920", "Eight a week, €14,560"],
+      ["Next step", "Call Maeve about the quote, today", "A new quote for eight, on Thursday 18 March"],
+      ["Who decides", "Maeve, we think", "Maeve and her brother Declan, who does the money"],
+      ["Last contact", "WhatsApp, 10 March", "Call with Manolo, today"],
+      ["For Tom", "Nothing", "Does the box hold in a winter storm? For tomorrow"],
+    ] as [string, string, string][],
+    // the deal in the pipeline after it
+    value: 14560,
+    next: "Send a new quote for eight a week",
+    date: "2027-03-18",
     // What each file is, and the two things that the agent says before he writes the quote. The words come from the
     // conversation, and `quote` has to be in that file as it is. web/tests/context.test.ts looks.
     files: {
@@ -28,10 +39,18 @@ export const EXAMPLE = {
       { name: "We are two ribs short.", text: "Twelve arrive on 30 March, and with eight a week for her we need fourteen in all. A rib takes five weeks to age, so do not promise a date yet.", file: "notes/2027-03-10-stock-and-lead-times.md", quote: "Without Kerbrat we need the 12 that arrive on 30 March, all of them.", when: "Tom, on Friday, when it was six a week" },
       { name: "The storm has a story.", text: "One of our boxes was lost on the road on 5 January, because of a clip on the lid. Since then every box has buckled straps. Tell her, because she may know it already.", file: "decisions.md", quote: "Box 12 fell off the van on the way to Kilmorran in the storm of 5 January because the clip opened.", when: "Tom, on 11 January, about another customer" },
     ],
-    // names of the dots: the deal before and after, and what is too long to read
-    before: "Six a week",
-    after: "Eight a week",
-    names: [[/^meetings\//, "Visit, 27 January"], [/storm|Tom/i, "Question for Tom"], [/quote/i, "Quote due Thursday"]] as [RegExp, string][],
+  },
+  /** The same question with the folder and without it. Each `quote` has to be in its file as it is. */
+  ask: {
+    question: "Maeve is about to ring me. What did we offer her, and until when?",
+    without: "I don't have anything about Maeve. Who is she, which company is she from, and what did you send her?",
+    again: "Carrow Grill, in Ireland. Six a week, I think. The email was last week, let me look for it",
+    answer: "Six chuletones a week, 10,920 for the year. The quote went out on 9 March and it is good until 30 March. You were going to ring her today, after eleven.",
+    read: [
+      { name: "Maeve Tierney, Carrow Grill", file: "crm/people.csv", quote: "P0001,Maeve Tierney,,C0001" },
+      { name: "The quote of 9 March", file: "crm/interactions.csv", quote: "Quote for six chuletones a week. 210 a week, 10,920 for the year. First box five weeks after the yes. Valid until 30 March." },
+      { name: "Her WhatsApp of 10 March", file: "crm/interactions.csv", quote: "Ring me Tuesday after eleven." },
+    ],
   },
   /** One line of a campaign, from the reason to the yes. `right` has to be in the reason of that row. */
   message: {

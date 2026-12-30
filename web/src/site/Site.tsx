@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { decode } from "../lib/text/address";
 import { CODE } from "./code";
+import { Enter } from "./Enter";
 import { Go } from "./Go";
 import { loadRepo, type Repo } from "./repo";
 import { Story } from "./Story";
@@ -27,7 +28,8 @@ const MENU: { name: string; to: string; in?: [to: string, name: string][] }[] = 
   { name: "Watch it work", to: "watch" },
   { name: "Use it together", to: "together", in: [["together", "Give it what you have"], ["together/team", "A team, one memory"], ["together/mail", "Email and phone"]] },
   { name: "Go to market", to: "work", in: [["work", "The thirteen steps"], ["market", "Who to sell to"], ["work/person", "One contact, step by step"], ["work/writing", "Writing"], ["work/calls", "Calls"], ["work/routines", "Jobs and agents"]] },
-  { name: "How it works", to: "inside", in: [["inside", "One turn"], ["tools", "Tools"], ["tools/settings", "Where it runs, and settings"], ["tools/elsewhere", "Codex, Cursor and Antigravity"], ["rules", "Rules and mistakes"], ["inside/parts", "Every part, and how it grew"]] },
+  { name: "How it works", to: "inside", in: [["inside", "One turn"], ["tools", "Tools"], ["tools/settings", "Where it runs, and settings"], ["tools/elsewhere", "Codex, Cursor and Antigravity"], ["inside/parts", "Every part, and how it grew"]] },
+  { name: "Rules", to: "rules" },
   { name: "Make yours", to: "yours", in: [["yours", "Your own folder"], ["bring", "Bring your data"]] },
 ];
 /** Where an address is in the menu: its entry, and the page inside it. The address of a prompt or a rule is that of its page. */
@@ -131,11 +133,15 @@ export function Site({ route }: { route: string }) {
         <Inner page={page} rest={rest} />
         {!repo ? <Empty /> : (
           <Suspense key={`${page} ${inside?.[0]}`} fallback={<Empty />}>
-            {page === "watch" ? <Watch repo={repo} id={rest} /> : page === "together" ? <Together repo={repo} at={rest} /> : page === "work" ? <Work repo={repo} at={rest} /> : page === "market" ? <Who repo={repo} /> : page === "inside" ? <Inside repo={repo} at={rest} /> : page === "tools" ? <Tools repo={repo} at={rest} /> : page === "rules" ? <Rules id={rest} /> : page === "bring" ? <BringPage id={rest} /> : page === "yours" ? <Yours repo={repo} name={decode(rest)} /> : (
+            {!entry ? (
               <>
-                <Story repo={repo} />
-                <Suspense fallback={null}><Start repo={repo} /></Suspense>
+                <Enter><Story repo={repo} /></Enter>
+                <Suspense fallback={null}><Enter><Start repo={repo} /></Enter></Suspense>
               </>
+            ) : (
+              <Enter>
+                {page === "watch" ? <Watch repo={repo} id={rest} /> : page === "together" ? <Together repo={repo} at={rest} /> : page === "work" ? <Work repo={repo} at={rest} /> : page === "market" ? <Who repo={repo} /> : page === "inside" ? <Inside repo={repo} at={rest} /> : page === "tools" ? <Tools repo={repo} at={rest} /> : page === "rules" ? <Rules id={rest} /> : page === "bring" ? <BringPage id={rest} /> : page === "yours" ? <Yours repo={repo} name={decode(rest)} /> : null}
+              </Enter>
             )}
           </Suspense>
         )}

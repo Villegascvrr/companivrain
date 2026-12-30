@@ -1,11 +1,14 @@
 import { useState, type ReactNode } from "react";
+import { Ask } from "./Ask";
+import { Board } from "./Board";
 import { Day } from "./Day";
 import { EXAMPLE } from "./example";
-import { FIGURES, file, LIMITS, NEED, PRIVATE } from "./facts";
+import { file, LIMITS, NEED, PRIVATE } from "./facts";
 import { Go } from "./Go";
+import { Mistakes } from "./Mistakes";
 import type { Repo } from "./repo";
-import rules from "./rules.json";
 import { Sale } from "./Sale";
+import { SayOnce } from "./SayOnce";
 import { useRound } from "./seen";
 import { Sources } from "./Sources";
 import { Team } from "./Team";
@@ -71,7 +74,6 @@ const Limits = () => (
   </section>
 );
 
-const OURS = "an-id-clash-is-two-rows";
 const Ours = () => (
   <section className="s-band s-white ours" id="who-runs-on-it">
     <div className="s-in">
@@ -82,14 +84,6 @@ const Ours = () => (
       <dl className="ours-all">
         {PRIVATE.counted.map(([n, what, more]) => <div key={n}><dt>{n}</dt><dd><b>{what.replace(/,$/, "")}</b> {more}</dd></div>)}
       </dl>
-      <div className="ours-one">
-        <b>{FIGURES.lost}</b>
-        <div>
-          <h3>rows about our customers went missing, without a warning</h3>
-          <p>Two conversations had taken the same number at the same time, and we kept only one of the two. Each time something goes wrong we write the rule and what it cost. <a href={`#/rules/${OURS}`}>Read this one</a></p>
-        </div>
-        <Go href="#/rules">{`Read the ${rules.length} rules`}</Go>
-      </div>
     </div>
   </section>
 );
@@ -113,9 +107,13 @@ function Make() {
 /** The front page, after its story. */
 export const Start = ({ repo }: { repo: Repo }) => (
   <>
+    <Ask />
+    <SayOnce repo={repo} />
+    <Board repo={repo} />
     <Team repo={repo} />
     <App />
     <Sale repo={repo} />
+    <Mistakes />
     <Day repo={repo} />
     <Sources />
     <Limits />
