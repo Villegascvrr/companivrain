@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { BookOpenText, Bot, Building2, CalendarDays, ChartColumn, ChevronRight, ChevronsUpDown, CircleCheck, CircleHelp, Ellipsis, FileText, Flag, Footprints, History, Info, Lightbulb, LogOut, type LucideIcon, Mail, PanelLeftClose, PanelLeftOpen, PhoneCall, Plug, Plus, Route, Scale, Search, Send, Settings, SquareKanban, Sun, Wallet, Waypoints, Wrench } from "lucide-react";
+import { ArrowLeft, BookOpenText, Bot, Building2, CalendarDays, ChartColumn, ChevronRight, ChevronsUpDown, CircleCheck, CircleHelp, Ellipsis, FileText, Flag, Footprints, History, Info, Lightbulb, LogOut, type LucideIcon, Mail, PanelLeftClose, PanelLeftOpen, PhoneCall, Plug, Plus, Route, Scale, Search, Send, Settings, SquareKanban, Sun, Wallet, Waypoints, Wrench } from "lucide-react";
 import { config, member, memberClass, memberName, settingsHref, team } from "../../lib/brain/config";
 import { daysToExpire, expiresIn } from "../../lib/github/github";
 import { DECISIONS_PATH } from "../../lib/docs/learnings";
@@ -146,6 +146,7 @@ export const Sidebar: React.FC = () => {
     <>
       {open && <div className="side-back" onClick={() => setOpen(false)} />}
       <aside className={`sidebar ${open ? "open" : ""} ${folded ? "folded" : ""}`}>
+        {hasSite && <a className="side-back-site" href="#/" title="Back to the website"><Ico i={ArrowLeft} size={14} /><span className="nav-t">Back to the website</span></a>}
         <div className="side-head">
           <a className="brand" href="#/app" title="Today">
             <Logo />

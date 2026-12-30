@@ -18,6 +18,7 @@ The first version with a number. A brain made before it upgrades to it too.
 - **A damaged Word or zip file does not stop a save any more.** It says that nobody could look inside for keys, and saves the rest.
 - **The yes of a person is typed by a person.** An approval counts for that exact text, and an agent cannot write it down for you by mistake.
 - **Codex, Cursor and Antigravity.** The rules, the skills and the hooks are there for them too, and an email leaves when you type a yes to that exact text.
+- **The conversations of the website play by themselves**, and the app has a way back to it at the top of the menu.
 - **What the others save reaches your open session**, first what is about the same customer.
 - **A change in how something is done is said once.** It is changed in every place where the old way was written, and it reaches each person when they do that thing.
 - **Many people can save at once.** Twenty at the same moment all end in main, and when a save does not, it says why.

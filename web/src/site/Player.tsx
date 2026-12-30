@@ -1,16 +1,16 @@
 import { Ban, BookOpen, Pencil, Save, Terminal, Webhook } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import ReactMarkdown from "react-markdown";
 import { type Change, type Changes, near, sayer } from "./changes";
 import { EXAMPLE } from "./example";
 import { Go } from "./Go";
 import type { Repo } from "./repo";
+import { calm, useSeen } from "./seen";
 import { sessions, type Diff, type Session, type Step } from "./sessions";
 import { WatchGraph } from "./WatchGraph";
 import { inWords, wordFor } from "./words";
 
 const ICON = { hook: Webhook, read: BookOpen, run: Terminal, write: Pencil, save: Save, deny: Ban };
-const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 type Say = (diffs: Diff[]) => Changes[];
 
 const Words = ({ c }: { c: Change }) => {
@@ -62,7 +62,7 @@ function End({ session, say }: { session: Session; say: Say }) {
 }
 
 /** How long a step stays when it plays by itself: what it takes to read what is new in it. */
-const reading = (s: Step) => Math.max(2600, Math.min(14000, 1200 + 38 * `${s.text ?? ""}${s.note ?? ""}${(s.diffs ?? []).map(() => "x".repeat(60)).join("")}`.length));
+const reading = (s: Step) => Math.max(2200, Math.min(9000, 1200 + 26 * `${s.text ?? ""}${s.note ?? ""}${(s.diffs ?? []).map(() => "x".repeat(60)).join("")}`.length));
 
 export function Player({ repo, id }: { repo: Repo; id: string }) {
   const session = sessions.find((s) => s.id === id) ?? sessions[0];
@@ -71,7 +71,9 @@ export function Player({ repo, id }: { repo: Repo; id: string }) {
   const first = session.steps.findIndex((s) => s.k === "user");
   const [at, setAt] = useState(first);
   const [look, setLook] = useState<number | null>(null);
-  const [playing, setPlaying] = useState(false);
+  // It plays by itself while it is on the screen, and stops when somebody takes the controls
+  const [playing, setPlaying] = useState(() => !calm());
+  const [box, seen] = useSeen<HTMLDivElement>(0.35, false);
   const feed = useRef<HTMLDivElement>(null);
   const detail = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLElement>(null);
@@ -79,11 +81,11 @@ export function Player({ repo, id }: { repo: Repo; id: string }) {
   const say = useMemo(() => sayer(repo, session.steps.flatMap((s) => s.diffs ?? [])), [repo, session]);
 
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || !seen) return;
     if (at >= last) return setPlaying(false);
     const t = setTimeout(() => { setLook(null); setAt(at + 1); }, reading(session.steps[at]));
     return () => clearTimeout(t);
-  }, [playing, at, last, session]);
+  }, [playing, seen, at, last, session]);
   // A long answer is read from its first line
   useEffect(() => {
     const box = feed.current, end = box?.lastElementChild as HTMLElement | null;
@@ -134,12 +136,12 @@ export function Player({ repo, id }: { repo: Repo; id: string }) {
           <div className="play-line" role="group" aria-label="Steps">
             {session.steps.slice(first).map((s, i) => {
               const n = i + first;
-              return <button key={n} className={n <= at ? "done" : ""} aria-current={n === at ? "step" : undefined} aria-label={`Step ${i + 1}, ${s.title ?? (s.k === "user" ? `${s.who} writes` : "the agent answers")}`} title={s.title ?? s.who ?? "The agent answers"} onClick={() => go(n)}><i /></button>;
+              return <button key={n} className={n <= at ? "done" : ""} aria-current={n === at ? "step" : undefined} data-run={(n === at && playing && seen) || undefined} style={n === at ? { "--long": `${reading(s)}ms` } as CSSProperties : undefined} aria-label={`Step ${i + 1}, ${s.title ?? (s.k === "user" ? `${s.who} writes` : "the agent answers")}`} title={s.title ?? s.who ?? "The agent answers"} onClick={() => go(n)}><i /></button>;
             })}
           </div>
           <span className="play-n">{at + 1 - first} of {last + 1 - first}</span>
         </div>
-        <div className="play-in">
+        <div className="play-in" ref={box}>
           <div className="play-feed" ref={feed} tabIndex={0} aria-label="Conversation">
             {session.steps.slice(0, at + 1).map((s, i) => {
               if (s.k === "user") return <div key={i} className="play-user"><b>{s.who}</b>{s.text}</div>;
@@ -154,7 +156,7 @@ export function Player({ repo, id }: { repo: Repo; id: string }) {
           </div>
           <div className="play-see">
             <figure className="play-pic"><WatchGraph repo={repo} session={session} at={here} /><figcaption>{doing}</figcaption></figure>
-            <div className="play-detail" ref={detail} tabIndex={0} aria-live="polite">{here === last ? <End session={session} say={say} /> : <Detail step={about} say={say} />}</div>
+            <div className="play-detail" ref={detail} tabIndex={0} aria-live={playing ? "off" : "polite"}>{here === last ? <End session={session} say={say} /> : <Detail step={about} say={say} />}</div>
           </div>
         </div>
       </div>

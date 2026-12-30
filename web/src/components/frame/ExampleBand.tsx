@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ChevronDown, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, X } from "lucide-react";
 import { config, member, memberName } from "../../lib/brain/config";
 import { useLocal } from "../../lib/screen/local";
 import { whatStays } from "../../lib/github/session";
@@ -29,6 +29,7 @@ export const ExampleBand: React.FC = () => {
   if (narrow)
     return (
       <aside className="ex-band ex-phone" aria-label="Whose brain this is">
+        {hasSite && <a className="ex-back" href="#/" aria-label="Back to the website"><ArrowLeft size={16} aria-hidden /></a>}
         <button type="button" className="ex-line" aria-expanded={open} onClick={() => setOpen(!open)}><b>{config().company}</b> <span>as {memberName(me)}</span> <ChevronDown size={16} aria-hidden style={open ? { transform: "rotate(180deg)" } : undefined} /></button>
         {open && <div className="ex-more"><p>{config().what.replace(/\.?$/, ".")} {config().example_note} {who} {free}</p><div className="ex-do">{yours}{tour}</div></div>}
       </aside>

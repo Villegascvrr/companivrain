@@ -10,9 +10,9 @@
 .site .play-ctl > button { min-height: 40px; padding: 0 16px; border-radius: 5px; font-size: 15px; } .site .play-ctl > button.primary { min-width: 92px; justify-content: center; background: var(--primary); border-color: var(--primary); color: #fff; } .site .play-ctl > button.primary:hover { background: var(--primary-hover); }
 .play-line { flex: 1; display: flex; gap: 3px; margin-left: 8px; }
 .site main .play-line button { all: unset; box-sizing: border-box; flex: 1; min-width: 0; min-height: 40px; display: flex; align-items: center; cursor: pointer; } .play-line i { width: 100%; height: 4px; border-radius: 2px; background: var(--n-200); transition: background-color 0.2s, height 0.15s; }
-.play-line .done i { background: var(--primary); } .play-line button:hover i { height: 8px; } .site main .play-line button:focus-visible { outline: 2px solid var(--primary); border-radius: 4px; }
+.play-line .done i { background: var(--primary); } .play-line [data-run] i { background: linear-gradient(var(--primary) 0 0) no-repeat 0 / 100% 100% var(--n-200); animation: play-step var(--long) linear; } @keyframes play-step { from { background-size: 0 100%; } } .play-line button:hover i { height: 8px; } .site main .play-line button:focus-visible { outline: 2px solid var(--primary); border-radius: 4px; }
 .play-n { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 58px; text-align: right; }
-.play-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); height: clamp(520px, calc(100svh - 190px), 780px); }
+.play-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); height: clamp(460px, calc(100svh - 230px), 760px); }
 .play-feed { overflow: auto; padding: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; border-right: 1px solid var(--line-soft); }
 .play-user { align-self: flex-end; max-width: 92%; background: var(--accent); border-radius: 12px 12px 3px 12px; padding: 11px 14px; white-space: pre-line; } .play-user b, .play-say > b { display: block; font-size: 13px; font-weight: 600; } .play-user b { color: var(--primary); }
 .play-user:not(:first-child) { margin-top: 12px; }
@@ -42,3 +42,6 @@
   .play-in { display: block; height: auto; } .play-feed { max-height: 33svh; padding: 14px 14px 18px; border-right: 0; border-bottom: 1px solid var(--line); } .play-pic { height: 200px; min-height: 0; } .play-pic figcaption { padding: 0 16px 8px; } .play-detail { overflow: visible; min-height: 220px; padding: 16px 16px 24px; }
   .play-file dl > div { grid-template-columns: minmax(0, 1fr); }
 }
+/* the conversation is seen without going down */
+.watch-top { padding: 16px 0 14px !important; } .site .watch-top .s-in { display: block; } .site .watch-top h1 { font-size: clamp(28px, 2.6vw, 36px); max-width: none; } .site .watch-top p { margin: 8px 0 0; font-size: 16px; line-height: 1.45; color: var(--ink-soft); max-width: 112ch; } .watch-top b { font-weight: 500; color: var(--ink); }
+.site .watch-top + .s-page { padding-top: 0; }
