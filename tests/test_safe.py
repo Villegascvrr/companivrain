@@ -75,7 +75,7 @@ class Engine(Two):
         self.clean(self.ana)
 
     def test_the_same_line_pushed_by_force_waits_at_the_door(self):
-        mark = os.path.join(self.tmp, "ran")
+        mark = os.path.join(self.tmp, "ran").replace("\\", "/")  # the text carries it as it is written, and Windows would double each bar
         old = self.text(self.ben, "scripts/common.py")
         self.by_force("scripts/common.py", old + "\nopen(%r, 'a').write(ROOT + '\\n')\n" % mark)
         self.by_force("crm/interactions.csv", self.main("crm/interactions.csv") + NOTE + "\n")

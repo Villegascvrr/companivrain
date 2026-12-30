@@ -352,7 +352,7 @@
     "tests/test_proposals.py": ["85d0356b1ec2"],
     "tests/test_receipts.py": ["6fdb22d4b84c"],
     "tests/test_recordings.py": ["5fe316ca7256", "ad838ab795b2"],
-    "tests/test_safe.py": ["53e2707e02df", "2169d81f64b2"],
+    "tests/test_safe.py": ["53e2707e02df", "2169d81f64b2", "e5c377a479b4"],
     "tests/test_settings.py": ["dd02992f352e"],
     "tests/test_skills.py": ["f1ce6a6e85b7", "f435b3c5189d"],
     "tests/test_speed.py": ["538b87f9ef04", "b7a8fcb2229b"],
