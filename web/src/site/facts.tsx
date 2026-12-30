@@ -49,5 +49,5 @@ export const LIMITS: { id: string; name: string; text: ReactNode }[] = [
   { id: "keys", name: "It is not a place for passwords", text: <>It knows some forty kinds of key and refuses to save them. It cannot see one in a picture.</> },
   { id: "live", name: "It is not two people typing in one page", text: <>What the others do arrives when they save. While you work, your conversation looks every {F.look} seconds.</> },
   { id: "skills", name: "The skills are not perfect", text: <>We set cases with a trap, and {F.whole} of {F.cases} passed every check in the first round. The other six were faults of ours. The agent had the folder and not our hooks, the scripts that run by themselves, and did each case once. <a href={file("tests/skills/RESULTS.md")}>Every result</a></> },
-  { id: "systems", name: "We have only run its tests on Linux", text: <>It is written to work on macOS and Windows too, and that is not tested yet. If something fails there, <a href={`${CODE}/issues`}>tell us</a>.</> },
+  { id: "systems", name: "We have only worked with it on Linux", text: <>Its tests pass on macOS and Windows too, and nobody has used it there day after day yet. If something fails, <a href={`${CODE}/issues`}>tell us</a>.</> },
 ];

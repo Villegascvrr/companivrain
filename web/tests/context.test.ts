@@ -226,7 +226,7 @@ test("the five figures of HeavyDeals are on the front page, with whose they are 
 test("what it does not do is said on the page and in the README", () => {
   const said: Record<string, RegExp> = {
     send: /does not write to anybody alone/, contacts: /does not sell contacts/, everybody: /sees everything/, model: /goes to Anthropic/, brake: /brake and not a wall/,
-    keys: /not a place for passwords/, live: /not live typing/, skills: /other six were faults of ours/, systems: /only run its tests on Linux/,
+    keys: /not a place for passwords/, live: /not live typing/, skills: /other six were faults of ours/, systems: /only worked with it on Linux/,
   };
   const readme = plain(read("README.md"));
   assert.deepEqual(LIMITS.map((l) => l.id).sort(), Object.keys(said).sort());
@@ -240,7 +240,7 @@ test("the page and the README say that the free account of Claude is not enough,
 test("the page and the README promise no plan, price or system that nobody has tried", () => {
   for (const [name, text] of [...pages(), ["README.md", read("README.md")] as const]) {
     assert.doesNotMatch(text, /paid (Claude )?plan|claude\.com\/pricing|nothing to buy|free forever|no credit card/i, name);
-    // the limit says that they are not tested, and Steps what to open there
+    // the limit says that only the tests have run there, and Steps what to open there
     if (!["facts.tsx", "Steps.tsx", "README.md"].includes(name)) assert.doesNotMatch(text.replace(/^\s*(\/\/|\*|\/\*).*$/gm, ""), /\b(Windows|macOS)\b/, name);
   }
 });

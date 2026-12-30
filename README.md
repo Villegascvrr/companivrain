@@ -136,7 +136,7 @@ HeavyDeals, a company of two, has run on a private version of this since Septemb
 - **It is a brake and not a wall.** We tried 59 attacks: 46 stopped and 13 that get through. [SECURITY.md](SECURITY.md) names each one.
 - **It is not a place for passwords.** It knows some forty kinds of key and refuses to save them. It cannot read a picture.
 - **It is not live typing.** What others do arrives when they save. While you work, your conversation looks every 45 seconds.
-- **We have only run its tests on Linux.** It is written for macOS and Windows too, and that is not tested yet. [Tell us](https://github.com/Villegascvrr/companivrain/issues) if something fails there.
+- **We have only worked with it on Linux.** [Its tests](.github/workflows/engine.yml) pass on macOS and Windows too, and nobody has used it there day after day yet. [Tell us](https://github.com/Villegascvrr/companivrain/issues) if something fails.
 
 ## How it is tested
 

@@ -44,7 +44,7 @@ Plain English and short sentences, for somebody who does not write code. Say wha
 
 ## Send it
 
-One thing in each pull request, with what was wrong before and how you know that it works now. Each one is tested on Linux, macOS and Windows, with Python 3.9 and the newest. We have only seen those tests pass on Linux, so if one fails on another system it may not be your change.
+One thing in each pull request, with what was wrong before and how you know that it works now. Each one is tested on Linux, macOS and Windows, with Python 3.9 and the newest. On Windows they take up to an hour.
 
 If it is something that a person can notice, one line in `CHANGELOG.md`, above. `python3 release/record.py` is run by whoever publishes a version, with [its list](release/checklist.md), not by you.
 
