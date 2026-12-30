@@ -1,0 +1,4 @@
+receipt_id,date,by,file,note,status,answer,answered_by,answered_on,expenses
+B0001,2027-03-05,bea,files/2027-03/receipt-costa.webp,The two samples of the rib that Rande sent back. I paid,done,"Written down: 36 EUR, to give back to you.",agent,2027-03-05,E0070
+B0002,2027-03-15,manolo,files/2027-03/receipt-van.webp,The cold van for the fair in Montalvo. My card,done,"Written down: 146 EUR, to give back to you.",agent,2027-03-15,E0073
+B0003,2027-03-16,tom,files/2027-03/receipt-bouzas.webp,The tags and the rings for the two labels. It was in my jacket,new,,,,

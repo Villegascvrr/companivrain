@@ -1,0 +1,17 @@
+{
+  "why": "Read by web/src/lib/docs/files.ts and scripts/validate.py. Which files can be in files/, how each one starts, and how big one can be. A file is never what its name says, it is how it starts. No SVG, because it can carry code.",
+  "max": 10000000,
+  "kinds": {
+    "png": { "type": "image/png", "name": "Picture", "starts": "89504e47" },
+    "jpg": { "type": "image/jpeg", "name": "Picture", "starts": "ffd8ff" },
+    "jpeg": { "type": "image/jpeg", "name": "Picture", "starts": "ffd8ff" },
+    "webp": { "type": "image/webp", "name": "Picture", "starts": "52494646" },
+    "gif": { "type": "image/gif", "name": "Picture", "starts": "47494638" },
+    "pdf": { "type": "application/pdf", "name": "PDF", "starts": "255044462d" },
+    "docx": { "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "name": "Word", "starts": "504b0304" },
+    "xlsx": { "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "name": "Excel", "starts": "504b0304" },
+    "pptx": { "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation", "name": "PowerPoint", "starts": "504b0304" },
+    "odt": { "type": "application/vnd.oasis.opendocument.text", "name": "Text of LibreOffice", "starts": "504b0304" },
+    "ods": { "type": "application/vnd.oasis.opendocument.spreadsheet", "name": "Sheet of LibreOffice", "starts": "504b0304" }
+  }
+}

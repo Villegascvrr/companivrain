@@ -1,0 +1,9 @@
+subscription_id,name,supplier,amount,currency,every,next_date,owner,status,notes
+S0001,Hire of cold boxes and text messages,Norda Boxes,165.00,EUR,month,2027-04-03,bea,active,"Thirty boxes at 5.50 a month, texts included. Ballintra needs another carrier, 9 a box"
+S0002,"AI agent plan, two seats",Fernhill AI,40.00,USD,month,2027-04-07,manolo,active,Reads and writes this repository
+S0003,Notifications for the orders app,PushPort,39.00,USD,month,2027-03-21,tom,active,Nobody uses it. The app was replaced by one SMS a day on 21 December 2026. Cancel before the next charge?
+S0004,Domain and three mailboxes,Mailharbour,118.00,EUR,year,2027-10-12,manolo,active,
+S0005,Product liability insurance,Seguros Illa Norte,690.00,EUR,year,2027-11-02,manolo,active,Covers us if a restaurant has a problem with our meat
+S0006,Temperature log of the ageing room,Termia Data,480.00,EUR,year,2027-12-01,bea,active,"The inspection asks for it, holidays too"
+S0007,Software for the labels,Labelform,290.00,GBP,year,2028-01-18,tom,active,
+S0008,Shared spreadsheet tool,Gridloft,27.00,EUR,month,,manolo,cancelled,Cancelled on 30 October 2026. The company lives in this repository

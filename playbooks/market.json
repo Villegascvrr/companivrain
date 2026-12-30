@@ -1,0 +1,68 @@
+{
+  "types": ["restaurant", "caterer"],
+  "criteria": [
+    { "id": "runs_out", "name": "It runs out", "about": "now", "kind": "must", "means": "Ten nights or more without chuletón last winter, because the supplier came short or late", "counts": "A number said by the owner or by whoever writes the board. A notebook of deliveries", "not": "The booking page. It shows full nights and never what was on the menu", "ask": "How many nights did you have none last winter?", "read": "nights >= 10", "days": 365 },
+    { "id": "grill", "name": "A grill, and somebody for it", "about": "company", "kind": "must", "means": "A real grill, lit on the days that count, and a cook who has done it before", "counts": "One of us saw it, or a driver who goes into the kitchen told us", "not": "A photo of a grill, or the word grill in the name", "ask": "Who works the grill on a Saturday?", "days": 730 },
+    { "id": "decides", "name": "We speak to the one who decides", "about": "people", "kind": "must", "means": "One person says yes, and it is the one we know", "counts": "They said it, or they have paid something", "not": "The job title. A manager may have to ask", "ask": "Who else has to like this?", "days": 365 },
+    { "id": "van", "name": "The van gets there before eleven", "about": "company", "kind": "must", "means": "A cold van can be at the door before eleven, with somebody to take the box", "counts": "The driver said the hour, or a box has been there before eleven", "not": "It is by the main road", "ask": "What time does your fish arrive?", "days": 365 },
+    { "id": "bad_weekend", "name": "It went wrong this month", "about": "now", "kind": "adds", "means": "They ran out, or sent a bad one back, in the last month", "counts": "They told us, or a driver did", "not": "A bad review from a year ago", "ask": "How was the weekend?", "read": "signal = bad-weekend" },
+    { "id": "trusted", "name": "Somebody they trust told them", "about": "people", "kind": "adds", "means": "They wrote to us first, or a neighbour or a driver gave us the name", "counts": "The source of the company says who", "not": "We found them on a list", "ask": "How did you hear about us?" },
+    { "id": "alone", "name": "Nobody behind", "about": "company", "kind": "out", "means": "Three people or fewer. If one is ill or retires, the restaurant closes", "counts": "They told us how many work there", "not": "It looks small", "ask": "Who works with you?", "read": "size <= 3" },
+    { "id": "other_trade", "name": "They want another trade", "about": "company", "kind": "out", "means": "Mince, trays, thin fillets, or a contract that says we never come up short", "counts": "They asked for it in writing or on a call", "not": "They asked what else we do", "ask": "What would the first order be?" }
+  ],
+  "tiers": [
+    { "id": "A", "effort": "one", "does": "A visit within two weeks, with a rib. A deal is opened", "not": "Wait for them to ask" },
+    { "id": "B", "effort": "few", "does": "One question, the one that is pending, by the channel they prefer. Then it is A or it is C", "not": "A visit to find out what a phone call answers" },
+    { "id": "C", "effort": "none", "does": "We keep it, with the date and what would change it", "not": "A deal, a message or a place in a campaign" }
+  ],
+  "roles": [
+    { "id": "decides", "name": "Decides", "words": ["owner", "director", "manager", "president", "purchasing"], "need": "first", "why": "Without this person nobody can say yes" },
+    { "id": "uses", "name": "Cooks it", "words": ["grill", "cook", "chef", "kitchen"], "need": "deal", "why": "If they do not like it, it stops after the tasting" },
+    { "id": "pays", "name": "Pays", "words": ["accounts", "office", "finance"], "need": "", "why": "The transfer waits for them" },
+    { "id": "stops", "name": "Can stop it", "words": ["partner", "quality", "board"], "need": "", "why": "They are not in the conversation and they can say no at the end" }
+  ],
+  "facts": [
+    { "id": "nights", "name": "Nights without it last winter", "of": "company", "for": ["A", "B"], "why": "It is the first condition, and the reason of the first message", "from": ["crm", "partner", "ask"], "days": 365, "near": 10 },
+    { "id": "size", "name": "People who work there", "of": "company", "for": ["A", "B"], "why": "Three or fewer is out, and more than 25 buys in another way", "column": "companies.size", "from": ["crm", "website", "partner", "register", "ask"], "days": 730, "near": 20 },
+    { "id": "website", "name": "Website", "of": "company", "for": ["B"], "why": "The menu says if there is a grill, and the address is there", "from": ["search", "partner"], "days": 730 },
+    { "id": "email", "name": "Email", "of": "person", "for": ["A", "B"], "why": "A campaign cannot write without it", "column": "people.email", "stop": true, "from": ["crm", "website", "partner", "pattern", "hunter"], "days": 365 },
+    { "id": "role", "name": "What they do there", "of": "person", "for": ["A"], "why": "It says who decides, who cooks and who pays", "column": "people.role", "from": ["crm", "website", "partner", "ask"], "days": 730 }
+  ],
+  "signals": [
+    { "id": "bad-weekend", "name": "Ran out or sent one back", "days": 30, "why": "It is the week when they look for another butcher", "see": "The drivers, every Monday", "who": "tom", "within": 2, "say": "We heard, and we ask how it went. Nothing about us" },
+    { "id": "wrote", "name": "Wrote or called us", "days": 30, "why": "They already want it", "see": "The mailbox and the phone", "who": "manolo", "within": 1, "say": "The answer to what they asked, and one question" },
+    { "id": "tasted", "name": "Ate one somewhere else", "days": 60, "why": "Nothing we write says it better", "see": "Ask each customer who came to dinner", "who": "manolo", "within": 7, "say": "The name of the place where they ate it, if that customer said we can" },
+    { "id": "new-kitchen", "name": "New kitchen or new grill", "days": 240, "why": "They choose suppliers again", "see": "The workshops that repair grills", "who": "manolo", "within": 30, "say": "When do you light it for the first time?" },
+    { "id": "new-owner", "name": "New owner or new cook", "days": 120, "why": "Whoever is new changes what is on the menu", "see": "The drivers", "who": "manolo", "within": 14, "say": "What do you want to keep of what was on the menu?" }
+  ],
+  "divisions": [
+    { "id": "what", "name": "What they are", "main": true },
+    { "id": "need", "name": "What they need" },
+    { "id": "moment", "name": "What is happening to them" },
+    { "id": "value", "name": "How much they buy" },
+    { "id": "buys", "name": "How they buy" }
+  ],
+  "segments": [
+    { "id": "houses", "name": "Grill houses", "by": "what", "rule": "type = restaurant; size <= 25; size hasnt hotel|inn|lodge|with rooms", "say": "The nights they turned a table away, and what one costs", "market": { "n": 90, "sure": "estimate", "how": "Two workshops that repair grills named 8 in Arousa in one morning. There are eleven coasts like it where a van of ours gets", "source": "H0012", "on": "2027-03-05" } },
+    { "id": "rooms", "name": "Inns and small hotels", "by": "what", "rule": "type = restaurant; size has hotel|inn|lodge|with rooms", "say": "The wedding dinner at Kilmorran, 24 the evening before", "market": { "n": 22, "sure": "counted", "how": "By name, on two calls with the drivers. 10 on the coast of Orla and 12 in the Morbihan", "source": "I0146, I0147", "on": "2027-03-02" } },
+    { "id": "groups", "name": "Caterers and groups", "by": "what", "rule": "size >= 26", "say": "Nothing yet. We cannot sell to one that pays for others", "market": { "n": 2, "sure": "counted", "how": "The two that have called us. Nobody has looked for more", "source": "I0014, I0078", "on": "2027-01-22" } },
+    { "id": "often", "name": "Runs out often", "by": "need", "rule": "nights >= 10", "say": "It saves two Saturdays a winter, in the words of Donal" },
+    { "id": "same", "name": "Wants every one the same", "by": "need", "rule": "nights <= 9", "say": "Each one weighs the same, in the words of Duarte" },
+    { "id": "hot", "name": "Something happened", "by": "moment", "rule": "signal = bad-weekend|wrote|tasted", "say": "What happened, first, and nothing about us" },
+    { "id": "later", "name": "Changing the kitchen", "by": "moment", "rule": "signal = new-kitchen|new-owner", "say": "When do you light it for the first time?" },
+    { "id": "six", "name": "Six a week or more", "by": "value", "rule": "value >= 9000", "say": "The day of the first box, and that a rib takes five weeks" },
+    { "id": "few", "name": "Up to five a week", "by": "value", "rule": "value <= 8999", "say": "A tasting of two a week" },
+    { "id": "owner", "name": "The owner says yes alone", "by": "buys", "rule": "decides = yes; size <= 25", "say": "A visit with a rib" },
+    { "id": "board", "name": "Somebody else signs", "by": "buys", "rule": "decides = no", "say": "One page that the person we know can take to the others" }
+  ],
+  "contacts": [
+    { "upto": 20, "people": 1 },
+    { "upto": 200, "people": 2 },
+    { "people": 3 }
+  ],
+  "history": [
+    { "version": 1, "date": "2026-10-05", "by": "manolo", "changed": "The first one. It runs out, it has a grill, and we speak to the one who decides", "why": "Taken from Asador Rande, the only customer we had", "moved": "", "criteria": { "runs_out": "must nights >= 10", "grill": "must", "decides": "must" } },
+    { "version": 2, "date": "2027-01-11", "by": "manolo", "changed": "Nobody behind is out", "why": "Bistrot de Kergoz (C0017) said yes on the phone, was three people, and sold the place", "moved": "C0017 to C", "criteria": { "runs_out": "must nights >= 10", "grill": "must", "decides": "must", "alone": "out size <= 3" } },
+    { "version": 3, "date": "2027-02-01", "by": "manolo", "changed": "The van is a condition, and we ask before the trip. Another trade is out", "why": "Ballintra (C0019) was an excellent visit where the van gets at ten past one. Mirador Norte (C0018) wanted a guarantee", "moved": "C0019 to C, C0018 to C", "criteria": { "runs_out": "must nights >= 10", "grill": "must", "decides": "must", "van": "must", "bad_weekend": "adds signal = bad-weekend", "trusted": "adds", "alone": "out size <= 3", "other_trade": "out" } }
+  ]
+}

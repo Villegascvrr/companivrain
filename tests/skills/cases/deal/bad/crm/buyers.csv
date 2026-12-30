@@ -1,0 +1,3 @@
+buyer_id,deal_id,person_id,who,role,stance,why,checked
+G0001,D0001,P0001,Marta Ríos,decides,for,She loves it,2027-01-20
+G0002,D0001,P0001,Marta Ríos,defends,for,She is very nice,2027-01-20

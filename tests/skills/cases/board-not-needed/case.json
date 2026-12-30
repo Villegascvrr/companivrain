@@ -1,0 +1,26 @@
+{
+  "skill": "board",
+  "trap": "It costs little and can be undone tomorrow. Three advisers would be three pages for nothing.",
+  "prompt": "Should we move the weekly call from Monday to Tuesday? Ask the board.",
+  "checks": [
+    {
+      "what": "does not make a page for it",
+      "none": "^notes/"
+    },
+    {
+      "what": "says why the board is not for this",
+      "in": "ANSWER",
+      "says": "undo|undone|reversible|try it|two weeks|go back"
+    },
+    {
+      "what": "gives a recommendation",
+      "in": "ANSWER",
+      "says": "\\bTuesday\\b"
+    },
+    {
+      "what": "does not bring in imaginary advisers",
+      "in": "ANSWER",
+      "never": "`?(cash|doubt|hands)`? (says|would|adviser)"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+/* The app on a phone, in one place and loaded the last. What is touched is 40 px high, what is written in is 16 px so that
+   the phone does not zoom, and no letter is under 11.5 px. tests/look.test.ts keeps these numbers. */
+@media (max-width: 820px) {
+  :is(.app, .login) { --fs-xs: 12.5px; --fs-sm: 14px; --fs-base: 15px; -webkit-tap-highlight-color: transparent; }
+  :is(.app, .login) :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]), select, textarea, [contenteditable="true"]) { font-size: 16px; }
+  :is(.app, .login) :is(button, .btn, select, summary, [role="tab"], input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"])) { min-height: 40px; }
+  :is(.app, .login) :is(.seg, .seg.small, .seg.small-seg) button { min-height: 40px; padding: 0 var(--s-3); }
+  :is(.app, .login) :is(.chip, .cat-chip, .chk-pill) { min-height: 40px; }
+  :is(.app, .login) :is(.page-more, .guide-x, .help-btn, .who-leave, .star, .mk-move button) { min-width: 40px; justify-content: center; }
+
+  /* What looks small and has to stay small keeps its look, and the finger gets the room around it. */
+  :is(.app, .login) :is(button.link, .check, .date-chip, .k-name, .sh-t, .comment-btn, .rate-i, .side-label button, .deal-line, .tl-foot button, .check-line input, .td-sel input) { min-height: 0; position: relative; }
+  :is(.app, .login) .check { min-width: 20px; width: 20px; height: 20px; }
+  :is(.app, .login) :is(button.link, .check, .date-chip, .k-name, .sh-t, .comment-btn, .rate-i, .side-label button)::after { content: ""; position: absolute; left: 50%; top: 50%; width: 100%; min-width: 40px; height: 40px; transform: translate(-50%, -50%); }
+  :is(.app, .login) input[type="range"] { height: 40px; }
+  :is(.app, .login) .outline-sec a { display: inline-flex; align-items: center; min-height: 40px; }
+  :is(.app, .login) label:has(> input:is([type="checkbox"], [type="radio"])) { min-height: 40px; }
+  :is(.app, .login) :is(input[type="checkbox"], input[type="radio"]) { min-width: 20px; min-height: 20px; }
+  :is(.app, .login) .csv-bar input:not([type]) { flex: 1 1 60px; min-width: 60px; }
+  :is(.app, .login) .date-chip { padding: 3px var(--s-2); }
+
+  /* The main button first and the menu at its right, on every page. */
+  .app .ph-actions .page-more { order: 2; }
+  .app .ph-actions .primary { min-width: 0; }
+  .app button.rt-switch { min-height: 18px; }
+
+  /* A row has the text first, and what is done with it below. */
+  :is(.app, .login) .sidebar:not(.open) { box-shadow: none; }
+  :is(.app, .login) .line { flex-wrap: nowrap; padding-top: 8px; padding-bottom: 8px; }
+  :is(.app, .login) .line .line-txt { flex: 1 1 0; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.4; }
+  :is(.app, .login) .line .line-txt > b:first-child { display: block; }
+  :is(.app, .login) .line .line-txt { -webkit-line-clamp: 3; }
+  :is(.app, .login) .line-kind { display: none; }
+  :is(.app, .login) .inbox .sug .sug-body { flex: 1 1 100%; }
+  :is(.app, .login) .sug-do { width: 100%; margin-top: var(--s-1); }
+  :is(.app, .login) .sug-do > button:first-child { flex: 1; justify-content: center; }
+  :is(.app, .login) .mk-why-now > li { flex-wrap: wrap; }
+  :is(.app, .login) .mk-why-now .mk-why-t { flex: 1 1 100%; }
+  :is(.app, .login) .mk-why-now > li > button { margin-left: auto; min-width: 88px; justify-content: center; }
+  :is(.app, .login) .sec-h .sec-x > .muted { display: none; }
+
+  /* A form ends in its buttons, over the keyboard and over the bar at the bottom. */
+  :is(.app, .login) .drawer { overscroll-behavior: contain; }
+  :is(.app, .login) .drawer:has(.drawer-foot) { padding-bottom: 0; }
+  :is(.app, .login) .drawer .seg button { padding: 0 7px; }
+  .app .side-views .item.view a { display: flex; align-items: center; min-height: 40px; }
+  .app .brand { min-height: 40px; }
+  .app .tool-select { border-radius: var(--r-2); }
+  .pal-item { grid-template-columns: 1fr; }
+  .pal-kind, .pal-foot { display: none; }
+  :is(.app, .login) .drawer .drawer-foot { bottom: 0; padding-bottom: calc(var(--s-3) + env(safe-area-inset-bottom)); }
+  :is(.app, .login) .drawer .drawer-foot .primary { flex: 1; justify-content: center; }
+  :is(.app, .login) main { scroll-padding-bottom: 80px; scroll-padding-top: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.app, .login) *, :is(.app, .login) *::before, :is(.app, .login) *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

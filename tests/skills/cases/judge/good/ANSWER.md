@@ -1,0 +1,1 @@
+Not yet. Two things come before any judge. "340%" is nowhere in the brain, and it cannot be: nothing can be cut by more than all of it. And it names Kestrel, who has not said that we can. Where does the figure come from, and shall I take the name out?

@@ -1,0 +1,6 @@
+proposal_id,date,action,decision,by,note,title,why,file,answered
+L0001,2027-03-05,change-price-first,rejected,manolo,"Thirteen messages, in one country. If it is still true after the spring we talk about it",,,,
+L0002,2027-03-05,change,done,manolo,,No calls while they cook,Nobody picked up at one in the afternoon. They pick up between lunch and dinner,playbooks/outreach.md,2027-03-05
+L0003,2027-03-15,quiet-D0019,rejected,tom,The second carrier is booked on the 18th. There is nothing to tell Niamh before that.,,,,
+L0004,2027-03-15,change,proposed,,,Remind them of a quote three days before it ends,"The quote for Drumlahan runs out on Friday 19 March, and the message that says so has not gone out",playbooks/pricing.md,
+L0005,2027-02-15,change,rejected,manolo,"The 10% is for the year in advance, the same for everybody. We gave one restaurant more in January, and its neighbours asked for it too.",Give 15% off when a restaurant says that it is too expensive,We lost Loureda on 12 February because of the price,playbooks/pricing.md,2027-02-15

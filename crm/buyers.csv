@@ -1,0 +1,18 @@
+buyer_id,deal_id,person_id,who,role,stance,why,checked
+G0001,D0002,P0002,Yann Kerbrat,decides,neutral,"I0134, he asks what we can do on the price",2027-03-16
+G0002,D0002,P0033,Elodie Kerbrat,pays,unknown,The CRM says that she pays the invoices. Nobody has talked to her,2027-03-16
+G0003,D0002,,Whoever cooks at each of the two grills,uses,unknown,Nobody was introduced on the visit of 18 February,2027-03-16
+G0004,D0001,P0001,Maeve Tierney,decides,for,(inferred) since January. She has never said that nobody else has to agree,2027-03-16
+G0005,D0001,P0001,Maeve Tierney,uses,for,"I0080, she runs the grill herself",2027-03-16
+G0006,D0014,P0014,Siobhan Gallen,decides,unknown,"I0055, her own pub",2027-03-16
+G0007,D0014,P0042,Grainne Doody,can-stop,unknown,"I0081, somebody has to take the box when Siobhan is at the market",2027-03-16
+G0008,D0003,,The board of the coop,decides,neutral,"I0026, eleven people. They want to taste it first",2027-03-16
+G0009,D0003,P0003,Marie Le Goff,defends,for,"I0122, she puts it to the board on 18 March",2027-03-16
+G0010,D0003,P0034,Tanguy Bihannic,defends,for,"I0100, he offers his kitchen and he is on the board",2027-03-16
+G0011,D0011,P0011,Gwenn Rozec,defends,neutral,"I0097, she compares us with her notebook",2027-03-16
+G0012,D0011,P0038,Malo Prigent,uses,unknown,He cooks at the grill. Nobody has asked him,2027-03-16
+G0013,D0010,P0010,Sabela Counago,decides,for,"I0121, she said yes",2027-03-16
+G0014,D0010,P0010,Sabela Counago,pays,for,"I0126, the invoice is hers",2027-03-16
+G0015,D0015,P0041,Diego Rial,decides,unknown,"(inferred) from his job, purchasing manager",2027-03-16
+G0016,D0015,P0015,Xoel Marbal,defends,for,"I0078, he rang us",2027-03-16
+G0017,D0015,P0049,Iria Castro,defends,unknown,She asked Manolo to lunch in November (F0055),2027-03-16

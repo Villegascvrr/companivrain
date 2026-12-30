@@ -1,0 +1,3 @@
+company_id,name,aliases,type,country,region,size,fit,source,notes
+C0001,Northwind,NW,restaurant,Spain,Vigo,14,A,The fair,
+C0002,Kestrel Grill,Kestrel,restaurant,Spain,Lugo,5,B,,Pilot.

@@ -1,0 +1,44 @@
+/* "Watch it work": the seven conversations, the one that is open, and what the agent opens and writes in it */
+.play { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 0 28px; align-items: start; }
+.play-list { position: sticky; top: calc(var(--head) + 12px); display: grid; border-top: 1px solid var(--line); }
+.site .play-list a { display: block; padding: 13px 12px 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.play-list b { display: block; font-weight: 500; font-size: 16px; line-height: 1.3; } .play-list span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
+.play-list a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.site .play-list a[aria-current] { padding-left: 12px; margin-left: -12px; background: #fff; box-shadow: inset 3px 0 0 var(--primary); }
+.play-main { min-width: 0; background: #fff; border-radius: 6px; box-shadow: 0 0 0 1px var(--line); overflow: clip; }
+.play-ctl { position: sticky; top: var(--head); z-index: 5; display: flex; gap: 8px; align-items: center; padding: 10px 14px; background: #fff; border-bottom: 1px solid var(--line); }
+.site .play-ctl > button { min-height: 40px; padding: 0 16px; border-radius: 5px; font-size: 15px; } .site .play-ctl > button.primary { min-width: 92px; justify-content: center; background: var(--primary); border-color: var(--primary); color: #fff; } .site .play-ctl > button.primary:hover { background: var(--primary-hover); }
+.play-line { flex: 1; display: flex; gap: 3px; margin-left: 8px; }
+.site main .play-line button { all: unset; box-sizing: border-box; flex: 1; min-width: 0; min-height: 40px; display: flex; align-items: center; cursor: pointer; } .play-line i { width: 100%; height: 4px; border-radius: 2px; background: var(--n-200); transition: background-color 0.2s, height 0.15s; }
+.play-line .done i { background: var(--primary); } .play-line button:hover i { height: 8px; } .site main .play-line button:focus-visible { outline: 2px solid var(--primary); border-radius: 4px; }
+.play-n { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 58px; text-align: right; }
+.play-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); height: clamp(520px, calc(100svh - 190px), 780px); }
+.play-feed { overflow: auto; padding: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; border-right: 1px solid var(--line-soft); }
+.play-user { align-self: flex-end; max-width: 92%; background: var(--accent); border-radius: 12px 12px 3px 12px; padding: 11px 14px; white-space: pre-line; } .play-user b, .play-say > b { display: block; font-size: 13px; font-weight: 600; } .play-user b { color: var(--primary); }
+.play-user:not(:first-child) { margin-top: 12px; }
+.play-say { padding: 10px 2px 4px; } .play-say > b { color: var(--ink-soft); margin-bottom: 2px; } .play-say :is(p, ul, ol, blockquote) { margin: 0 0 9px; } .play-say :is(ul, ol) { padding-left: 1.25em; } .play-say blockquote { border-left: 2px solid var(--pale); padding-left: 12px; color: var(--ink-soft); }
+.site button.play-act { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 18px 1fr; gap: 9px; align-items: start; padding: 6px 9px; border-radius: 6px; color: var(--ink-soft); font-size: 14px; line-height: 1.45; } .site button.play-act:hover { background: var(--hover); } .site button.play-act:focus-visible { outline: 2px solid var(--primary); }
+.play-act svg { margin-top: 3px; color: var(--faint); } .play-act:is(.write, .save) svg { color: var(--primary); } .play-act.deny svg { color: var(--red); } .site button.play-act.on { background: var(--sel); color: var(--ink); }
+.play-see { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.play-pic { display: flex; flex-direction: column; margin: 0; flex: none; height: 44%; min-height: 230px; background: var(--paper); border-bottom: 1px solid var(--line-soft); }
+.play-graph { position: relative; flex: 1; min-height: 0; } .play-pic figcaption { padding: 0 22px 10px; font-size: 13.5px; line-height: 1.35; color: var(--ink-soft); }
+.play-detail { flex: 1; min-height: 0; overflow: auto; padding: 18px 22px 26px; font-size: 15px; } .site .play-detail h3 { margin: 0 0 6px; font-size: 20px; } .play-detail > p { margin: 0 0 8px; color: var(--ink-soft); max-width: 62ch; } .play-touch b { font-weight: 500; color: var(--ink); } .site .play-detail .play-all { margin-top: 26px; }
+.play-file { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); } .site .play-file h4 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; margin: 0 0 8px; font: 500 16px/1.35 "Geist Variable", sans-serif; color: var(--ink); } .site .play-file code { padding: 0; border: 0; background: none; font-size: 12.5px; font-weight: 400; color: var(--muted); overflow-wrap: anywhere; }
+.site .play-file dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; } .play-file dl > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 0 16px; } .play-file dt { font-size: 13.5px; line-height: 1.6; color: var(--muted); } .play-file dd { margin: 0; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+.play-file ins { text-decoration: none; background: var(--ok-soft); box-shadow: 0 0 0 2px var(--ok-soft); border-radius: 2px; } .play-file :is(del, s) { color: var(--muted); }
+.play-raw { margin-top: 16px; } .play-raw summary { cursor: pointer; font-size: 14px; color: var(--ink-soft); min-height: 32px; display: list-item; }
+.play-raw pre { font: 12.5px/1.55 var(--mono); background: var(--bg-soft); border: 1px solid var(--line-soft); border-radius: var(--r-2); padding: 11px 13px; margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; } .site .play-raw pre.cmd { background: var(--night); color: #e8f0f1; border: 0; }
+.play-out { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin: 16px 0 8px; }
+
+@media (max-width: 1280px) { .play-ctl { top: 90px; } .play-list { top: 102px; } }
+/* with less room the seven go in a line over the conversation */
+@media (max-width: 1120px) {
+  .play { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .play-list { position: static; display: flex; gap: 8px; border: 0; overflow-x: auto; padding: 1px 1px 6px; scrollbar-width: none; } .site .play-list a, .site .play-list a[aria-current] { flex: none; display: flex; align-items: center; min-height: 40px; margin: 0; padding: 0 14px; border: 0; border-radius: 5px; background: #fff; box-shadow: 0 0 0 1px var(--line); } .play-list b { font-size: 15px; white-space: nowrap; } .play-list span { display: none; }
+  .site .play-list a[aria-current] { background: var(--primary); color: #fff; box-shadow: none; }
+}
+@media (max-width: 860px) {
+  .play-ctl { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 4px 8px; padding: 8px 12px 4px; } .site .play-ctl > button, .site .play-ctl > button.primary { min-width: 0; padding: 0 6px; justify-content: center; } .play-line { grid-column: span 2; margin: 0; } .play-n { align-self: center; } .site main .play-line button { min-height: 28px; }
+  .play-in { display: block; height: auto; } .play-feed { max-height: 33svh; padding: 14px 14px 18px; border-right: 0; border-bottom: 1px solid var(--line); } .play-pic { height: 200px; min-height: 0; } .play-pic figcaption { padding: 0 16px 8px; } .play-detail { overflow: visible; min-height: 220px; padding: 16px 16px 24px; }
+  .play-file dl > div { grid-template-columns: minmax(0, 1fr); }
+}

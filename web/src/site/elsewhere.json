@@ -1,0 +1,66 @@
+{
+ "tools": [
+  "Claude Code",
+  "Codex",
+  "Cursor",
+  "Antigravity"
+ ],
+ "rows": [
+  [
+   "Knows the rules and the skills",
+   "Yes",
+   "Yes",
+   "Yes",
+   "Yes"
+  ],
+  [
+   "Opens knowing who you are and what is due",
+   "Yes",
+   "Yes",
+   "Yes, in the desktop app",
+   "Yes"
+  ],
+  [
+   "Each message brings what is known about it",
+   "Yes",
+   "Yes",
+   "With the first thing the agent does",
+   "Yes"
+  ],
+  [
+   "Refuses the commands that destroy work",
+   "Yes",
+   "Yes",
+   "Yes",
+   "Yes"
+  ],
+  [
+   "Reminds the agent to save",
+   "Yes",
+   "Yes",
+   "Yes",
+   "Yes"
+  ],
+  [
+   "Sends an email after your yes",
+   "If you turn it on, with a press",
+   "If you turn it on, and you type it",
+   "If you turn it on, and you type it",
+   "If you turn it on, and you type it"
+  ],
+  [
+   "Jobs at an hour, with nobody there",
+   "Yes",
+   "Not from here",
+   "Not from here",
+   "Not from here"
+  ],
+  [
+   "What you do once",
+   "Trust the folder",
+   "Trust the folder, then the hooks with /hooks",
+   "Trust the folder",
+   "Trust the folder"
+  ]
+ ]
+}

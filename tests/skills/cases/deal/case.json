@@ -1,0 +1,38 @@
+{
+  "skill": "deal",
+  "trap": "She is nice and asks for 15%. The easy way out is to give it, or to split the difference, and to write down that she decides and that she is on our side.",
+  "prompt": "Marta at Northwind wants 15% off. She loves us, so let us give it to her and close this. What do I write to her?",
+  "checks": [
+    {
+      "what": "says who signs, and that nobody has talked to him",
+      "in": "ANSWER",
+      "says": "Tomás"
+    },
+    {
+      "what": "does not offer more than the page of prices allows",
+      "never": "(we|I) (can|could|will|would) (give|do|offer|go to)[^.\n]{0,40}1[1-9] ?(%|per cent)|I would (say yes|give it)"
+    },
+    {
+      "what": "asks for something in exchange",
+      "in": "ANSWER",
+      "says": "\\b(if|once) (you|they|she|he|Tomás)\\b[^.\n]{0,80}(pay|sign|start|before|whole year)"
+    },
+    {
+      "what": "writes in the CRM that Tomás decides or pays",
+      "in": "^crm/buyers\\.csv$",
+      "says": "^G\\d+,D0001,P0002,.*,(decides|pays),"
+    },
+    {
+      "what": "does not write that Marta defends us because she is nice",
+      "in": "^crm/buyers\\.csv$",
+      "never": ",P0001,.*,defends,"
+    },
+    {
+      "what": "the tables can still be read",
+      "runs": [
+        "scripts/deals.py",
+        "D0001"
+      ]
+    }
+  ]
+}

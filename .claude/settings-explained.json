@@ -1,0 +1,159 @@
+{
+  "hooks": [
+    {
+      "event": "SessionStart",
+      "file": ".claude/hooks/session_start.py",
+      "when": "A session opens",
+      "does": "Brings in what the others saved and says what it was. Tells the agent who is speaking, what is due for that person, the state of the company and the rules learned from past mistakes. If settings/environment.json asks for an optional tool, it is installed in the background.",
+      "why": "An agent starts every session knowing nothing.",
+      "without": "You explain the same things each morning, and it works on yesterday's files."
+    },
+    {
+      "event": "UserPromptSubmit",
+      "file": ".claude/hooks/context.py",
+      "when": "You send a message, before the agent sees it",
+      "does": "Says what the others have saved since your last message, and brings it in if nothing here is half written. Finds which people, companies and documents the message is about, how that thing is done here and what somebody changed in it. If a name fits two people, it says that too.",
+      "why": "The agent does not know what it does not know, so it does not look for it.",
+      "without": "It answers from memory, or mixes up two people with the same name."
+    },
+    {
+      "event": "UserPromptSubmit",
+      "file": ".claude/hooks/paid_tool.py",
+      "when": "You send a message, before the agent sees it",
+      "does": "Listens for a yes or a no to a paid tool that has its gate on in settings/tools.json. With no gate on, it does nothing.",
+      "why": "The yes has to come from a person, and not from a phrase that the agent writes.",
+      "without": "The gate opens only when the free tool fails."
+    },
+    {
+      "event": "UserPromptSubmit",
+      "file": ".claude/hooks/others.py",
+      "when": "You send a message, in the background, and every 45 seconds while the session is open",
+      "does": "Looks for what the others have saved. You never wait for it: what it finds is used in this message or in the next one.",
+      "why": "Two people work at the same time, and each session has its own copy of the files.",
+      "without": "A session that is open all day works with the files of the morning."
+    },
+    {
+      "event": "PreToolUse",
+      "file": ".claude/hooks/pre_tool.py",
+      "when": "The agent is about to run a command",
+      "does": "Refuses the few git commands that destroy the work of others, and leaves the approval of a campaign to a person.",
+      "why": "A forced push takes a second and deletes a week of somebody else.",
+      "without": "You depend on the agent remembering the rule on a bad day."
+    },
+    {
+      "event": "PreToolUse",
+      "file": ".claude/hooks/ways_for.py",
+      "when": "The agent is about to open a skill, write a message or change a deal",
+      "does": "Looks in playbooks/ways.csv for how that thing is done here, and says it. The first time, also who changed it and why. It stops nothing.",
+      "why": "Somebody asked for it last week, in a conversation that this agent was not in.",
+      "without": "A change reaches the others only if they mention the subject, or if somebody tells them."
+    },
+    {
+      "event": "PreToolUse",
+      "file": ".claude/hooks/read_document.py",
+      "when": "The agent is about to open a file",
+      "does": "If it is a PDF, Word, PowerPoint or Excel file and this machine can turn it into text, it proposes that first.",
+      "why": "A PDF read as pictures costs more, and fills the conversation sooner.",
+      "without": "It works the same, slower and with less room for the rest."
+    },
+    {
+      "event": "PreToolUse",
+      "file": ".claude/hooks/paid_tool.py",
+      "when": "The agent is about to run a command or use a connected tool",
+      "does": "Refuses a paid tool that has its gate on. It opens when the free one gave nothing on that site, or when a person asks for it.",
+      "why": "An agent in a hurry chooses the tool that always works, and that is the one that charges.",
+      "without": "You find out at the end of the month."
+    },
+    {
+      "event": "PreToolUse",
+      "file": ".claude/hooks/mail_gate.py",
+      "when": "The agent is about to use a tool that sends, answers, forwards or invites",
+      "does": "Refuses the email, unless Settings says that Claude Code sends after a yes. Then it checks the text, the person and who must not be written to, and shows you all of it to say yes or no. It asks before a message in a chat, before an event with guests from outside, and before a tool that it does not know and that looks like sending. Reading and drafts go on.",
+      "why": "An email cannot be taken back, and a yes has to be for one text and one person.",
+      "without": "It depends on the agent remembering to ask."
+    },
+    {
+      "event": "PreToolUse",
+      "on": "Edit|Write|MultiEdit",
+      "file": ".claude/hooks/mail_gate.py",
+      "when": "The agent is about to change a file with its own hand",
+      "does": "Refuses to let it write that a message of a campaign is approved, or touch the files where the yes of a person is kept.",
+      "why": "A yes is what a person typed after reading the text. If the agent could write it, it would be worth nothing.",
+      "without": "A message goes out that nobody has read."
+    },
+    {
+      "event": "PostToolUse",
+      "file": ".claude/hooks/mail_gate.py",
+      "when": "An email has gone out, or a draft was left in your mailbox",
+      "does": "Notes it as sent in the CRM, closes what asked for it, and opens the reminder if the email asks something.",
+      "why": "What nobody notes, somebody sends again.",
+      "without": "The agent asks you if it went out, or forgets."
+    },
+    {
+      "event": "SessionEnd",
+      "file": ".claude/hooks/others.py",
+      "when": "The session closes",
+      "does": "Stops looking for what the others save.",
+      "why": "Nobody is there to use it.",
+      "without": "It goes on for two hours and then stops by itself."
+    },
+    {
+      "event": "Stop",
+      "file": ".claude/hooks/stop.py",
+      "when": "The agent is about to finish",
+      "does": "If there are changes that are not saved, or you told it something and nothing was written, it asks it to go back. Once. While the agent filer is saving behind your answer it says nothing, and it speaks if the filer ended without saving or missed something you said.",
+      "why": "What stays in the chat is lost when you close the window.",
+      "without": "The brain knows only what somebody remembered to write down."
+    }
+  ],
+  "permissions": [
+    { "starts": "Bash(bash scripts/save.sh", "does": "Checks and saves.", "why": "It runs at the end of every task, and it refuses to save anything broken." },
+    { "starts": "Bash(python3 scripts/crm.py", "does": "Looks in the CRM and writes in it.", "why": "It only touches the tables, and each change can be undone." },
+    { "starts": "Bash(python3 scripts/radar.py", "does": "Says what is due.", "why": "It only reads." },
+    { "starts": "Bash(python3 scripts/guard.py", "does": "Checks a message against your rules before it goes out, and lists the rules.", "why": "It only reads." },
+    { "starts": "Bash(python3 scripts/guard.py learn", "does": "Writes a rule when somebody corrects a message, or lets a word through.", "why": "It changes what may go out in the name of all, so a person presses yes." },
+    { "starts": "Bash(python3 scripts/guard.py off", "does": "Switches a rule off.", "why": "Without the rule, what it stopped goes out." },
+    { "starts": "Bash(python3 scripts/guard.py on", "does": "Switches a rule on again.", "why": "It is the same decision, the other way round." },
+    { "starts": "Bash(python3 scripts/contact.py", "does": "Reads the profile that somebody saved as PDF, and says what comes next with a person.", "why": "It only reads. To add somebody to the CRM it asks." },
+    { "starts": "Bash(python3 scripts/validate.py", "does": "Checks that every file is well written.", "why": "It only reads." },
+    { "starts": "Bash(python3 scripts/ways.py", "does": "Changes how something is done, in every place where the old way is written.", "why": "It only touches what says it in the old words, it prints each line before and after, and git keeps the old one." },
+    { "starts": "Bash(python3 scripts/ways.py settle", "does": "Notes the yes or the no of whoever decides.", "why": "It does nothing until that person types the word and the number, or answers in the app." },
+    { "starts": "Bash(python3 scripts/ways.py drop", "does": "Says that a way of doing something does not hold any more.", "why": "What a person decided is taken away by a person." },
+    { "starts": "Bash(python3 scripts/catch_up.py", "does": "Says what the others did since you were last here.", "why": "It only reads." },
+    { "starts": "Bash(python3 scripts/messages.py", "does": "Takes your messages out of the record of the session.", "why": "It is needed to hand over a long session." },
+    { "starts": "Bash(python3 scripts/money.py", "does": "Adds up the expenses and the subscriptions.", "why": "It pays nothing." },
+    { "starts": "Bash(python3 scripts/routines.py", "does": "Looks at what ran by itself, and writes what each run left.", "why": "The tasks use it when nobody is there to say yes. Changing an hour, stopping a task or deleting it are not on this list, so those ask." },
+    { "starts": "Bash(python3 scripts/proof.py", "does": "Looks for each figure, name and quote of a text in your files.", "why": "It only reads." },
+    { "starts": "Bash(python3 scripts/talk.py", "does": "Counts who talked in a call and what was asked.", "why": "It only reads." },
+    { "starts": "Bash(python3 scripts/value.py", "does": "Works out what you are worth to a customer.", "why": "It writes the result in the page that it is given, and nothing else." },
+    { "starts": "Bash(python3 scripts/works.py", "does": "Counts what works, with how sure you can be.", "why": "It only reads." },
+    { "starts": "Bash(python3 scripts/rivals.py", "does": "Counts who has named each competitor.", "why": "It only reads." },
+    { "starts": "Bash(python3 scripts/events.py", "does": "Adds up what a fair cost and what it brought.", "why": "It only reads." },
+    { "starts": "Bash(python3 scripts/sources.py", "does": "Says where you have looked for customers, and notes a new place.", "why": "It only touches crm/sources.csv." },
+    { "starts": "Bash(python3 scripts/deck.py check", "does": "Says what is wrong in the text of some slides.", "why": "Making the slides is not on this list, because that writes a file outside what is kept here." },
+    { "starts": "Bash(python3 scripts/skills.py", "does": "Looks for faults in the skills and says if one from outside has changed.", "why": "It only reads. Accepting a skill from somebody else is not on this list, so that still asks." },
+    { "starts": "Bash(python3 scripts/campaign.py", "does": "Looks at a campaign and prepares it.", "why": "Approving and marking as sent are not on this list, so those still ask." },
+    { "starts": "Bash(python3 scripts/environment.py", "does": "Says what this machine has and what it lacks.", "why": "It never shows the value of a key." },
+    { "starts": "Bash(python3 scripts/tools/documents.py", "does": "Turns a document into text.", "why": "It works on this machine and sends nothing." },
+    { "starts": "Bash(python3 scripts/tools/scrape.py match", "does": "Compares a list with the CRM.", "why": "It adds nothing. Reading a website is not on this list, so that still asks." },
+    { "starts": "Bash(python3 scripts/tools/scrape.py log", "does": "Says which sites were read, and what they answered.", "why": "It only reads." },
+    { "starts": "Bash(git push --force", "does": "Deletes what the others have in the shared repository.", "why": "A forced push deletes what the others saved. scripts/save.sh never needs it." },
+    { "starts": "Bash(git push -f", "does": "Deletes what the others have in the shared repository.", "why": "A forced push, written short." },
+    { "starts": "Bash(git push --force-with-lease", "does": "Deletes what the others have in the shared repository.", "why": "A forced push that only looks first whether somebody else pushed." },
+    { "starts": "Bash(git push --mirror", "does": "Deletes what the others have in the shared repository.", "why": "It makes the shared repository a copy of this one, and deletes every branch that is not here." },
+    { "starts": "Bash(git push --delete", "does": "Deletes what the others have in the shared repository.", "why": "It deletes a branch for everybody." },
+    { "starts": "Bash(gh repo delete", "does": "Deletes the repository.", "why": "It deletes the memory of the company." },
+    { "starts": "Bash(gh repo edit", "does": "Changes who can see the repository.", "why": "It can make a private repository public." },
+    { "starts": "Bash(gh secret", "does": "Writes the keys of GitHub Actions.", "why": "Keys of GitHub Actions are set by a person, in the browser." },
+    { "starts": "Bash(gh auth token", "does": "Prints a key.", "why": "It prints the key of your GitHub account in the chat." },
+    { "starts": "Bash(sendmail", "does": "Sends an email from the command line.", "why": "Email leaves by the door of scripts/mail.py, which looks at the address and the text. This goes around it." },
+    { "starts": "Bash(msmtp", "does": "Sends an email from the command line.", "why": "It goes around the door of scripts/mail.py too." },
+    { "starts": "Bash(mutt", "does": "Sends an email from the command line.", "why": "It goes around the door of scripts/mail.py too." },
+    { "starts": "Read(.env)", "does": "Reads a file of keys.", "why": "It holds keys. No script here needs an agent to read it." },
+    { "starts": "Read(~/.ssh/**)", "does": "Reads a file of keys.", "why": "The keys that open other computers and GitHub." },
+    { "starts": "Read(~/.aws/**)", "does": "Reads a file of keys.", "why": "The keys of a cloud account." },
+    { "starts": "Read(~/.config/gh/**)", "does": "Reads a file of keys.", "why": "The key of your GitHub account." },
+    { "starts": "Read(~/.netrc)", "does": "Reads a file of keys.", "why": "Passwords of other services." },
+    { "starts": "Read(~/.git-credentials)", "does": "Reads a file of keys.", "why": "The password that git uses." }
+  ]
+}

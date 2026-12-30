@@ -1,0 +1,21 @@
+{
+  "description": "The hooks of this brain in Codex. Open /hooks once to read and trust them. The list of what runs is .claude/settings.json.",
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/.claude/hooks/elsewhere.py\" codex", "commandWindows": "py -3 -c \"import subprocess as s,sys;r=s.run(['git','rev-parse','--show-toplevel'],capture_output=True,text=True).stdout.strip();c=s.run([sys.executable,r+'/.claude/hooks/elsewhere.py','codex']).returncode;sys.exit(c)\"", "timeout": 30, "additionalContextLimit": 5000, "statusMessage": "Reading the brain" }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/.claude/hooks/elsewhere.py\" codex", "commandWindows": "py -3 -c \"import subprocess as s,sys;r=s.run(['git','rev-parse','--show-toplevel'],capture_output=True,text=True).stdout.strip();c=s.run([sys.executable,r+'/.claude/hooks/elsewhere.py','codex']).returncode;sys.exit(c)\"", "timeout": 20, "additionalContextLimit": 5000, "statusMessage": "Looking for who and what this is about" }] }
+    ],
+    "PreToolUse": [
+      { "hooks": [{ "type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/.claude/hooks/elsewhere.py\" codex", "commandWindows": "py -3 -c \"import subprocess as s,sys;r=s.run(['git','rev-parse','--show-toplevel'],capture_output=True,text=True).stdout.strip();c=s.run([sys.executable,r+'/.claude/hooks/elsewhere.py','codex']).returncode;sys.exit(c)\"", "timeout": 20 }] },
+      { "matcher": "mcp__.*", "hooks": [{ "type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/.claude/hooks/elsewhere.py\" codex connected || exit 2", "commandWindows": "py -3 -c \"import subprocess as s,sys;r=s.run(['git','rev-parse','--show-toplevel'],capture_output=True,text=True).stdout.strip();c=s.run([sys.executable,r+'/.claude/hooks/elsewhere.py','codex','connected']).returncode;sys.exit(2 if c else 0)\"", "timeout": 20 }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "mcp__.*", "hooks": [{ "type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/.claude/hooks/elsewhere.py\" codex", "commandWindows": "py -3 -c \"import subprocess as s,sys;r=s.run(['git','rev-parse','--show-toplevel'],capture_output=True,text=True).stdout.strip();c=s.run([sys.executable,r+'/.claude/hooks/elsewhere.py','codex']).returncode;sys.exit(c)\"", "timeout": 20 }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/.claude/hooks/elsewhere.py\" codex", "commandWindows": "py -3 -c \"import subprocess as s,sys;r=s.run(['git','rev-parse','--show-toplevel'],capture_output=True,text=True).stdout.strip();c=s.run([sys.executable,r+'/.claude/hooks/elsewhere.py','codex']).returncode;sys.exit(c)\"", "timeout": 25, "statusMessage": "Is everything saved?" }] }
+    ]
+  }
+}

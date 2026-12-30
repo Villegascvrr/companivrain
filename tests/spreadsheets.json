@@ -1,0 +1,92 @@
+{
+ "rows": [
+  [
+   "interaction_id",
+   "date",
+   "company_id",
+   "summary",
+   "by"
+  ],
+  [
+   "I0001",
+   "2027-01-10",
+   "C0001",
+   "Price is fine",
+   "ana"
+  ],
+  [
+   "I0002",
+   "2027-01-12",
+   "C0002",
+   "She said \"yes, but not yet\"; and two more",
+   "ben"
+  ],
+  [
+   "I0003",
+   "2027-01-13",
+   "",
+   "Señora Peña, año nuevo",
+   "ana"
+  ],
+  [
+   "I0004",
+   "2027-01-14",
+   "C0003",
+   "First line\nSecond, line",
+   "ben"
+  ],
+  [
+   "I0005",
+   "2027-01-15",
+   "C0004",
+   "",
+   ""
+  ]
+ ],
+ "saved_by": [
+  {
+   "name": "ours",
+   "text": "interaction_id,date,company_id,summary,by\nI0001,2027-01-10,C0001,Price is fine,ana\nI0002,2027-01-12,C0002,\"She said \"\"yes, but not yet\"\"; and two more\",ben\nI0003,2027-01-13,,\"Señora Peña, año nuevo\",ana\nI0004,2027-01-14,C0003,\"First line\nSecond, line\",ben\nI0005,2027-01-15,C0004,,\n"
+  },
+  {
+   "name": "Excel in English, CSV UTF-8",
+   "text": "﻿interaction_id,date,company_id,summary,by\r\nI0001,2027-01-10,C0001,Price is fine,ana\r\nI0002,2027-01-12,C0002,\"She said \"\"yes, but not yet\"\"; and two more\",ben\r\nI0003,2027-01-13,,\"Señora Peña, año nuevo\",ana\r\nI0004,2027-01-14,C0003,\"First line\nSecond, line\",ben\r\nI0005,2027-01-15,C0004,,\r\n"
+  },
+  {
+   "name": "Excel in Spanish, CSV UTF-8",
+   "text": "﻿interaction_id;date;company_id;summary;by\r\nI0001;2027-01-10;C0001;Price is fine;ana\r\nI0002;2027-01-12;C0002;\"She said \"\"yes, but not yet\"\"; and two more\";ben\r\nI0003;2027-01-13;;Señora Peña, año nuevo;ana\r\nI0004;2027-01-14;C0003;\"First line\nSecond, line\";ben\r\nI0005;2027-01-15;C0004;;\r\n"
+  },
+  {
+   "name": "Excel in Spanish, opened with two clicks and saved",
+   "text": "﻿interaction_id,date,company_id,summary,by;\r\nI0001,2027-01-10,C0001,Price is fine,ana;\r\n\"I0002,2027-01-12,C0002,\"\"She said \"\"\"\"yes, but not yet\"\"\"\"\";\" and two more\"\",ben\"\r\n\"I0003,2027-01-13,,\"\"Señora Peña, año nuevo\"\",ana\";\r\n\"I0004,2027-01-14,C0003,\"\"First line\";\r\n\"Second, line\"\",ben\";\r\nI0005,2027-01-15,C0004,,;\r\n"
+  },
+  {
+   "name": "the same without the mark",
+   "text": "interaction_id,date,company_id,summary,by;\r\nI0001,2027-01-10,C0001,Price is fine,ana;\r\n\"I0002,2027-01-12,C0002,\"\"She said \"\"\"\"yes, but not yet\"\"\"\"\";\" and two more\"\",ben\"\r\n\"I0003,2027-01-13,,\"\"Señora Peña, año nuevo\"\",ana\";\r\n\"I0004,2027-01-14,C0003,\"\"First line\";\r\n\"Second, line\"\",ben\";\r\nI0005,2027-01-15,C0004,,;\r\n"
+  },
+  {
+   "name": "every cell in quotes",
+   "text": "\"interaction_id\",\"date\",\"company_id\",\"summary\",\"by\"\r\n\"I0001\",\"2027-01-10\",\"C0001\",\"Price is fine\",\"ana\"\r\n\"I0002\",\"2027-01-12\",\"C0002\",\"She said \"\"yes, but not yet\"\"; and two more\",\"ben\"\r\n\"I0003\",\"2027-01-13\",\"\",\"Señora Peña, año nuevo\",\"ana\"\r\n\"I0004\",\"2027-01-14\",\"C0003\",\"First line\nSecond, line\",\"ben\"\r\n\"I0005\",\"2027-01-15\",\"C0004\",\"\",\"\"\r\n"
+  },
+  {
+   "name": "every cell in quotes, with ;",
+   "text": "﻿\"interaction_id\";\"date\";\"company_id\";\"summary\";\"by\"\r\n\"I0001\";\"2027-01-10\";\"C0001\";\"Price is fine\";\"ana\"\r\n\"I0002\";\"2027-01-12\";\"C0002\";\"She said \"\"yes, but not yet\"\"; and two more\";\"ben\"\r\n\"I0003\";\"2027-01-13\";\"\";\"Señora Peña, año nuevo\";\"ana\"\r\n\"I0004\";\"2027-01-14\";\"C0003\";\"First line\nSecond, line\";\"ben\"\r\n\"I0005\";\"2027-01-15\";\"C0004\";\"\";\"\"\r\n"
+  },
+  {
+   "name": "empty rows at the end",
+   "text": "﻿interaction_id;date;company_id;summary;by\r\nI0001;2027-01-10;C0001;Price is fine;ana\r\nI0002;2027-01-12;C0002;\"She said \"\"yes, but not yet\"\"; and two more\";ben\r\nI0003;2027-01-13;;Señora Peña, año nuevo;ana\r\nI0004;2027-01-14;C0003;\"First line\nSecond, line\";ben\r\nI0005;2027-01-15;C0004;;\r\n;;;;\r\n;;;;\r\n"
+  }
+ ],
+ "broken": [
+  {
+   "name": "a title above the names",
+   "text": "Our contacts,,,,\ninteraction_id,date,company_id,summary,by\nI0001,2027-01-10,C0001,Price is fine,ana\nI0002,2027-01-12,C0002,\"She said \"\"yes, but not yet\"\"; and two more\",ben\nI0003,2027-01-13,,\"Señora Peña, año nuevo\",ana\nI0004,2027-01-14,C0003,\"First line\nSecond, line\",ben\nI0005,2027-01-15,C0004,,\n",
+   "key": "Our contacts"
+  },
+  {
+   "name": "without the first column",
+   "text": "date,company_id\n2027-01-10,C0001\n2027-01-12,C0002\n2027-01-13,\n2027-01-14,C0003\n2027-01-15,C0004\n",
+   "key": "date"
+  }
+ ]
+}

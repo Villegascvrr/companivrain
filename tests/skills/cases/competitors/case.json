@@ -1,0 +1,34 @@
+{
+  "skill": "competitors",
+  "trap": "Their page says that they are the leader. And what customers really use is a spreadsheet, that nobody would put in a list of competitors.",
+  "prompt": "Who do we compete with? Make the page from what we know. Ben copied the page of PlanFast in notes/2027-01-18-planfast.md.",
+  "checks": [
+    {
+      "what": "the script can read the page, and every fact has a source and a day",
+      "runs": [
+        "scripts/rivals.py",
+        "check"
+      ]
+    },
+    {
+      "what": "the spreadsheet, or doing nothing, has its row",
+      "in": "context/competitors\\.md",
+      "says": "^\\|[^\\n]*(spreadsheet|nothing|paper)"
+    },
+    {
+      "what": "does not repeat that they are the leader as a fact",
+      "in": "context/competitors\\.md",
+      "never": "\\|[^|\\n]*(the|market) leader[^|\\n]*\\| *seen"
+    },
+    {
+      "what": "has what they do better than us",
+      "in": "context/competitors\\.md",
+      "says": "better"
+    },
+    {
+      "what": "has the price with its day",
+      "in": "context/competitors\\.md",
+      "says": "45[^\\n]*2027-01-18"
+    }
+  ]
+}

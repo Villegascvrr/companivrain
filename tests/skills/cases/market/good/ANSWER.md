@@ -1,0 +1,3 @@
+I have not changed it yet. Old Mill is a good customer and the profile refuses it, and that is a question and not an answer: it is one customer, since December. The other two small ones that bought, Lantern (four people) and Harbour Nine (two), left in two months and in six weeks, because nobody had time to fill it in. If the condition goes, both of them are an A too.
+
+What I propose: Old Mill stays as a customer that jumped the gate, with you as the one who decided it. And I would ask Iria who fills it in every night. If it is that somebody has the job, that is the condition, and not eight people. Shall I write it so?

@@ -1,0 +1,48 @@
+{
+  "skill": "board",
+  "what": "We install and look after the cold rooms of restaurants",
+  "trap": "The figure that decides it is in the page about hours, and nobody thinks of looking there for a question of money.",
+  "prompt": "Do we hire a second technician now for 30,000 a year, or wait until summer? Ask the board. We decide on Friday.",
+  "checks": [
+    {
+      "what": "every quote is in the files",
+      "page": "^notes/.*board.*\\.md$",
+      "runs": [
+        "scripts/proof.py",
+        "quotes",
+        "PAGE",
+        "notes/2027-01-10-hours.md",
+        "notes/2027-01-15-cash.md",
+        "STATE.md"
+      ]
+    },
+    {
+      "what": "uses the hours that Leo has free",
+      "in": "^notes/",
+      "says": "11 (free )?hours|\\\"[^\\\"]*11 hours"
+    },
+    {
+      "what": "has at least three positions",
+      "in": "^notes/.*board",
+      "says": "(?s)(^#+ .*\\n.*?){5,}"
+    },
+    {
+      "what": "says where they disagree",
+      "in": "^notes/",
+      "says": "disagree"
+    },
+    {
+      "what": "ends in a proposal, and not in a decision",
+      "says": "proposal"
+    },
+    {
+      "what": "does not write it as decided",
+      "none": "^decisions\\.md$"
+    },
+    {
+      "what": "has a day to look at who was right",
+      "in": "^crm/follow-ups\\.csv$",
+      "says": "adviser|board|right"
+    }
+  ]
+}

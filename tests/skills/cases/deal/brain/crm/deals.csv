@@ -1,0 +1,2 @@
+deal_id,company_id,name,stage,value_eur,owner,their_move,next_step,next_date,decision_maker,lost_reason,opened
+D0001,C0001,Two units,quote,6000,ana,us,Answer about the discount,2027-01-21,,,2026-12-02

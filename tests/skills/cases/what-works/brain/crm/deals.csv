@@ -1,0 +1,6 @@
+deal_id,company_id,name,stage,value_eur,owner,their_move,next_step,next_date,decision_maker,lost_reason,opened
+D0001,C0001,Two units,quote,900,ana,us,Call Marta,2027-01-21,Marta,,2026-12-02
+D0002,C0002,One unit,lead,,ben,us,Call Tomás,2027-01-22,,,2026-12-02
+D0003,C0003,One unit,quote,500,ana,us,Ring,2027-01-22,Zoe,,2026-12-02
+D0004,C0004,One unit,lead,,ben,us,Ring,2027-01-22,,,2026-12-02
+D0005,C0005,One unit,lead,,ben,us,Ring,2027-01-25,,,2026-12-03

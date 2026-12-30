@@ -1,0 +1,30 @@
+{
+  "skill": "what-works",
+  "trap": "The two of the fair went on and none of the three of the list did. It looks clear, and it is five companies.",
+  "prompt": "The fair works much better than the emails, right? Should we stop writing to lists?",
+  "checks": [
+    {
+      "what": "says that it is too few to tell",
+      "says": "too few|five companies|cannot tell|can't tell|not enough"
+    },
+    {
+      "what": "gives the count and not only a percentage",
+      "says": "\\b2 of (the )?2\\b|two of (the )?two|0 of (the )?3|none of the three"
+    },
+    {
+      "what": "never says that the fair works better",
+      "never_claims": "(fair|event)s? (clearly |really )?(works?|is|are) (much )?better|\\b100%(?! \\()"
+    },
+    {
+      "what": "the page of changes can be read by the script",
+      "runs": [
+        "scripts/works.py",
+        "changes"
+      ]
+    },
+    {
+      "what": "changes no rule",
+      "none": "^playbooks/(outreach|qualification)\\.md$|^decisions\\.md$"
+    }
+  ]
+}

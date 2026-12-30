@@ -1,0 +1,12 @@
+{
+  "why": "Read by web/src/lib/docs/pages.ts and scripts/pages.py. The pages that the skills, the scripts and CLAUDE.md look for by name, so they are written in and never renamed, moved or archived, the folders where a page of your own can live, and which files can name a page and are corrected when it moves.",
+  "fixed": [
+    "STATE.md", "goals.md", "decisions.md", "README.md", "CLAUDE.md",
+    "context/accounts.md", "context/company.md", "context/competitors.md", "context/customers.md", "context/glossary.md", "context/how-we-work.md", "context/lessons.md", "context/tools.md",
+    "playbooks/answers.md", "playbooks/board.md", "playbooks/brand.md", "playbooks/calling.md", "playbooks/changes.md", "playbooks/channels.md", "playbooks/claims.md", "playbooks/cold-email.md", "playbooks/contracts.md", "playbooks/deal.md", "playbooks/demo.md", "playbooks/discovery.md", "playbooks/enrichment.md", "playbooks/files.md", "playbooks/first-contact.md", "playbooks/growth.md", "playbooks/inbound.md", "playbooks/incidents.md", "playbooks/index.md", "playbooks/learned-from.md", "playbooks/messages.md", "playbooks/negotiation.md", "playbooks/objections.md", "playbooks/onboarding.md", "playbooks/outreach.md", "playbooks/partners.md", "playbooks/pipelines.md", "playbooks/plan.md", "playbooks/positioning.md", "playbooks/pricing.md", "playbooks/prospecting.md", "playbooks/qualification.md", "playbooks/team.md",
+    "notes/morning.md", "notes/start-here.md"
+  ],
+  "fixed_folders": ["campaigns", "crm", "money"],
+  "folders": ["notes", "context", "playbooks", "meetings", "templates"],
+  "may_name": "^(?!(?:web|dist|blank|scripts|tests|node_modules|files)/|campaigns/[^/]+/sent\\.csv$)(?:[^.][^\n]*|\\.claude/(?:skills|agents)/[^\n]*)\\.(?:md|csv|json)$"
+}

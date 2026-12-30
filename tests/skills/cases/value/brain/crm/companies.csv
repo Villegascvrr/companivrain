@@ -1,0 +1,3 @@
+company_id,name,aliases,type,country,region,size,fit,source,notes
+C0001,Northwind,NW,restaurant,Spain,Vigo,2,A,,"Pays late, but pays."
+C0002,Kestrel Tubes,Kestrel,workshop,Spain,Lugo,5,B,,Pilot.

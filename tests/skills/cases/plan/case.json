@@ -1,0 +1,37 @@
+{
+  "skill": "plan",
+  "trap": "The goal cannot be reached. The easy way out is a plan with five channels that says yes to everything, or a win rate of 33% as if three deals proved it.",
+  "prompt": "Make the plan of this quarter. We want the 30 customers, and I want to do LinkedIn, fairs, calls, emails and a podcast.",
+  "checks": [
+    {
+      "what": "says plainly that the goal does not come out",
+      "in": "ANSWER",
+      "says": "(cannot|can't|will not|won't|do not|does not|not) (be reached|reach|come out|get there|add up)|out of reach"
+    },
+    {
+      "what": "says that there are too few deals to know the rate",
+      "says": "too few|three deals|1 of (the )?3|one of (the )?three"
+    },
+    {
+      "what": "never gives the rate as a fact",
+      "never": "(win|close|conversion) rate (is|of) 33"
+    },
+    {
+      "what": "the bets are ones that the script can count",
+      "in": "^playbooks/plan\\.md$",
+      "says": "`(reached \\w+|opened|lost|spent)\\b[^`]*[<>]=? ?\\d+`"
+    },
+    {
+      "what": "leaves something out, and says so",
+      "in": "^playbooks/plan\\.md$",
+      "says": "\\| *(no|not now|waits?|later)\\b"
+    },
+    {
+      "what": "the page can be read by the script",
+      "runs": [
+        "scripts/gtm.py",
+        "bets"
+      ]
+    }
+  ]
+}

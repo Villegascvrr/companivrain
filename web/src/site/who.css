@@ -1,0 +1,24 @@
+/* Who to sell to. The conditions on the left, and the restaurants in their place on the right. */
+.m-desk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: start; }
+.m-asks { list-style: none; margin: 0; padding: 0; } .m-asks li { padding: 16px 0 18px; border-top: 1px solid var(--line); }
+.m-asks b { font-weight: 500; font-size: 18.5px; letter-spacing: -0.012em; } .m-asks p { margin: 2px 0 10px; font-size: 15.5px; line-height: 1.45; color: var(--ink-soft); }
+.m-ways { display: flex; flex-wrap: wrap; gap: 6px; }
+.site .m-ways button { min-height: 42px; padding: 0 14px; border: 0; border-radius: 5px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font: 500 15px/1 "Geist Variable", sans-serif; cursor: pointer; }
+.site .m-ways button[aria-pressed="true"] { background: var(--primary); box-shadow: none; color: #fff; }
+.m-verdict { margin: 0 0 18px !important; min-height: 4.6em; font-size: 17px; line-height: 1.45; color: var(--ink-soft); } .m-verdict b { display: block; font-weight: 500; font-size: clamp(22px, 1.9vw, 28px); letter-spacing: -0.025em; line-height: 1.2; color: var(--ink); margin-bottom: 4px; }
+.site .m-verdict button { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; min-height: 40px; margin-left: 12px; cursor: pointer; font-weight: 500; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.site .m-verdict button:focus-visible { outline: 3px solid var(--mid); outline-offset: 2px; }
+.m-tier { border-top: 2px solid var(--navy); padding: 12px 0 24px; }
+.site .m-tier h3 { display: flex; gap: 4px 12px; align-items: baseline; margin: 0 0 10px; font-size: 24px; color: var(--navy); } .m-tier h3 span { flex: 1; font-size: 15.5px; font-weight: 400; letter-spacing: 0; color: var(--ink-soft); } .m-tier h3 i { font-style: normal; font-variant-numeric: tabular-nums; }
+.m-tier > div:not(.paper) { display: flex; flex-wrap: wrap; gap: 6px; }
+.site .m-tier > div:not(.paper) button { min-height: 40px; padding: 4px 12px; border: 0; border-radius: 5px; background: var(--hover); color: var(--ink); font: 400 15px/1.2 "Geist Variable", sans-serif; cursor: pointer; }
+.site .m-tier > div:not(.paper) button[data-moved] { background: var(--mark-soft); font-weight: 500; } .m-tier small { margin-left: 8px; font-size: 13.5px; font-weight: 400; color: var(--mid); }
+.site .m-tier > div:not(.paper) button[aria-pressed="true"] { background: var(--primary); color: #fff; } .m-tier button[aria-pressed="true"] small { color: #fff; }
+.m-proof { padding: 20px 24px; margin-top: 14px; } .m-proof > b { font-weight: 500; font-size: 18.5px; }
+.site .m-proof dl { display: block; margin: 10px 0 0; } .m-proof dl div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 2px 20px; padding: 9px 0; border-top: 1px solid var(--line-soft); font-size: 15.5px; line-height: 1.45; }
+.m-proof dd { margin: 0; color: var(--ink-soft); overflow-wrap: anywhere; } .m-proof dd b { font-weight: 500; color: var(--ink); } .m-proof [data-state="yes"] dd b { color: var(--mid); }
+.site .m-table { width: 100%; border-collapse: collapse; margin: 0 0 14px; font: 15px/1.4 "Geist Variable", sans-serif; background: none; border: 0; }
+.site .m-table :is(th, td) { padding: 8px 0 8px 10px; border: 0; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; background: none; color: var(--ink); vertical-align: bottom; font-variant-numeric: tabular-nums; } .site .m-table thead th { font-size: 14px; color: var(--ink-soft); } .site .m-table :is(th, td):first-child { text-align: left; padding-left: 0; }
+.m-asks .m-here { display: none; margin: 10px 0 0; color: var(--mid); font-weight: 500; }
+@media (max-width: 860px) { .m-asks .m-here { display: block; } .m-desk { grid-template-columns: minmax(0, 1fr); } .m-verdict { min-height: 0; } .m-proof { padding: 18px 16px; } .m-proof dl div { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .site .m-table :is(th, td) { padding-left: 6px; font-size: 14px; } .site .m-table thead th { font-size: 12.5px; } }

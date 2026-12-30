@@ -1,0 +1,7 @@
+interaction_id,date,company_id,person_id,channel,direction,summary,by
+I0001,2026-12-01,C0001,P0001,event,both,Talked at the fair,ana
+I0002,2026-12-02,C0002,P0002,email,out,First message,ben
+I0003,2026-12-01,C0003,,event,both,Talked at the fair,ana
+I0004,2026-12-02,C0004,,email,out,First message,ben
+I0005,2026-12-03,C0005,,email,out,First message,ben
+I0006,2026-12-09,C0005,,email,in,Not now,ben

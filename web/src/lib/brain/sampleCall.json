@@ -1,0 +1,149 @@
+{
+  "about": "{company} is the name in brain.json. The sample call of the example, to walk the whole way with no key and no microphone. It is what a recording of a call in French leaves. Record a call and the public page read it from here.",
+  "company_id": "C0024",
+  "person_id": "P0024",
+  "deal_id": "D0024",
+  "closes": "F0010",
+  "file": "call 2027-03-16 10-02.webm",
+  "date": "2027-03-16",
+  "time": "10:02",
+  "language": "fr",
+  "seconds": 108,
+  "title": "first call about prices",
+  "summary": "Manolo rang Solenn Vern with the prices. She has forty covers and a charcoal grill, wants to see the numbers for two a week, and decides with her brother.",
+  "lines": [
+    {
+      "voice": 0,
+      "start": 2,
+      "end": 5,
+      "text": "Table du Vern, Solenn Vern, bonjour.",
+      "en": "Table du Vern, Solenn Vern, good morning."
+    },
+    {
+      "voice": 1,
+      "start": 6,
+      "end": 17,
+      "text": "Bonjour Solenn, c'est Manolo, de {company}. Je réponds à votre e-mail du 8 mars. Je vous préviens que j'enregistre l'appel, pour mes notes. Ça vous va ?",
+      "en": "Good morning Solenn, this is Manolo, from {company}. I am answering your email of 8 March. I should tell you that I am recording the call, for my notes. Is that all right with you?"
+    },
+    {
+      "voice": 0,
+      "start": 18,
+      "end": 29,
+      "text": "Oui, allez-y. J'ai goûté votre côte de bœuf chez mon voisin, au manoir de Rozveur. Alors, dites-moi, ça coûte combien ?",
+      "en": "Yes, go ahead. I tasted your rib of beef at my neighbour's, at Rozveur. So tell me, how much is it?"
+    },
+    {
+      "voice": 1,
+      "start": 30,
+      "end": 42,
+      "text": "35 euros la côte, dans les 1,2 kilo, pour deux personnes, livrée chez vous. C'est une commande par semaine, et c'est le même prix pour tout le monde.",
+      "en": "35 euros each, about 1.2 kilos, for two people, delivered to you. It is a weekly order, and it is the same price for everybody."
+    },
+    {
+      "voice": 0,
+      "start": 43,
+      "end": 55,
+      "text": "Même prix que Rozveur, donc. Bon. L'hiver dernier on a passé dix-neuf soirs sans côte, et deux fois je l'ai su avec la salle déjà pleine.",
+      "en": "The same price as Rozveur, then. Good. Last winter we had nineteen evenings without rib, and twice I found out with the room already full."
+    },
+    {
+      "voice": 1,
+      "start": 56,
+      "end": 62,
+      "text": "Et vous faites combien de couverts ?",
+      "en": "And how many covers do you do?"
+    },
+    {
+      "voice": 0,
+      "start": 63,
+      "end": 74,
+      "text": "Quarante, et j'ai un grill au charbon. On commencerait avec deux par semaine, pour le samedi. Mais je ne décide pas seule, il y a mon frère.",
+      "en": "Forty, and I have a charcoal grill. We would start with two a week, for Saturday. But I do not decide alone, there is my brother."
+    },
+    {
+      "voice": 1,
+      "start": 75,
+      "end": 86,
+      "text": "Bien sûr. Je vous envoie demain la feuille de prix en français, avec le calcul pour deux par semaine, et vous la regardez ensemble ?",
+      "en": "Of course. Tomorrow I will send you the price sheet in French, with the numbers for two a week, and you look at it together?"
+    },
+    {
+      "voice": 0,
+      "start": 87,
+      "end": 99,
+      "text": "Oui. Et moi je vous envoie les dates des soirs où il n'y en avait pas, vendredi au plus tard. Comme ça vous me dites combien il m'en aurait fallu.",
+      "en": "Yes. And I will send you the dates of the evenings when there was none, by Friday at the latest. Then you can tell me how many I would have needed."
+    },
+    {
+      "voice": 1,
+      "start": 100,
+      "end": 104,
+      "text": "Parfait. Merci Solenn, bonne journée.",
+      "en": "Perfect. Thank you Solenn, have a good day."
+    },
+    {
+      "voice": 0,
+      "start": 105,
+      "end": 107,
+      "text": "Bonne journée, Manolo.",
+      "en": "Have a good day, Manolo."
+    }
+  ],
+  "deal": {
+    "stage": "discovery",
+    "their_move": "us",
+    "next_step": "Send Solenn the price sheet in French, with the numbers for two a week",
+    "next_date": "2027-03-17",
+    "decision_maker": "Solenn Vern and her brother"
+  },
+  "follow_ups": [
+    {
+      "due": "2027-03-17",
+      "owner": "manolo",
+      "company_id": "C0024",
+      "what": "Send Solenn the price sheet in French, with the numbers for two a week",
+      "kind": "email",
+      "status": "open"
+    },
+    {
+      "due": "2027-03-19",
+      "owner": "manolo",
+      "company_id": "C0024",
+      "what": "Solenn sends the dates of the evenings without rib last winter. Tell her how many she would have needed",
+      "kind": "email",
+      "status": "waiting"
+    }
+  ],
+  "size": "40 covers",
+  "notes_path": "meetings/2027-03-16-table-du-vern-first-call.md",
+  "notes_title": "Table du Vern, first call about prices",
+  "notes": [
+    "**Tuesday 16 March 2027, 10:02, by phone, two minutes, in French.** Solenn Vern, owner (P0024, Table du Vern, C0024). Manolo. It was recorded, and she said yes to that. The words are in [the transcript](../archive/{transcript}), next to their translation.",
+    "",
+    "## What this changes",
+    "",
+    "- A restaurant that waited eight days for an answer is a conversation now, with a size: forty covers, two chuletones a week.",
+    "- She tasted ours at her neighbour's and asked us. The price did not surprise her.",
+    "- There is a second person who decides, and we did not know about him.",
+    "",
+    "## What was said",
+    "",
+    "- She asked for the price. Manolo gave it: 35 for each chuletón, the thick rib steak for two, in a weekly order and with the transport. \"Même prix que Rozveur, donc. Bon.\" (The same price as Rozveur, then. Good.)",
+    "- Last winter they had \"dix-neuf soirs sans côte\" (nineteen evenings without rib). Twice she found out \"avec la salle déjà pleine\" (with the room already full).",
+    "- \"On commencerait avec deux par semaine, pour le samedi.\" (We would start with two a week, for Saturday.) She has a charcoal grill.",
+    "- \"Je ne décide pas seule, il y a mon frère.\" (I do not decide alone, there is my brother.)",
+    "",
+    "## Agreed",
+    "",
+    "| What | Who | By when |",
+    "|---|---|---|",
+    "| Price sheet in French, with the numbers for two a week | Manolo | 2027-03-17 |",
+    "| The dates of the evenings without rib, \"vendredi au plus tard\" (by Friday at the latest) | Solenn Vern | 2027-03-19 |",
+    "",
+    "## Not answered",
+    "",
+    "- The name of her brother, and what he thinks.",
+    "- Who takes the box in the morning, before eleven."
+  ]
+}

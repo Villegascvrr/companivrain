@@ -1,0 +1,4 @@
+interaction_id,date,company_id,person_id,channel,direction,summary,by
+I0001,2026-12-02,C0001,P0001,event,both,"Talked at the fair. She was very nice and said that she loves it",ana
+I0002,2027-01-11,C0001,P0001,email,out,Quote for two units. 6000 a year,ana
+I0003,2027-01-18,C0001,P0001,email,in,"Asks for 15% off. She says that it is for her brother Tomás, who signs",ana

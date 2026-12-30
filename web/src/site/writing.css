@@ -1,0 +1,62 @@
+/* Go to market, the part about writing. A letter on the left and, in its margin, what a careful reader would say. */
+.w-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.site .w-pick button { min-height: 42px; padding: 0 16px; border: 0; border-radius: 5px; background: transparent; justify-content: center; text-align: center; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font: 500 15.5px/1 "Geist Variable", sans-serif; cursor: pointer; }
+.site .w-pick button[aria-pressed="true"] { background: var(--primary); box-shadow: none; color: #fff; }
+.w-desk { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px 48px; align-items: start; }
+.w-letter { position: sticky; top: 92px; overflow: hidden; }
+.w-line { display: flex; align-items: center; gap: 4px 12px; padding: 4px 24px; border-bottom: 1px solid var(--line-soft); min-height: 50px; }
+.w-line > span { color: var(--muted); font-size: 15px; width: 58px; flex: none; }
+.site .w-line input { flex: 1; min-width: 0; min-height: 42px; border: 0; padding: 0; background: transparent; font: 500 16px/1.4 "Geist Variable", sans-serif; color: var(--ink); outline: 0; box-shadow: none; }
+.w-line:focus-within { box-shadow: inset 3px 0 0 var(--mid); }
+.w-ways { display: flex; gap: 4px 18px; flex: 1; }
+.site .w-ways button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 42px; display: inline-flex; align-items: center; font-size: 16px; color: var(--muted); border-bottom: 2px solid transparent; }
+.site .w-ways button[aria-pressed="true"] { color: var(--ink); font-weight: 500; border-color: var(--mid); }
+.site .w-ways button:focus-visible { outline: 3px solid var(--mid); outline-offset: 2px; }
+.site .w-line select { min-height: 42px; max-width: 100%; border: 0; background-color: transparent; font: 500 16px/1.3 "Geist Variable", sans-serif; color: var(--ink); }
+/* The marks are in a copy of the text that lies behind, letter by letter in the same place. */
+.w-text { display: grid; }
+.w-text > * { grid-area: 1 / 1; min-width: 0; }
+.w-text > div, .site .w-text textarea { box-sizing: border-box; width: 100%; margin: 0; border: 0; padding: 22px 24px 26px; font: 400 18px/1.62 "Geist Variable", sans-serif; letter-spacing: 0; white-space: pre-wrap; overflow-wrap: break-word; min-height: 340px; }
+.w-text > div { color: transparent; pointer-events: none; }
+.site .w-text textarea { height: 100%; resize: none; overflow: hidden; background: transparent; color: var(--ink); outline: 0; box-shadow: none; border-radius: 0; }
+.w-text:focus-within { box-shadow: inset 3px 0 0 var(--mid); }
+.w-text mark { color: transparent; border-radius: 2px; background: var(--wash); box-shadow: 0 2px 0 var(--mid); }
+.w-text mark[data-level="block"] { background: #d3e0e3; box-shadow: 0 2px 0 var(--navy); }
+.w-text mark[data-on] { background: var(--pale); } .w-text mark[data-level="block"][data-on] { background: #b5cdd2; }
+.w-verdict { font-size: 17px; line-height: 1.45; color: var(--ink-soft); margin: 0 0 20px !important; min-height: 3.4em; } .w-verdict b { display: block; font-weight: 500; font-size: clamp(22px, 1.9vw, 28px); letter-spacing: -0.025em; line-height: 1.2; color: var(--ink); margin-bottom: 4px; }
+.w-verdict[data-level="block"] b { color: var(--navy); } .w-verdict[data-level="ok"] b { color: var(--mid); }
+.w-says ul { list-style: none; margin: 0; padding: 0; }
+.w-says li { position: relative; padding: 0 0 14px 16px; margin-bottom: 14px; border-left: 2px solid var(--mid); padding-bottom: 0; } .w-says li[data-level="block"] { border-left: 6px solid var(--navy); padding-left: 12px; }
+.w-says li > b, .site .w-says li > button { font: 500 16.5px/1.35 "Geist Variable", sans-serif; color: var(--ink); overflow-wrap: anywhere; }
+.site .w-says li > button { all: unset; box-sizing: border-box; display: block; cursor: pointer; font: 500 16.5px/1.35 "Geist Variable", sans-serif; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: #18181c55; overflow-wrap: anywhere; }
+.site .w-says li > button::after { content: ""; position: absolute; inset: 0 0 0 -6px; }
+.site .w-says li > button:focus-visible { outline: 3px solid var(--mid); outline-offset: 3px; }
+.w-says li p { margin: 2px 0 0; font-size: 15.5px; line-height: 1.45; color: var(--ink-soft); } .w-says li strong { font-weight: 400; color: var(--ink); }
+.w-more { max-width: 78ch; margin: clamp(28px, 4svh, 44px) 0 0 !important; font-size: 17px; color: var(--ink-soft); }
+
+.w-when { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); gap: 12px 40px; border-top: 2px solid var(--navy); padding: 18px 0 36px; }
+.site .w-when h3 { font-size: 19px; line-height: 1.25; }
+.w-when ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 48px; }
+.w-when li > b { font-weight: 500; font-size: 18.5px; line-height: 1.3; letter-spacing: -0.012em; display: block; }
+.w-when li > p { margin: 4px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--ink-soft); } .site .w-when .w-you { color: var(--muted); font-size: 14.5px; }
+.site .w-when dl { display: block; margin: 10px 0 0; font-size: 15.5px; line-height: 1.45; } .w-when dl div { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0 10px; padding: 3px 0; } .w-when dt { color: var(--muted); font-size: 14.5px; } .w-when dd { margin: 0; } .w-when div:first-child > dd { color: var(--muted); text-decoration: line-through; text-decoration-color: #6b6b7680; } .w-when div:last-child > dd { color: var(--mid); font-weight: 500; }
+
+.w-path ol { list-style: none; margin: 0; padding: 0; }
+.w-path li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 64px; padding: 30px 0 40px; border-top: 1px solid var(--line); align-items: start; }
+.w-step > span { color: var(--mid); font-weight: 500; font-size: 15px; } .site .w-step h3 { font-size: clamp(22px, 1.9vw, 28px); letter-spacing: -0.025em; line-height: 1.2; margin: 2px 0 8px; } .w-step > p { margin: 0; color: var(--ink-soft); max-width: 46ch; }
+.w-rule { margin-top: 20px; padding-left: 16px; border-left: 2px solid var(--mid); max-width: 46ch; } .w-rule b { font-weight: 500; } .w-rule p { margin: 2px 0 0; font-size: 15.5px; line-height: 1.45; color: var(--ink-soft); }
+.w-see { display: grid; gap: 16px; min-width: 0; }
+.w-said { background: #f1f1f3; border-radius: 5px; padding: 18px 20px; min-width: 0; } .site .w-said pre { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; font: 13px/1.6 var(--mono); color: #33333b; white-space: pre-wrap; overflow-wrap: anywhere; }
+.w-said details { margin-top: 10px; } .w-said summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; list-style: none; width: fit-content; } .w-said summary::-webkit-details-marker { display: none; } .site .w-said details[open] pre { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 4px; }
+.w-mail { padding: 22px 24px; } .w-mail > b { display: block; font-weight: 500; font-size: 18px; margin-bottom: 10px; } .w-mail > span { color: var(--muted); font-size: 15px; } .w-mail p { margin: 0 0 10px; } .w-mail > :last-child { margin-bottom: 0; }
+.w-each > div { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 2px 24px; margin-bottom: 12px; } .w-each > div p { margin: 0; } .w-each small { font-size: 14.5px; line-height: 1.45; color: var(--mid); padding-top: 2px; }
+
+@media (max-width: 1080px) { .w-when { grid-template-columns: minmax(0, 1fr); } .w-path li { gap: 20px 36px; } }
+@media (max-width: 860px) {
+  .w-desk, .w-path li, .w-when ul { grid-template-columns: minmax(0, 1fr); }
+  .w-letter { position: static; } .w-line { padding: 4px 16px; } .w-text > div, .site .w-text textarea { padding: 18px 16px 22px; font-size: 17px; min-height: 300px; }
+  .w-line:first-child { flex-wrap: wrap; } .w-ways { flex: 1 0 100%; }
+  .w-verdict { min-height: 0; } .w-said { padding: 14px 14px; } .site .w-said pre { font-size: 12.5px; }
+  .w-each > div { grid-template-columns: minmax(0, 1fr); } .w-mail { padding: 18px 16px; } .w-path li { padding: 24px 0 32px; }
+}
+@media (max-width: 480px) { .w-pick { display: grid; grid-template-columns: 1fr 1fr; } .site .w-pick button { padding: 6px 10px; line-height: 1.2; } }

@@ -1,0 +1,3 @@
+followup_id,due,owner,company_id,what,kind,status,source
+F0001,2027-01-18,ana,C0001,Marta says yes or no,email,waiting,D0001
+F0002,2027-01-22,ana,,Renew the domain,admin,open,

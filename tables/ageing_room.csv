@@ -1,0 +1,12 @@
+row_id,hooks,state,company_id,next_day,owner,notes
+AR0001,Hooks 1 and 2,To sort out,,2027-04-09,tom,Two new labels under test. Nothing leaves for a new restaurant before they are read
+AR0002,Hooks 3 and 6,To sort out,C0005,2027-03-12,tom,The label said 35 days and they had 19 and 20. Uxia is waiting for a plan
+AR0003,Hooks 4 and 5,Every week,C0005,2027-03-31,bea,"All four of hers come from here until this day, because of hooks 3 and 6"
+AR0004,Hooks 7 and 8,Ready,C0004,2027-03-19,manolo,Kept until Marie says if she stays and adds two
+AR0005,Hooks 9 and 10,Tasting,C0011,2027-04-12,tom,Gwenn has a notebook to compare with
+AR0006,Hooks 11 to 13,Every week,C0007,,bea,In Orla's cold room
+AR0007,Hooks 14 to 18,Every week,C0006,,bea,
+AR0008,Hooks 19 to 22,Every week,C0008,,bea,Year paid in advance
+AR0009,Hooks 23 and 24,Tasting,C0012,2027-04-26,tom,Cathal cut the first one himself
+AR0010,Hooks 25 to 28,Ready,C0010,2027-04-14,tom,First box that day. Two phones and the quiet hour are missing
+AR0011,Hook 29,Ready,,,tom,"The spare one, for extra orders"

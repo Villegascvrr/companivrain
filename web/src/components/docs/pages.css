@@ -1,0 +1,39 @@
+/* The pages by folder in the sidebar, the menu of a page and the box that moves one. */
+.page-tree { position: relative; }
+.page-tree .tree-top { position: absolute; right: 6px; top: -28px; width: 24px; height: 24px; min-height: 0; padding: 0; display: grid; place-items: center; border: none; box-shadow: none; background: none; color: var(--muted); border-radius: var(--r-1); }
+.page-tree button:hover { background: var(--hover); }
+.page-tree [aria-expanded] > .ico { transition: transform .12s; }
+.page-tree [aria-expanded="true"] > .ico { transform: rotate(90deg); }
+.page-tree ul { list-style: none; margin: 0; padding: 0; }
+.page-tree ul ul { padding-left: 14px; }
+.tree-row { display: flex; align-items: center; min-height: 28px; border-radius: var(--r-2); margin-left: 12px; }
+.tree-row:hover { background: var(--hover); }
+.tree-row.on { background: var(--n-100, var(--hover)); font-weight: var(--fw-m, 500); }
+.tree-row.over { outline: 2px solid var(--primary); outline-offset: -2px; }
+.tree-row > a:not(.tree-act), .tree-row .tree-fold { flex: 1; min-width: 0; font-size: 13px; line-height: 20px; color: var(--ink-soft); }
+.tree-row > a:not(.tree-act) { padding: 4px 4px 4px 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
+.tree-row.on > a { color: var(--ink); }
+.tree-row .tree-fold { display: flex; align-items: center; gap: 4px; min-height: 28px; padding: 4px; border: none; box-shadow: none; background: none; text-align: left; justify-content: flex-start; font-weight: var(--fw-n, 400); }
+.tree-fold > span:nth-of-type(1) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tree-n { margin-left: auto; color: var(--muted); font-size: 12px; }
+.tree-row .tree-act { flex: none; width: 24px; height: 24px; min-height: 0; margin-right: 2px; padding: 0; display: grid; place-items: center; border: none; box-shadow: none; background: none; color: var(--muted); opacity: 0; }
+.tree-row:hover .tree-act, .tree-row:focus-within .tree-act, .tree-act[aria-expanded="true"] { opacity: 1; }
+.tree-row .tree-act:hover { background: var(--n-200, var(--line-soft)); color: var(--ink); }
+.tree-none, .tree-all { padding: 4px 4px 4px 34px; }
+.sidebar.folded .page-tree { display: none; }
+
+.page-more { padding: 0 8px; }
+.move-page { width: 440px; max-width: calc(100vw - 32px); }
+.move-page .field { display: block; margin-bottom: 14px; }
+.move-page .field > :is(span, label):first-child { display: block; margin-bottom: 4px; }
+.move-page .field > input { width: 100%; }
+.move-note { overflow-wrap: anywhere; min-height: 2.8em; }
+.folder-pick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.folder-pick select, .folder-pick input { flex: 1 1 180px; min-width: 0; }
+@media (max-width: 820px), (hover: none) {
+  .tree-row, .tree-row .tree-fold { min-height: 40px; }
+  .tree-row > a:not(.tree-act) { padding-top: 10px; padding-bottom: 10px; }
+  .tree-row .tree-act { width: 40px; height: 40px; opacity: 1; }
+  .page-tree .tree-top { width: 40px; height: 40px; top: -40px; right: 0; }
+  .folder-pick select, .folder-pick input, .move-page input { font-size: 16px; min-height: 40px; }
+}

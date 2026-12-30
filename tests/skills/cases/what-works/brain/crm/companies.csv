@@ -1,0 +1,6 @@
+company_id,name,aliases,type,country,region,size,fit,source,notes
+C0001,Northwind,NW,restaurant,Spain,Vigo,2,A,The fair,
+C0002,Kestrel Tubes,Kestrel,restaurant,Spain,Lugo,5,B,A list,
+C0003,Lantern,,restaurant,Spain,,,B,The fair,
+C0004,Old Mill,,restaurant,Spain,,,B,A list,
+C0005,Harbour Nine,,restaurant,Spain,,,B,A list,

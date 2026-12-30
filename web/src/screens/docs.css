@@ -1,0 +1,38 @@
+/* Documents: what styles.css does not have. */
+.doc-view .md :is(h1, h2, h3, h4) { scroll-margin-top: calc(var(--doc-bar, 52px) + 8px); }
+.doc-view .md img { max-width: 100%; }
+.doc-view .md pre { overflow-x: auto; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-3); background: var(--n-25); font-size: 13px; }
+.doc-view .meta { flex-wrap: wrap; }
+.read-bar { position: fixed; z-index: 62; display: inline-flex; align-items: center; gap: 6px; background: var(--bg); box-shadow: var(--sh-3); white-space: nowrap; }
+.doc-comments { margin-top: var(--s-6); }
+.doc-comments blockquote, .correction blockquote { margin: 4px 0; padding-left: 10px; border-left: 2px solid var(--line); }
+.named { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; }
+.plain-file { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 13px; }
+
+.correction { padding: var(--s-2) var(--s-3); margin: var(--s-3) 0; }
+.correction .actions { margin-top: 6px; }
+
+.form-part { font-size: var(--fs-md); margin: var(--s-4) 0 var(--s-2); }
+.form-end { margin-top: var(--s-3); }
+.from-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-bottom: 4px; }
+.from-grid button { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px; height: auto; min-height: 58px; padding: 10px 12px; text-align: left; white-space: normal; }
+.from-grid button span { color: var(--muted); font-size: var(--fs-sm); font-weight: var(--fw-n); }
+.from-grid button.on { border-color: var(--primary); background: var(--accent); }
+
+.toolbar-ed .tb { white-space: nowrap; }
+.saved-change + .saved-change { margin-top: var(--s-4); }
+.saved-change + .sec, .blank + .sec { margin-top: var(--s-6); }
+.saved-change h2 { overflow-wrap: anywhere; }
+.file-change { padding: var(--s-3) 0; border-top: 1px solid var(--line-soft); margin-top: var(--s-2); }
+.file-change .v-diff, .row-change { overflow-wrap: anywhere; margin-top: 6px; }
+.row-change .tag { margin-left: 6px; }
+.cell-change { display: grid; grid-template-columns: 130px 1fr; gap: 8px; padding: 2px 0; font-size: 13px; }
+.cell-change .d-add, .cell-change .d-del { display: inline-block; }
+button.commit-t { text-align: left; white-space: normal; justify-content: flex-start; }
+.commit-files { padding: 4px 0 4px 12px; border-left: 2px solid var(--line-soft); margin-top: 4px; }
+@media (max-width: 820px) {
+  /* The bar slides sideways on a phone, and the box to put a link needs all the width. */
+  .toolbar-ed:has(.link-box) { flex-wrap: wrap; overflow: visible; }
+  .doc-view .versions-btn { display: none; }
+  .cell-change { grid-template-columns: 1fr; gap: 2px; }
+}

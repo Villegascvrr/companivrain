@@ -1,0 +1,24 @@
+{
+  "setup": "bash scripts/setup.sh",
+  "tools": [],
+  "hosts": [
+    {
+      "host": "github.com",
+      "for": "The repository"
+    },
+    {
+      "host": "pypi.org",
+      "for": "The optional tools, when they are installed"
+    },
+    {
+      "host": "files.pythonhosted.org",
+      "for": "The optional tools, when they are installed"
+    }
+  ],
+  "variables": [],
+  "secrets": [],
+  "connectors": [],
+  "mcp": [],
+  "plugins": [],
+  "schedules": "routines/routines.json"
+}

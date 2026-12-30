@@ -1,0 +1,5 @@
+view_id,name,link,owner,created
+V0001,Waiting for them,#/app/pipeline?move=them,,2027-03-16
+V0002,Quiet deals,#/app/pipeline?risk=quiet&view=list,,2027-03-16
+V0003,Fit A in Ireland,#/app/companies?show=all&fit=A&country=Ireland,manolo,2027-03-16
+V0004,Gone cold,#/app/companies?show=play&relation=2+Cold,,2027-03-16

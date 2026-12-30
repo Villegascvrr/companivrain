@@ -1,0 +1,52 @@
+/* What the screens of meetings, messages, numbers, learnings and money need and styles.css does not have. */
+.mtg-goal { display: block; }
+@media (min-width: 821px) { .mtg-date { min-width: 262px; } }
+.mm-give { display: flex; gap: var(--s-2); padding: 0 12px 8px; }
+.ms-passes { margin-top: var(--s-1); }
+.ms-approve .actions { margin-top: var(--s-3); }
+.numbers .panel-grid + .numbers-sec, .numbers .numbers-sec { margin-top: var(--s-8); }
+.numbers .numbers-grid + .card, .numbers .fun-kpis { margin-top: var(--s-4); }
+.numbers .panel-filters { scroll-margin-top: 56px; }
+.learnings details.lrn-card summary { display: flex; gap: var(--s-3); align-items: baseline; cursor: pointer; list-style: none; }
+.learnings details.lrn-card summary::-webkit-details-marker { display: none; }
+.learnings details.lrn-card[open] summary { margin-bottom: var(--s-2); }
+.lrn-n, .lrn-when { flex: none; min-width: 18px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lrn-when { min-width: 84px; }
+.lrn-sum { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.lrn-sum b { font-weight: var(--fw-m); }
+.lrn-group h2 .lrn-doc { margin-left: auto; font-weight: var(--fw-n); }
+.lrn-about { display: inline-block; }
+.lrn-about::first-letter { }
+.mon-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+table.grid.mon-table td { white-space: normal; max-width: none; height: auto; padding-top: var(--s-2); padding-bottom: var(--s-2); }
+.mon-table .mon-what { text-align: left; color: var(--ink); white-space: normal; }
+table.grid.mon-table .mon-date, table.grid.mon-table .num { white-space: nowrap; }
+.mon-state .tag + .tag { margin-left: 4px; }
+.mon-off td { color: var(--muted); }
+.mon-off .mon-what { color: var(--muted); }
+.mon-filters .mon-add { margin-left: auto; }
+.mon-split.mon-wide .mon-table { max-width: none; }
+.mon-back { margin-top: var(--s-3); }
+.mon-renewal { border: 1px solid var(--line); border-radius: var(--r-3); }
+.mon-renewal .actions { margin-top: var(--s-2); }
+.ms-list .ms-item { flex: none; height: auto; }
+.ms-approve textarea { border: 1px solid var(--line); border-radius: var(--r-2); padding: var(--s-2) var(--s-3); margin-top: var(--s-2); line-height: 1.5; resize: vertical; }
+@media (min-width: 1101px) { .numbers .numbers-grid.channel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.numbers-grid.channel .g-card-h { flex-wrap: wrap; }
+.numbers .fun-table td { max-width: none; }
+.numbers .fun-table td:not(.num) { white-space: normal; }
+.ms-approve { margin-top: var(--s-2); }
+@media (max-width: 820px) {
+  .mon-table .mon-t { min-width: 220px; }
+  .ms-approve textarea { min-height: 220px; }
+  .lrn-alert { flex-wrap: wrap; }
+  .lrn-alert-t { flex: 1 1 calc(100% - 40px); }
+}
+/* One framed list with a line between its rows. */
+.lrn-frame { border: 1px solid var(--line); border-radius: var(--r-3); background: var(--bg); overflow: hidden; }
+.lrn-frame > :is(.lrn-card, .lrn-alert) { border: 0; border-radius: 0; box-shadow: none; margin: 0; }
+.lrn-frame > * + :is(.lrn-card, .lrn-alert) { border-top: 1px solid var(--line-soft); }
+@media (min-width: 1101px) {
+  .numbers .panel-kpis { grid-template-columns: 1.3fr repeat(3, 1fr); }
+  .numbers .panel-goal { grid-row: span 2; }
+}

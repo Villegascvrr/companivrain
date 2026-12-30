@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [{ "command": "python3 .claude/hooks/elsewhere.py cursor", "timeout": 30 }],
+    "beforeSubmitPrompt": [{ "command": "python3 .claude/hooks/elsewhere.py cursor", "timeout": 20 }],
+    "beforeShellExecution": [{ "command": "python3 .claude/hooks/elsewhere.py cursor", "timeout": 20 }],
+    "beforeMCPExecution": [{ "command": "python3 .claude/hooks/elsewhere.py cursor connected", "timeout": 20, "failClosed": true }],
+    "afterMCPExecution": [{ "command": "python3 .claude/hooks/elsewhere.py cursor", "timeout": 20 }],
+    "preToolUse": [{ "command": "python3 .claude/hooks/elsewhere.py cursor", "matcher": "Read|Write|Edit|StrReplace|Delete|Task", "timeout": 20 },
+                   { "command": "python3 .claude/hooks/elsewhere.py cursor connected", "matcher": "MCP:.*", "timeout": 20, "failClosed": true }],
+    "postToolUse": [{ "command": "python3 .claude/hooks/elsewhere.py cursor", "timeout": 10 }],
+    "stop": [{ "command": "python3 .claude/hooks/elsewhere.py cursor", "timeout": 25, "loop_limit": 2 }]
+  }
+}

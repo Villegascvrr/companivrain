@@ -1,0 +1,39 @@
+# What a save has to pass, also in the brain of a company: the files are right, and if the engine has changed, so is the engine.
+# In a private repository GitHub counts minutes, and a save that only brings calls and dates does not need the second part.
+name: test
+on:
+  push:
+    branches: [main]  # not in every branch: what waits for a yes is in one, and it does not run here before
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          fetch-depth: 2
+      - run: python3 scripts/validate.py
+      - name: The engine, if it has changed
+        run: |
+          if git rev-parse -q --verify HEAD^ >/dev/null && git diff --quiet HEAD^ HEAD -- .claude .agents .codex .cursor scripts tests blank .github CLAUDE.md AGENTS.md engine.json; then
+            echo "The engine is the one of the last save"
+          else
+            python3 -m unittest discover -s tests -v
+          fi
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

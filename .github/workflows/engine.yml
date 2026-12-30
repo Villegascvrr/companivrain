@@ -1,0 +1,43 @@
+# What a version has to pass. Only in the public repository: start.py takes this file out of the brain of a company.
+name: engine
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  computers:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.9", "3.x"]
+    env:
+      PYTHONUTF8: "1"  # as .claude/settings.json does. test_computers.py also tries without it
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          fetch-depth: 0  # test_upgrade.py makes a brain with each version there has been, and brings it to this one
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 --version && python3 scripts/validate.py
+      - run: python3 -m unittest discover -s tests -v
+  version:
+    name: The texts that a version carries
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/schema.py --check
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: python3 release/record.py --check && test "v$(cat VERSION)" = "$GITHUB_REF_NAME"

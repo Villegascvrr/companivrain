@@ -1,0 +1,2 @@
+deal_id,company_id,name,stage,value_eur,owner,their_move,next_step,next_date,decision_maker,lost_reason,opened
+D0001,C0001,One year,quote,1080,ana,them,Marta says yes or no,2027-01-18,Marta Lind,,2026-12-10

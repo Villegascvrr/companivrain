@@ -1,0 +1,743 @@
+{
+ "handed": [
+  {
+   "id": "sentence",
+   "name": "Two lines",
+   "from": "Manolo, from the car park",
+   "given": {
+    "kind": "text",
+    "text": "Maeve says yes, eight"
+   },
+   "answer": "Carrow Grill is in **Negotiation**, 14,560 EUR. The call of today is done, the old quote no longer counts, and the invoice is yours for Thursday.",
+   "ran": [
+    {
+     "cmd": "python3 scripts/crm.py step 'Maeve Tierney' 'She says yes to eight a week' --by manolo --channel call --stage Negotiation --value 14560 --set 'name=Eight a week' --done F0015 --done F0032 --next 'Send Maeve the invoice for eight a week' --on 2027-03-18",
+     "out": "Carrow Grill: noted as I0161, D0001 Proposal -> Negotiation, D0001 14560 EUR, name Eight a week, F0015, F0032 done, F0060 for Manolo on 2027-03-18: \"Send Maeve the invoice for eight a week\". Undo: python3 scripts/crm.py undo 1"
+    }
+   ],
+   "moved": [
+    {
+     "kind": "deal",
+     "id": "D0001",
+     "before": {
+      "name": "Six chuletones a week",
+      "stage": "proposal",
+      "value_eur": "10920",
+      "next_step": "Call Maeve about the quote",
+      "next_date": "2027-03-16"
+     },
+     "after": {
+      "deal_id": "D0001",
+      "company_id": "C0001",
+      "name": "Eight a week",
+      "stage": "negotiation",
+      "value_eur": "14560",
+      "owner": "manolo",
+      "their_move": "us",
+      "next_step": "Send Maeve the invoice for eight a week",
+      "next_date": "2027-03-18",
+      "decision_maker": "Maeve Tierney (inferred)",
+      "opened": "2026-12-02",
+      "pipeline": "new_business"
+     }
+    },
+    {
+     "kind": "contact",
+     "id": "I0161",
+     "after": {
+      "interaction_id": "I0161",
+      "date": "2027-03-16",
+      "company_id": "C0001",
+      "person_id": "P0001",
+      "channel": "call",
+      "direction": "in",
+      "summary": "She says yes to eight a week",
+      "by": "manolo"
+     }
+    },
+    {
+     "kind": "todo",
+     "id": "F0015",
+     "before": {
+      "status": "open"
+     },
+     "after": {
+      "followup_id": "F0015",
+      "due": "2027-03-16",
+      "owner": "manolo",
+      "company_id": "C0001",
+      "what": "Call Maeve about the quote, after eleven",
+      "kind": "call",
+      "status": "done",
+      "source": "I0132"
+     }
+    },
+    {
+     "kind": "todo",
+     "id": "F0032",
+     "before": {
+      "status": "open"
+     },
+     "after": {
+      "followup_id": "F0032",
+      "due": "2027-03-30",
+      "owner": "manolo",
+      "company_id": "C0001",
+      "what": "The quote for Carrow Grill runs out",
+      "kind": "deal",
+      "status": "done",
+      "source": "I0129"
+     }
+    },
+    {
+     "kind": "todo",
+     "id": "F0060",
+     "after": {
+      "followup_id": "F0060",
+      "due": "2027-03-18",
+      "owner": "manolo",
+      "company_id": "C0001",
+      "what": "Send Maeve the invoice for eight a week",
+      "kind": "call",
+      "status": "open"
+     }
+    }
+   ],
+   "names": {
+    "C0001": "Carrow Grill"
+   },
+   "undo": 1
+  },
+  {
+   "id": "screenshot",
+   "name": "A screenshot",
+   "from": "Manolo, between two calls",
+   "given": {
+    "kind": "chat",
+    "who": "Uxia",
+    "lines": [
+     [
+      "in",
+      "Manolo, the page says 35 days for number 3 and Noa counts 31",
+      "09:04"
+     ],
+     [
+      "in",
+      "Can somebody come before Friday?",
+      "09:05"
+     ]
+    ],
+    "text": "What do I answer?"
+   },
+   "answer": "Here is your answer to Uxia. Tom has it for tomorrow, and it comes out first when he opens.",
+   "reply": {
+    "who": "Uxia Rande",
+    "channel": "whatsapp",
+    "text": "Hi Uxia. Thanks for telling me. Noa counts well, so go by her and not by the page. Nothing leaves here for you from number 3. Tom has it on his list for tomorrow and he will tell you which day he comes."
+   },
+   "ran": [
+    {
+     "cmd": "python3 scripts/crm.py step 'Uxia Rande' 'The page says 35 days for number 3 and Noa counts 31. She asks if somebody can come before Friday' --by manolo --channel whatsapp",
+     "out": "Still open for them: F0012 2027-03-12 tom Ring Uxia with a plan for hook 3 and hook 6; F0033 2027-04-01 manolo Renewal of Asador Rande. Invoice for the first quarter at 35 a chuletón, 1,820; F0057 2027-03-29 manolo Ring Uxia and thank her for sending us to Soutelo. Before the talk about the new plan, and on another day\nAsador Rande: noted as I0161. Undo: python3 scripts/crm.py undo 1"
+    },
+    {
+     "cmd": "python3 scripts/crm.py task tom 'The page still says 35 days for Uxia'\"'\"'s number 3, and it has 31. She wants somebody there before Friday' --from manolo --on 2027-03-17 --company C0005",
+     "out": "F0060 for Tom Hallam on 2027-03-17, Asador Rande: \"The page still says 35 days for Uxia's number 3, and it has 31. She wants somebody there before Friday\". Undo: python3 scripts/crm.py undo 2"
+    },
+    {
+     "cmd": "python3 scripts/crm.py draft --person P0005 --channel whatsapp --by manolo",
+     "out": "Guard: nothing to fix.\nI0162 noted as a draft. When it goes out: crm.py sent I0162"
+    }
+   ],
+   "moved": [
+    {
+     "kind": "contact",
+     "id": "I0161",
+     "after": {
+      "interaction_id": "I0161",
+      "date": "2027-03-16",
+      "company_id": "C0005",
+      "person_id": "P0005",
+      "channel": "whatsapp",
+      "direction": "in",
+      "summary": "The page says 35 days for number 3 and Noa counts 31. She asks if somebody can come before Friday",
+      "by": "manolo"
+     }
+    },
+    {
+     "kind": "contact",
+     "id": "I0162",
+     "after": {
+      "interaction_id": "I0162",
+      "date": "2027-03-16",
+      "company_id": "C0005",
+      "person_id": "P0005",
+      "channel": "whatsapp",
+      "direction": "draft",
+      "summary": "Hi Uxia. Thanks for telling me. Noa counts well, so go by her and not by the page. Nothing leaves here for you from number 3. Tom has it on his list for tomorrow and he will tell you which day he comes.",
+      "by": "manolo"
+     }
+    },
+    {
+     "kind": "todo",
+     "id": "F0060",
+     "after": {
+      "followup_id": "F0060",
+      "due": "2027-03-17",
+      "owner": "tom",
+      "company_id": "C0005",
+      "what": "The page still says 35 days for Uxia's number 3, and it has 31. She wants somebody there before Friday",
+      "kind": "admin",
+      "status": "open",
+      "source": "from manolo"
+     }
+    }
+   ],
+   "names": {
+    "C0005": "Asador Rande"
+   },
+   "undo": 2
+  },
+  {
+   "id": "voice",
+   "name": "A voice note",
+   "from": "Manolo, driving, 24 seconds",
+   "given": {
+    "kind": "voice",
+    "seconds": 24,
+    "text": "Rang Antia, she wants us to see the grill on the twenty-fourth, after four. And Eoin asks how long the box stays cold if nobody opens it, tell Tom. Ah, and I paid the toll, eighteen fifty."
+   },
+   "answer": "Three things, and all three are down. Antia is a visit on the 24th. Eoin's question is Tom's. The toll is waiting to be paid back to you, and the receipt is missing.",
+   "ran": [
+    {
+     "cmd": "python3 scripts/crm.py step 'Antia Fontaina' 'She wants us to see the grill on 24 March, after four' --by manolo --channel call --done F0018 --next 'See Antia'\"'\"'s grill, after four' --on 2027-03-24 --what-kind meeting",
+     "out": "Casa Fontaina: noted as I0161, F0018 done, F0060 for Manolo on 2027-03-24: \"See Antia's grill, after four\". Undo: python3 scripts/crm.py undo 1"
+    },
+    {
+     "cmd": "python3 scripts/crm.py step 'Eoin Glasheen' 'He asks how long the box stays cold if nobody opens it' --by manolo --channel call",
+     "out": "Still open for them: F0021 2027-03-18 manolo Call Eoin to fix a visit, and ask what the two tables of November had instead. Not on the 17th, holiday in Ireland\nGlasheen Grill House: noted as I0162. Undo: python3 scripts/crm.py undo 2"
+    },
+    {
+     "cmd": "python3 scripts/crm.py task tom 'How long does the box stay cold if nobody opens it? Eoin asks' --from manolo --on 2027-03-18 --company C0023",
+     "out": "F0061 for Tom Hallam on 2027-03-18, Glasheen Grill House: \"How long does the box stay cold if nobody opens it? Eoin asks\". Undo: python3 scripts/crm.py undo 3"
+    }
+   ],
+   "moved": [
+    {
+     "kind": "deal",
+     "id": "D0022",
+     "before": {
+      "next_step": "Call Antia back about a visit",
+      "next_date": "2027-03-16"
+     },
+     "after": {
+      "deal_id": "D0022",
+      "company_id": "C0022",
+      "name": "Three a week",
+      "stage": "discovery",
+      "value_eur": "5460",
+      "owner": "manolo",
+      "their_move": "us",
+      "next_step": "See Antia's grill, after four",
+      "next_date": "2027-03-24",
+      "decision_maker": "Antia Fontaina",
+      "opened": "2027-02-23",
+      "pipeline": "new_business"
+     }
+    },
+    {
+     "kind": "contact",
+     "id": "I0161",
+     "after": {
+      "interaction_id": "I0161",
+      "date": "2027-03-16",
+      "company_id": "C0022",
+      "person_id": "P0022",
+      "channel": "call",
+      "direction": "in",
+      "summary": "She wants us to see the grill on 24 March, after four",
+      "by": "manolo"
+     }
+    },
+    {
+     "kind": "contact",
+     "id": "I0162",
+     "after": {
+      "interaction_id": "I0162",
+      "date": "2027-03-16",
+      "company_id": "C0023",
+      "person_id": "P0023",
+      "channel": "call",
+      "direction": "in",
+      "summary": "He asks how long the box stays cold if nobody opens it",
+      "by": "manolo"
+     }
+    },
+    {
+     "kind": "todo",
+     "id": "F0018",
+     "before": {
+      "status": "open"
+     },
+     "after": {
+      "followup_id": "F0018",
+      "due": "2027-03-16",
+      "owner": "manolo",
+      "company_id": "C0022",
+      "what": "Call Antia back after four and fix a visit",
+      "kind": "call",
+      "status": "done",
+      "source": "I0135"
+     }
+    },
+    {
+     "kind": "todo",
+     "id": "F0060",
+     "after": {
+      "followup_id": "F0060",
+      "due": "2027-03-24",
+      "owner": "manolo",
+      "company_id": "C0022",
+      "what": "See Antia's grill, after four",
+      "kind": "meeting",
+      "status": "open"
+     }
+    },
+    {
+     "kind": "todo",
+     "id": "F0061",
+     "after": {
+      "followup_id": "F0061",
+      "due": "2027-03-18",
+      "owner": "tom",
+      "company_id": "C0023",
+      "what": "How long does the box stay cold if nobody opens it? Eoin asks",
+      "kind": "admin",
+      "status": "open",
+      "source": "from manolo"
+     }
+    },
+    {
+     "kind": "expense",
+     "id": "E0074",
+     "after": {
+      "expense_id": "E0074",
+      "date": "2027-03-16",
+      "what": "Toll",
+      "supplier": "unknown",
+      "category": "travel",
+      "amount": "18.50",
+      "currency": "EUR",
+      "amount_eur": "18.50",
+      "paid_by": "manolo",
+      "refund": "pending",
+      "receipt": "missing",
+      "notes": "Said in a voice note. The receipt is missing"
+     }
+    }
+   ],
+   "names": {
+    "C0022": "Casa Fontaina",
+    "C0023": "Glasheen Grill House"
+   },
+   "undo": 3
+  },
+  {
+   "id": "email",
+   "name": "An email",
+   "from": "Manolo, forwarded",
+   "given": {
+    "kind": "email",
+    "who": "Siobhan Gallen",
+    "subject": "Re: Your quote",
+    "text": "Hi Manolo, four a week is a lot for me before the summer. Could it be two now, and the other two from September? Siobhan"
+   },
+   "answer": "She is not saying no. Your answer is ready. The two reminders of the old quote are closed.",
+   "reply": {
+    "who": "Siobhan Gallen",
+    "channel": "email",
+    "text": "Hi Siobhan. Two now and two more from September works for us, at the same price for each one. Shall I send you the new quote for the first two?"
+   },
+   "ran": [
+    {
+     "cmd": "python3 scripts/crm.py step 'Siobhan Gallen' 'Four a week is a lot before the summer. She asks for two now and two more from September' --by manolo --channel email --done F0013 --done F0026 --next 'Agree two now and two more from September' --on 2027-03-18",
+     "out": "Drumlahan Arms: noted as I0161, F0013, F0026 done, F0060 for Manolo on 2027-03-18: \"Agree two now and two more from September\". Undo: python3 scripts/crm.py undo 1"
+    },
+    {
+     "cmd": "python3 scripts/crm.py draft --person P0014 --channel email --by manolo --subject 'Your quote'",
+     "out": "WARN already-written, found 'I0138'. There is another message for them that has not gone out. Send that one, or take it away first.\nI0162 noted as a draft. When it goes out: crm.py sent I0162"
+    }
+   ],
+   "moved": [
+    {
+     "kind": "deal",
+     "id": "D0014",
+     "before": {
+      "next_step": "Send Siobhan the message that is written",
+      "next_date": "2027-03-12"
+     },
+     "after": {
+      "deal_id": "D0014",
+      "company_id": "C0014",
+      "name": "Four a week",
+      "stage": "proposal",
+      "value_eur": "7280",
+      "owner": "manolo",
+      "their_move": "us",
+      "next_step": "Agree two now and two more from September",
+      "next_date": "2027-03-18",
+      "decision_maker": "Siobhan Gallen",
+      "opened": "2026-11-24",
+      "pipeline": "new_business"
+     }
+    },
+    {
+     "kind": "contact",
+     "id": "I0161",
+     "after": {
+      "interaction_id": "I0161",
+      "date": "2027-03-16",
+      "company_id": "C0014",
+      "person_id": "P0014",
+      "channel": "email",
+      "direction": "in",
+      "summary": "Four a week is a lot before the summer. She asks for two now and two more from September",
+      "by": "manolo"
+     }
+    },
+    {
+     "kind": "contact",
+     "id": "I0162",
+     "after": {
+      "interaction_id": "I0162",
+      "date": "2027-03-16",
+      "company_id": "C0014",
+      "person_id": "P0014",
+      "channel": "email",
+      "direction": "draft",
+      "summary": "Subject: Your quote / Hi Siobhan. Two now and two more from September works for us, at the same price for each one. Shall I send you the new quote for the first two?",
+      "by": "manolo"
+     }
+    },
+    {
+     "kind": "todo",
+     "id": "F0013",
+     "before": {
+      "status": "open"
+     },
+     "after": {
+      "followup_id": "F0013",
+      "due": "2027-03-12",
+      "owner": "manolo",
+      "company_id": "C0014",
+      "what": "Send Siobhan the message that is written",
+      "kind": "deal",
+      "status": "done",
+      "source": "I0138"
+     }
+    },
+    {
+     "kind": "todo",
+     "id": "F0026",
+     "before": {
+      "status": "open"
+     },
+     "after": {
+      "followup_id": "F0026",
+      "due": "2027-03-19",
+      "owner": "manolo",
+      "company_id": "C0014",
+      "what": "The quote for Drumlahan runs out. Ring Siobhan or let it go",
+      "kind": "deal",
+      "status": "done",
+      "source": "I0111"
+     }
+    },
+    {
+     "kind": "todo",
+     "id": "F0060",
+     "after": {
+      "followup_id": "F0060",
+      "due": "2027-03-18",
+      "owner": "manolo",
+      "company_id": "C0014",
+      "what": "Agree two now and two more from September",
+      "kind": "call",
+      "status": "open"
+     }
+    }
+   ],
+   "names": {
+    "C0014": "Drumlahan Arms"
+   },
+   "undo": 1
+  },
+  {
+   "id": "receipt",
+   "name": "A photo of a receipt",
+   "from": "Tom, at the counter",
+   "given": {
+    "kind": "receipt",
+    "lines": [
+     [
+      "Butcher's twine, 30 m",
+      "21.00"
+     ],
+     [
+      "Steel hooks, 8",
+      "26.40"
+     ]
+    ],
+    "total": "47.40",
+    "shop": "Ferretería Bouzas",
+    "date": "16/03/2027"
+   },
+   "answer": "47.40 EUR, twine and hooks, paid by you. It is waiting to be paid back.",
+   "ran": [],
+   "moved": [
+    {
+     "kind": "expense",
+     "id": "E0074",
+     "after": {
+      "expense_id": "E0074",
+      "date": "2027-03-16",
+      "what": "Twine and eight steel hooks",
+      "supplier": "Ferretería Bouzas",
+      "category": "meat",
+      "amount": "47.40",
+      "currency": "EUR",
+      "amount_eur": "47.40",
+      "paid_by": "tom",
+      "refund": "pending",
+      "receipt": "yes",
+      "notes": "Photo of the receipt"
+     }
+    }
+   ],
+   "names": {},
+   "undo": 0
+  },
+  {
+   "id": "card",
+   "name": "A business card",
+   "from": "Manolo, at a fair",
+   "given": {
+    "kind": "card",
+    "who": "Nuno Figueira",
+    "role": "Kitchen manager",
+    "company": "Grelhados do Sul",
+    "lines": [
+     "Olhão, Portugal",
+     "nuno@example.com"
+    ],
+    "text": "A grill and 60 covers. Wants prices by Friday"
+   },
+   "answer": "Nuno and his company are in. He was not here before. The prices are for Friday.",
+   "ran": [
+    {
+     "cmd": "python3 scripts/crm.py step 'Nuno Figueira' 'Met at a fair. A grill and 60 covers. He wants the prices by Friday' --by manolo --channel event --next 'Send Nuno the prices' --on 2027-03-19",
+     "out": "Grelhados do Sul: noted as I0161, F0060 for Manolo on 2027-03-19: \"Send Nuno the prices\". Undo: python3 scripts/crm.py undo 1"
+    }
+   ],
+   "moved": [
+    {
+     "kind": "company",
+     "id": "C0039",
+     "after": {
+      "company_id": "C0039",
+      "name": "Grelhados do Sul",
+      "type": "restaurant",
+      "country": "Portugal",
+      "region": "Olhão",
+      "size": "60 covers",
+      "source": "Card, met on 2027-03-16",
+      "notes": "A grill and 60 covers"
+     }
+    },
+    {
+     "kind": "person",
+     "id": "P0050",
+     "after": {
+      "person_id": "P0050",
+      "name": "Nuno Figueira",
+      "company_id": "C0039",
+      "role": "Kitchen manager",
+      "email": "nuno@example.com",
+      "prefers": "email",
+      "notes": "Met at a fair"
+     }
+    },
+    {
+     "kind": "deal",
+     "id": "D0027",
+     "after": {
+      "deal_id": "D0027",
+      "company_id": "C0039",
+      "name": "First contact",
+      "stage": "contacted",
+      "owner": "manolo",
+      "their_move": "us",
+      "next_step": "Send Nuno the prices",
+      "next_date": "2027-03-19",
+      "opened": "2027-03-16",
+      "pipeline": "new_business"
+     }
+    },
+    {
+     "kind": "contact",
+     "id": "I0161",
+     "after": {
+      "interaction_id": "I0161",
+      "date": "2027-03-16",
+      "company_id": "C0039",
+      "person_id": "P0050",
+      "channel": "event",
+      "direction": "in",
+      "summary": "Met at a fair. A grill and 60 covers. He wants the prices by Friday",
+      "by": "manolo"
+     }
+    },
+    {
+     "kind": "todo",
+     "id": "F0060",
+     "after": {
+      "followup_id": "F0060",
+      "due": "2027-03-19",
+      "owner": "manolo",
+      "company_id": "C0039",
+      "what": "Send Nuno the prices",
+      "kind": "call",
+      "status": "open"
+     }
+    }
+   ],
+   "names": {
+    "C0039": "Grelhados do Sul"
+   },
+   "undo": 1
+  }
+ ],
+ "two": {
+  "customer": "C0001",
+  "asks": "I'm ordering the ribs for Maeve's six a week. Anything else for her?",
+  "says": "Maeve wants eight, not six, and she needs them before the summer. Her brother has to agree",
+  "saved": "Noted and saved. Carrow Grill is eight a week now, and the new quote is yours for Thursday.",
+  "next": "OK, I'm placing the order now",
+  "tells": "Wait. Manolo spoke to Maeve a moment ago, and **she wants eight, not six**. Twelve ribs come on 30 March and you would need fourteen. Order at least two more.",
+  "then": "Write to Maeve about the date",
+  "save": "Maeve wants eight a week, not six, and before the summer",
+  "did": "Still open for them: F0032 2027-03-30 manolo The quote for Carrow Grill runs out\nCarrow Grill: noted as I0161, D0001 14560 EUR, name Eight a week, F0015 done, F0060 for Manolo on 2027-03-18: \"New quote for eight a week\".",
+  "heard": "NEW, AND ABOUT WHAT YOU ARE ON. Start your answer with it, by name. It is in the files now, so what you read before may be old\n- Manolo, ON THE SAME CUSTOMER AS YOU, just now: Maeve wants eight a week, not six, and before the summer\n    Carrow Grill. D0001 Eight a week: name Six chuletones a week -> Eight a week; value eur 10920 -> 14560; next step Call Maeve about the quote -> New quote for eight a week; next date 2027-03-16 -> 2027-03-18\n    Carrow Grill. F0015 Call Maeve about the quote, after eleven: status open -> done\n    Carrow Grill. F0060, new, for Manolo on 2027-03-18: \"New quote for eight a week\"\n    Carrow Grill. I0161, call of 2027-03-16, they said: «She wants eight, not six, and before the summer. Her brother Declan has to agree»",
+  "answered": "NEW, AND ABOUT WHAT YOU ARE ON. Start your answer with it, by name. It is in the files now, so what you read before may be old\n- Tom Hallam, ON THE SAME CUSTOMER AS YOU, just now: Three more ribs for the eight a week of Maeve\n    Carrow Grill. F0061, new, for Tom Hallam on 2027-03-16: \"Order three more ribs for Carrow Grill\"\n    Carrow Grill. I0162, event of 2027-03-16, we talked: «Eight fit in the order if we ask for three more ribs today»",
+  "moved": [
+   {
+    "kind": "deal",
+    "id": "D0001",
+    "before": {
+     "name": "Six chuletones a week",
+     "value_eur": "10920",
+     "next_step": "Call Maeve about the quote",
+     "next_date": "2027-03-16"
+    },
+    "after": {
+     "deal_id": "D0001",
+     "company_id": "C0001",
+     "name": "Eight a week",
+     "stage": "proposal",
+     "value_eur": "14560",
+     "owner": "manolo",
+     "their_move": "us",
+     "next_step": "New quote for eight a week",
+     "next_date": "2027-03-18",
+     "decision_maker": "Maeve Tierney (inferred)",
+     "opened": "2026-12-02",
+     "pipeline": "new_business"
+    }
+   },
+   {
+    "kind": "contact",
+    "id": "I0161",
+    "after": {
+     "interaction_id": "I0161",
+     "date": "2027-03-16",
+     "company_id": "C0001",
+     "person_id": "P0001",
+     "channel": "call",
+     "direction": "in",
+     "summary": "She wants eight, not six, and before the summer. Her brother Declan has to agree",
+     "by": "manolo"
+    }
+   },
+   {
+    "kind": "contact",
+    "id": "I0162",
+    "after": {
+     "interaction_id": "I0162",
+     "date": "2027-03-16",
+     "company_id": "C0001",
+     "person_id": "P0001",
+     "channel": "event",
+     "direction": "both",
+     "summary": "Eight fit in the order if we ask for three more ribs today",
+     "by": "tom"
+    }
+   },
+   {
+    "kind": "todo",
+    "id": "F0015",
+    "before": {
+     "status": "open"
+    },
+    "after": {
+     "followup_id": "F0015",
+     "due": "2027-03-16",
+     "owner": "manolo",
+     "company_id": "C0001",
+     "what": "Call Maeve about the quote, after eleven",
+     "kind": "call",
+     "status": "done",
+     "source": "I0132"
+    }
+   },
+   {
+    "kind": "todo",
+    "id": "F0060",
+    "after": {
+     "followup_id": "F0060",
+     "due": "2027-03-18",
+     "owner": "manolo",
+     "company_id": "C0001",
+     "what": "New quote for eight a week",
+     "kind": "call",
+     "status": "open"
+    }
+   },
+   {
+    "kind": "todo",
+    "id": "F0061",
+    "after": {
+     "followup_id": "F0061",
+     "due": "2027-03-16",
+     "owner": "tom",
+     "company_id": "C0001",
+     "what": "Order three more ribs for Carrow Grill",
+     "kind": "product",
+     "status": "open"
+    }
+   }
+  ],
+  "seconds": {
+   "save": 1.97,
+   "look": 0.12,
+   "message": 0.34,
+   "every": 45
+  }
+ },
+ "mail": {
+  "to": "Siobhan Gallen <siobhan@example.com>",
+  "subject": "Your quote",
+  "text": "Hi Siobhan. Two now and two more from September works for us, at the same price for each one. Shall I send you the new quote for the first two?",
+  "question": "Send this email now? Your yes is for this text and this person.",
+  "noted": "I0161 went out and is noted as sent, F0013 done, D0014 waits for them, and we write again on 2027-03-19"
+ }
+}

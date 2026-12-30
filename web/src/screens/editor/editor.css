@@ -1,0 +1,49 @@
+/* What the editor of documents has. The pieces it shares with reading are in components/docs/reading.css. */
+.sel-bar { position: fixed; z-index: 62; display: flex; align-items: center; gap: 2px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-3); box-shadow: var(--sh-3); max-width: calc(100vw - 16px); }
+.sel-bar .tb { min-height: 28px; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+.sel-bar.link, .sel-bar.comment { display: block; width: 360px; padding: 8px; }
+.sel-bar .link-box { padding: 0; }
+.sel-bar .describe { display: flex; gap: 4px; }
+.sel-bar .describe input { width: 260px; }
+
+.doc-page { position: relative; }
+.block-handle { position: absolute; left: -32px; width: 32px; display: flex; align-items: center; justify-content: flex-start; padding: 0 0 0 4px; border: none; box-shadow: none; background: none; color: var(--faint); cursor: grab; border-radius: var(--r-1); touch-action: none; }
+.block-handle:hover { background: var(--hover); color: var(--ink-soft); }
+.block-handle:active { cursor: grabbing; }
+.drop-line { position: fixed; z-index: 61; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--primary); pointer-events: none; }
+
+/* Boxes to tick. */
+.md ul[data-type="taskList"] { list-style: none; padding-left: 0; }
+.md ul[data-type="taskList"] ul[data-type="taskList"] { padding-left: 26px; }
+.tiptap-doc li[data-checked] { display: flex; align-items: flex-start; gap: 9px; }
+.tiptap-doc li[data-checked] > label { flex: none; position: relative; }
+.tiptap-doc li[data-checked] > div { flex: 1; min-width: 0; }
+.tiptap-doc li[data-checked] > div > p { margin: 0; }
+.tiptap-doc li[data-checked="true"] > div > p:first-child { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--faint); }
+
+/* Pictures. */
+.picture { display: inline-block; max-width: 100%; vertical-align: top; }
+.picture img { display: block; max-width: 100%; max-height: 640px; border-radius: var(--r-2); border: 1px solid var(--line-soft); }
+.picture[data-state="loading"] img, .picture[data-state="missing"] img { display: none; }
+.picture-note:not(:empty) { display: inline-block; padding: 8px 12px; border: 1px dashed var(--line); border-radius: var(--r-2); color: var(--muted); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.picture.ProseMirror-selectednode img { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Parts that fold are open in the editor. How they look, and the notices, are in components/docs/reading.css. */
+.tiptap-doc .fold-title { font-weight: var(--fw-b); min-height: 1.5em; }
+.tiptap-doc .fold-title:has(> br:only-child)::before { content: "Title of the part that folds"; color: var(--muted); font-weight: var(--fw-n); float: left; height: 0; pointer-events: none; }
+.tiptap-doc .fold > :nth-child(2) { margin-top: 6px; }
+.tiptap-doc pre { overflow-x: auto; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-3); background: var(--n-25); font-family: var(--mono); font-size: 13px; }
+.tiptap-doc .ProseMirror-selectednode:not(.picture) { outline: 2px solid var(--accent-line); border-radius: var(--r-1); }
+
+.tiptap-doc pre code { padding: 0; border: none; background: none; font-size: inherit; }
+.menu-pop .menu-item { min-height: 0; gap: 0; padding: 6px 10px; box-shadow: none; line-height: 1.4; }
+@media (max-width: 820px) {
+  .block-handle { display: none; }
+  .toolbar-ed .tb, .toolbar-ed select { min-height: 40px; min-width: 40px; flex: none; }
+  .toolbar-ed select { font-size: 16px; }
+  .menu-pop .menu-item { min-height: 44px; justify-content: center; }
+  .sel-bar.comment, .sel-bar.link { width: calc(100vw - 16px); }
+  .sel-bar input, .sel-bar textarea { font-size: 16px; }
+  .sel-bar .describe input { flex: 1; width: auto; min-width: 0; min-height: 40px; }
+  .tiptap-doc li[data-checked] { padding: 4px 0; }
+}

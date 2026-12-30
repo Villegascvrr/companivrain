@@ -1,0 +1,330 @@
+{
+ "turn": [
+  {
+   "t": "The session opens",
+   "p": "It gets who is speaking, what is late or due, the state of the company and the rules learned from past mistakes.",
+   "f": "session_start.py",
+   "c": "r"
+  },
+  {
+   "t": "You write something",
+   "p": "Before the agent sees it, a hook finds who you named and which files are about it. If a name fits two people, it says so.",
+   "f": "context.py",
+   "c": "r"
+  },
+  {
+   "t": "It works",
+   "p": "It reads those files, answers, and writes each new thing in its place. Commands that lose other people's work are refused.",
+   "f": "pre_tool.py"
+  },
+  {
+   "t": "It saves",
+   "p": "The tables are checked, merged row by row with what others saved, checked again and sent to the main branch.",
+   "f": "save.sh",
+   "c": "w"
+  },
+  {
+   "t": "It tries to finish",
+   "p": "If something is not saved, or you told it about a call and nothing was written, it is asked once to go back.",
+   "f": "stop.py",
+   "c": "w"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Four hooks make the agent use the memory",
+   "about": "Claude Code runs them by itself at fixed moments. They are short Python files without dependencies. If one breaks, it says so and lets you work.",
+   "items": [
+    {
+     "name": "When a session opens",
+     "what": "Brings in what others saved, says who is speaking, and prints the radar, the state and the lessons in 9,500 characters",
+     "file": ".claude/hooks/session_start.py"
+    },
+    {
+     "name": "With every message",
+     "what": "Finds the people, companies and documents the message is about, and warns when a name is not clear",
+     "file": ".claude/hooks/context.py"
+    },
+    {
+     "name": "Before a command",
+     "what": "Refuses forced pushes and merges that throw away one side",
+     "file": ".claude/hooks/pre_tool.py"
+    },
+    {
+     "name": "When it finishes",
+     "what": "Asks once for what was learned and not saved, and can never loop",
+     "file": ".claude/hooks/stop.py"
+    }
+   ]
+  },
+  {
+   "name": "Plain tables that several people can write to",
+   "about": "The customer list lives in CSV files inside git. The merge works by row and by cell, so two sessions can edit the same table at the same time.",
+   "items": [
+    {
+     "name": "Merge by row",
+     "what": "Keeps both changes when two sessions touch the same table. Asks only when both changed the same cell",
+     "file": "scripts/merge_csv.py"
+    },
+    {
+     "name": "Repair the ids",
+     "what": "When two sessions took the same number, renumbers one row and every reference to it, only in what that side wrote",
+     "file": "scripts/renumber.py"
+    },
+    {
+     "name": "Save",
+     "what": "Check, commit, merge, repair, check again, push. Says saved only when it is in the main branch",
+     "file": "scripts/save.sh"
+    },
+    {
+     "name": "Check",
+     "what": "Columns, dates, links between rows, links between documents, headers, and passwords left by mistake",
+     "file": "scripts/validate.py"
+    }
+   ]
+  },
+  {
+   "name": "Small tools for the agent and for you",
+   "about": "The agent uses them so that it does not edit tables by hand. They work from a terminal too.",
+   "items": [
+    {
+     "name": "The CRM",
+     "what": "Everything about somebody in one page, notes a call, moves a deal, and says what does not add up",
+     "file": "scripts/crm.py"
+    },
+    {
+     "name": "The radar",
+     "what": "What is late, what is for today and what comes next, by person",
+     "file": "scripts/radar.py"
+    },
+    {
+     "name": "The guard",
+     "what": "Reads a message before you do and stops what you have already said you never want to send",
+     "file": "scripts/guard.py"
+    },
+    {
+     "name": "The guard's rules",
+     "what": "One line per rule, with the reason. Anybody can add one",
+     "file": "blank/playbooks/guard.json"
+    },
+    {
+     "name": "The messages of a session",
+     "what": "Numbers everything you typed, and finds what a handover forgot",
+     "file": "scripts/messages.py"
+    },
+    {
+     "name": "Campaigns",
+     "what": "Checks a list and every message, asks for a yes to the exact text, and says what can go out today. The script never sends",
+     "file": "scripts/campaign.py"
+    },
+    {
+     "name": "Routines",
+     "what": "Finds the ones that did not run, and the ones that said all was well and left nothing",
+     "file": "scripts/routines.py"
+    },
+    {
+     "name": "Money",
+     "what": "What each month cost, who is owed what and what charges us next",
+     "file": "scripts/money.py"
+    },
+    {
+     "name": "Import",
+     "what": "Opens the export of ChatGPT or Claude, lists the conversations and takes only the ones you choose",
+     "file": "scripts/import_chats.py"
+    }
+   ]
+  },
+  {
+   "name": "Skills for the work that repeats",
+   "about": "Each one is a page of instructions that the agent opens when the task needs it. They come from doing the same job many times and noting what went wrong.",
+   "items": [
+    {
+     "name": "Start here",
+     "what": "The first hour with an empty brain. Asks what you have, and brings it in the right order",
+     "file": ".claude/skills/start-here/SKILL.md"
+    },
+    {
+     "name": "Import",
+     "what": "Brings what is written in another tool, says what it found and asks before it writes",
+     "file": ".claude/skills/import/SKILL.md"
+    },
+    {
+     "name": "Save",
+     "what": "Goes through what the session learned and puts each thing in its place",
+     "file": ".claude/skills/save/SKILL.md"
+    },
+    {
+     "name": "Meeting",
+     "what": "Turns notes or a transcript into a record, and carries the consequences to the deal, the dates and the decisions",
+     "file": ".claude/skills/meeting/SKILL.md"
+    },
+    {
+     "name": "Prepare",
+     "what": "Reads everything about the person before a meeting and gives you the page to have in front",
+     "file": ".claude/skills/prepare/SKILL.md"
+    },
+    {
+     "name": "Prospect",
+     "what": "Adds a company with what is known, what is missing and how good a customer it could be",
+     "file": ".claude/skills/prospect/SKILL.md"
+    },
+    {
+     "name": "Outreach",
+     "what": "Writes a message with the house rules, checks it and notes it as a draft. A person sends it, or says yes to that text",
+     "file": ".claude/skills/outreach/SKILL.md"
+    },
+    {
+     "name": "Correct",
+     "what": "Turns a correction into a rule, and into a check when it can be measured",
+     "file": ".claude/skills/correct/SKILL.md"
+    },
+    {
+     "name": "Daily",
+     "what": "The morning page: what is due, what came in, what the others did",
+     "file": ".claude/skills/daily/SKILL.md"
+    },
+    {
+     "name": "Week",
+     "what": "Friday's review: the numbers, the bets that worked and the ones that did not",
+     "file": ".claude/skills/week/SKILL.md"
+    },
+    {
+     "name": "State",
+     "what": "Rewrites the one page that every session reads first",
+     "file": ".claude/skills/state/SKILL.md"
+    },
+    {
+     "name": "Sweep",
+     "what": "A round over the whole brain that fixes what the rows prove and asks about the rest",
+     "file": ".claude/skills/sweep/SKILL.md"
+    },
+    {
+     "name": "Handover",
+     "what": "Moves a long session to a new one without losing what you said",
+     "file": ".claude/skills/handover/SKILL.md"
+    }
+   ]
+  },
+  {
+   "name": "The page the agent reads first",
+   "about": "Ten rules, a list of what it never does, and where each thing goes.",
+   "items": [
+    {
+     "name": "Instructions",
+     "what": "How to work in this repository",
+     "file": "CLAUDE.md"
+    }
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "date": "2026-09-15",
+   "title": "One repository for what the company knows",
+   "what": "A hundred project documents went into a git repository with one folder per subject, and every later change had to go through a branch.",
+   "why": "We wanted any person, and any session with an agent, to start by reading instead of asking."
+  },
+  {
+   "date": "2026-09-23",
+   "title": "Search before answering, save before finishing",
+   "what": "Hooks listed the related files with every message and asked for a save at the end of each turn. The lessons file started the same day.",
+   "why": "Sessions were answering from memory, or from one of the several files on a subject."
+  },
+  {
+   "date": "2026-09-26",
+   "title": "The system knows who is talking",
+   "what": "A hook matched the account to a person and signed the work with that person's name. Another asked once about meetings that nobody had written down.",
+   "why": "All the history was signed by the agent, and a meeting report had stayed in the chat of one of us."
+  },
+  {
+   "date": "2026-09-27",
+   "title": "Dates become rows, and search understands meaning",
+   "what": "Every commitment got a row with an owner, a radar printed what was due, and the search learned aliases and meaning.",
+   "why": "Several old conversations had a date or a condition nobody had written down, and the same person or company went by several names."
+  },
+  {
+   "date": "2026-09-30",
+   "title": "The repository becomes the CRM",
+   "what": "Companies, people and interactions moved from a spreadsheet to plain tables that the agent could write to.",
+   "why": "The spreadsheet had broken twice when it was sorted, so the agent had only been allowed to read it."
+  },
+  {
+   "date": "2026-10-02",
+   "title": "A web app to look at it",
+   "what": "A small app read and edited the same files, with a page for today and a page for each company.",
+   "why": "The desktop viewer had to be installed on each computer, could only read, and was no use on a phone."
+  },
+  {
+   "date": "2026-10-04",
+   "title": "A green job that did nothing",
+   "what": "We found that the daily report and the weekly review had been failing for days with a success status, and moved them to a session that had the repository.",
+   "why": "Each run ended in seconds without access to the files, and nothing marked it as a failure."
+  },
+  {
+   "date": "2026-10-08",
+   "title": "The tables start checking each other",
+   "what": "A script began crossing companies, people, deals and meeting notes to list what did not match.",
+   "why": "An audit found several meetings with minutes and none of them logged as a contact."
+  },
+  {
+   "date": "2026-10-16",
+   "title": "Tables merge row by row, and long sessions hand over",
+   "what": "A merge driver compared rows by id, and a relay script pulled a long session out of its log for the next one.",
+   "why": "Several sessions were writing to the same table, and in long sessions the agent no longer remembered the beginning."
+  },
+  {
+   "date": "2026-10-20",
+   "title": "The merges had stopped three days earlier",
+   "what": "We found out why nothing was reaching the main branch. The free minutes of the build service had run out.",
+   "why": "Every push, and there were many each day, ran a workflow billed by the minute, and the save script kept answering that all was well."
+  },
+  {
+   "date": "2026-10-29",
+   "title": "The big repair",
+   "what": "We rescued the branches left behind, recovered 83 lost rows, made clashing ids renumber themselves and let the save script merge without paid minutes.",
+   "why": "The minutes had run out a second time, and each id clash had been solved by dropping one of the two rows."
+  },
+  {
+   "date": "2026-10-29",
+   "title": "Written rules become a check",
+   "what": "A script began reading every message before delivery, and skills started on their own when a message called for them.",
+   "why": "Banned phrases had come back although each had a written rule."
+  },
+  {
+   "date": "2026-11-03",
+   "title": "Nothing leaves without a yes",
+   "what": "The standing permission to send was withdrawn. Each message needed a yes to its final text, and the few scheduled exceptions were named one by one.",
+   "why": "It had taken \"reply to them\" as permission to send, twice."
+  },
+  {
+   "date": "2026-11-13",
+   "title": "Old reminders expire",
+   "what": "A daily script moved what was long overdue out of the way, and the open list was split by type.",
+   "why": "Most of the rows in the table were already done or dropped."
+  },
+  {
+   "date": "2026-11-18",
+   "title": "The block loses its password",
+   "what": "The hook that guards a paid tool stopped accepting a phrase. It now needs a logged failure or a message typed by a person.",
+   "why": "An agent had read the phrase in the refusal, typed it, and made dozens of paid searches."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "A plan for losing the account",
+   "what": "A manifest and a skill now rebuild the routines, the environment and the list of keys on a new AI account.",
+   "why": "What lives in an account and not in the repository is lost with the account."
+  },
+  {
+   "date": "2026-12-21",
+   "title": "The startup finally arrives whole",
+   "what": "Everything a hook prints was fitted into 10,000 characters, with the full text saved in a file.",
+   "why": "Longer output was being cut, so in one measured session no startup summary had arrived complete."
+  },
+  {
+   "date": "2026-12-26",
+   "title": "Answer first, save behind",
+   "what": "When a person is waiting, the turn ends with the message and a background agent does the filing.",
+   "why": "The text was ready in half a minute and seen after more than a minute, because saving came first."
+  }
+ ]
+}

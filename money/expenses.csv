@@ -1,0 +1,74 @@
+expense_id,date,what,supplier,category,amount,currency,amount_eur,paid_by,refund,receipt,notes
+E0001,2026-10-01,"Workshop and share of the loading door, October to December",Almacéns Faro Sur,office,840.00,EUR,840.00,company,,yes,"280 a month, paid by quarter"
+E0002,2026-10-03,Hire of cold boxes and text messages,Norda Boxes,shipping,165.00,EUR,165.00,company,,yes,S0001. Thirty boxes at 5.50 each
+E0003,2026-10-05,"Twenty ribs, half with the order",Ganadería Carballal,meat,2100.00,EUR,2100.00,company,,yes,C0027. 210 each. For hook 10 to hook 29. Twenty is the minimum (I0002)
+E0004,2026-10-05,Small stand at the restaurant fair in Lorient,Lorient restaurant fair,events,380.00,EUR,380.00,company,,yes,
+E0005,2026-10-07,"AI agent plan, two seats",Fernhill AI,software,40.00,USD,34.80,company,,yes,S0002
+E0006,2026-10-08,A hundred leaflets in French,Imprenta Teis,events,72.00,EUR,72.00,manolo,done,yes,X0001
+E0007,2026-10-12,"Domain and three mailboxes, one year",Mailharbour,software,118.00,EUR,118.00,company,,yes,S0004
+E0008,2026-10-16,"Fuel and tolls, Vigo to Lorient and back",Several petrol stations,travel,396.00,EUR,396.00,tom,done,yes,"In the cold van, with the grill and a rib"
+E0009,2026-10-16,"Two rooms, two nights in Lorient",Hotel du Ponant,travel,284.00,EUR,284.00,manolo,done,yes,
+E0010,2026-10-20,"Accounts, third quarter",Xestoria Lagares,professional,285.00,EUR,285.00,company,,yes,
+E0011,2026-10-21,Notifications for the orders app,PushPort,software,39.00,USD,33.93,tom,done,yes,S0003
+E0012,2026-10-26,Shared spreadsheet tool,Gridloft,software,27.00,EUR,27.00,manolo,done,yes,S0008. Last month. Everything is in the repository since 1 October
+E0013,2026-10-30,"Bea, two days a week, October",Bea Lago,professional,900.00,EUR,900.00,company,,yes,
+E0014,2026-11-02,"Product liability insurance, one year",Seguros Illa Norte,professional,690.00,EUR,690.00,company,,yes,S0005
+E0015,2026-11-03,Hire of cold boxes and text messages,Norda Boxes,shipping,165.00,EUR,165.00,company,,yes,S0001. Thirty boxes at 5.50 each
+E0016,2026-11-03,Flight to Nantes and back,Airline,travel,174.00,EUR,174.00,manolo,done,yes,"Penfoul, Kergoz and Auberge du Ster, 10 to 12 November"
+E0017,2026-11-07,"AI agent plan, two seats",Fernhill AI,software,40.00,USD,34.80,company,,yes,S0002
+E0018,2026-11-09,"Twenty ribs, half on delivery",Ganadería Carballal,meat,2100.00,EUR,2100.00,company,,yes,C0027
+E0019,2026-11-12,"Hire car in Brittany, three days",Car hire at Nantes airport,travel,187.00,EUR,187.00,manolo,done,yes,"One of the days was wasted, in the middle of lunch (lesson 11)"
+E0020,2026-11-12,Three nights in Brittany,Hotel du Ponant,travel,213.00,EUR,213.00,manolo,done,yes,
+E0021,2026-11-13,Flight to Kerry and back,Airline,travel,162.00,EUR,162.00,tom,done,yes,Visit to Kilmorran on the 18th
+E0022,2026-11-18,"Orla's van for a day, and diesel",Devane Cold Vans,professional,208.00,EUR,208.00,company,,yes,"C0030. 160 plus 48 of diesel. Kilmorran, visit with a rib"
+E0023,2026-11-21,Notifications for the orders app,PushPort,software,39.00,USD,33.93,tom,done,yes,S0003
+E0024,2026-11-24,Twenty clips for the lids of the boxes,Envases Beiramar,meat,110.00,EUR,110.00,company,,yes,"5.50 each. Out of use since 11 January, one opened in a storm (lesson 4)"
+E0025,2026-11-25,"Fourteen insulated boxes, to keep",Envases Beiramar,meat,770.00,EUR,770.00,company,,yes,55 each
+E0026,2026-11-27,Two flights to Ireland and back,Airline,travel,318.00,EUR,318.00,company,,yes,Westport on 2 December. Tom stays until the 8th for Kilmorran
+E0027,2026-11-27,"Bea, two days a week, November",Bea Lago,professional,900.00,EUR,900.00,company,,yes,
+E0028,2026-12-01,"Temperature log of the ageing room, one year",Termia Data,software,480.00,EUR,480.00,company,,yes,S0006. The inspection asks for it
+E0029,2026-12-02,"Chefs' evening in Westport, two places",Westport chefs,events,50.00,EUR,50.00,manolo,done,missing,Paid in cash at the door
+E0030,2026-12-02,"Six ribs to Kerry, one cold pallet",Transportes Ría Sur,shipping,124.00,EUR,124.00,company,,yes,"hook 11 to hook 13, to Orla's cold room"
+E0031,2026-12-03,Hire of cold boxes and text messages,Norda Boxes,shipping,165.00,EUR,165.00,company,,yes,S0001. Thirty boxes at 5.50 each
+E0032,2026-12-07,"AI agent plan, two seats",Fernhill AI,software,40.00,USD,34.80,company,,yes,S0002
+E0033,2026-12-08,"Rooms in Westport and Kerry, seven nights in all",Two guesthouses,travel,462.00,EUR,462.00,tom,done,yes,"Manolo one night, Tom six"
+E0034,2026-12-08,"Orla's van for a day, and diesel",Devane Cold Vans,professional,208.00,EUR,208.00,company,,yes,C0030. First delivery at Kilmorran
+E0035,2026-12-13,"Hired cold van, tolls and one night in Braga",Travel agency,travel,246.00,EUR,246.00,tom,done,yes,Tasting at Vilhena on the 14th. The first two boxes
+E0036,2026-12-21,Notifications for the orders app,PushPort,software,39.00,USD,33.93,tom,done,yes,S0003
+E0037,2026-12-21,Six samples from the ageing room,Laboratorio Costa Sur,professional,108.00,EUR,108.00,company,,yes,C0031. 18 each
+E0038,2026-12-30,"Bea, two days a week, December",Bea Lago,professional,900.00,EUR,900.00,company,,yes,
+E0039,2027-01-03,Hire of cold boxes and text messages,Norda Boxes,shipping,165.00,EUR,165.00,company,,yes,S0001. Thirty boxes at 5.50 each
+E0040,2027-01-04,"Workshop and share of the loading door, January to March",Almacéns Faro Sur,office,840.00,EUR,840.00,company,,yes,"280 a month, paid by quarter"
+E0041,2027-01-07,"AI agent plan, two seats",Fernhill AI,software,40.00,USD,34.80,company,,yes,S0002
+E0042,2027-01-08,Orla's trip to look for box 12,Devane Cold Vans,professional,196.00,EUR,196.00,company,,yes,C0030. 160 plus 36 of diesel. What the clip cost us
+E0043,2027-01-11,Twenty buckled straps,Envases Beiramar,meat,190.00,EUR,190.00,company,,yes,"9.50 each, 4 more than the clip"
+E0044,2027-01-12,Two ribs to Morbihan,Transportes Ría Sur,shipping,92.00,EUR,92.00,company,,yes,"hook 7 and hook 8, tasting at Auberge du Ster"
+E0045,2027-01-14,"Flight to Nantes and hire car, two days",Travel agency,travel,276.00,EUR,276.00,tom,done,yes,
+E0046,2027-01-15,Ronan's van for a day,Penhoat Transports,professional,180.00,EUR,180.00,company,,yes,C0029. First box at Auberge du Ster
+E0047,2027-01-18,"Software for the labels, one year",Labelform,software,290.00,GBP,333.50,company,,yes,S0007
+E0048,2027-01-20,"Accounts, fourth quarter",Xestoria Lagares,professional,285.00,EUR,285.00,company,,yes,
+E0049,2027-01-21,Notifications for the orders app,PushPort,software,39.00,USD,33.93,company,,yes,S0003. Nobody has opened the app since December
+E0050,2027-01-22,Two flights to Ireland and back,Airline,travel,352.00,EUR,352.00,company,,yes,"Inishgarve, Carrow Grill, Drumlahan and Ballintra, 26 to 29 January"
+E0051,2027-01-29,"Hire car in Ireland, four days",Car hire at Dublin airport,travel,238.00,EUR,238.00,manolo,pending,yes,
+E0052,2027-01-29,Guesthouses in Mayo and Donegal,Three guesthouses,travel,341.00,EUR,341.00,manolo,pending,missing,One of the three invoices never came. Ask for it
+E0053,2027-01-29,"Bea, two days a week, January",Bea Lago,professional,900.00,EUR,900.00,company,,yes,
+E0054,2027-01-30,Petrol on the way back to Dublin,Petrol station in Omagh,travel,38.00,GBP,43.70,manolo,pending,missing,"In pounds, the road crosses Northern Ireland"
+E0055,2027-02-03,Hire of cold boxes and text messages,Norda Boxes,shipping,165.00,EUR,165.00,company,,yes,S0001. Thirty boxes at 5.50 each
+E0056,2027-02-07,"AI agent plan, two seats",Fernhill AI,software,40.00,USD,34.80,company,,yes,S0002
+E0057,2027-02-11,Two ribs to Morbihan,Transportes Ría Sur,shipping,97.00,EUR,97.00,company,,yes,"hook 9 and hook 10, from one tasting to the next"
+E0058,2027-02-13,Two flights to Brittany and back,Airline,travel,326.00,EUR,326.00,company,,yes,"Rozveur, Auberge du Ster, Penfoul and Kerbrat, 15 to 18 February"
+E0059,2027-02-15,Ronan's van for a day,Penhoat Transports,professional,180.00,EUR,180.00,company,,yes,C0029. First box at Rozveur
+E0060,2027-02-17,"Twenty ribs, half with the order",Ganadería Carballal,meat,2100.00,EUR,2100.00,company,,yes,"C0027. The other 2,100 is due when they arrive, 24 March (I0101)"
+E0061,2027-02-18,"Hire car and rooms in Brittany, four days",Travel agency,travel,548.00,EUR,548.00,company,,yes,"Tom three nights, Manolo one"
+E0062,2027-02-19,"Four ribs to Minho, one cold pallet",Transportes Ría Sur,shipping,148.00,EUR,148.00,company,,yes,hook 19 to hook 22
+E0063,2027-02-21,Notifications for the orders app,PushPort,software,39.00,USD,33.93,company,,yes,S0003. Nobody has opened the app since December
+E0064,2027-02-21,"Hired cold van, tolls and two nights in Portugal",Travel agency,travel,363.00,EUR,363.00,tom,pending,yes,"First delivery at Vilhena, then Valmedo on the 23rd"
+E0065,2027-02-23,"22 ribs, aged there for five weeks",Valmedo Ageing Rooms,meat,4620.00,EUR,4620.00,company,,yes,C0028. 210 each. Ten for the weekly orders and twelve that arrive on 30 March (I0106)
+E0066,2027-02-26,"Bea, three days a week, February",Bea Lago,professional,1350.00,EUR,1350.00,company,,yes,Three days since 1 February
+E0067,2027-02-27,Flight to Ireland and one night in Galway,Travel agency,travel,232.00,EUR,232.00,tom,pending,yes,Tasting at Inishgarve
+E0068,2027-03-01,"Orla's van for a day, and diesel",Devane Cold Vans,professional,234.00,EUR,234.00,company,,yes,"C0030. 160 plus 74 of diesel, Galway is further. First box at Inishgarve"
+E0069,2027-03-03,Hire of cold boxes and text messages,Norda Boxes,shipping,165.00,EUR,165.00,company,,yes,S0001. Thirty boxes at 5.50 each
+E0070,2027-03-05,Two samples from a rib,Laboratorio Costa Sur,professional,36.00,EUR,36.00,bea,pending,yes,C0031. The chuletones that Asador Rande sent back
+E0071,2027-03-07,"AI agent plan, two seats",Fernhill AI,software,40.00,USD,34.80,company,,yes,S0002
+E0072,2027-03-09,"Steel tags, plastic rings and pins",Ferretería Bouzas,meat,31.00,EUR,31.00,tom,pending,missing,"For the two labels. The tag is 1.10 a rib, the ring 0.60"
+E0073,2027-03-15,"Hired cold van for Montalvo, in April",Van hire in Vigo,travel,146.00,EUR,146.00,manolo,pending,yes,Grill fair in Montalvo on 21 April. Manolo goes alone

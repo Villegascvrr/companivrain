@@ -1,0 +1,108 @@
+{
+  "env": { "PYTHONUTF8": "1" },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/session_start.py\"", "timeout": 30 }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/context.py\"", "timeout": 15 }] },
+      { "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/paid_tool.py\"", "timeout": 10 }] },
+      { "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/others.py\"", "async": true, "timeout": 30 }] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Bash|PowerShell", "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre_tool.py\"", "timeout": 10 }] },
+      { "matcher": "Skill|Bash|PowerShell|mcp__.*([Dd]raft|DRAFT|[Ss]end|SEND|[Rr]eply|REPLY|[Ff]orward|FORWARD|[Ee]vent|EVENT).*", "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/ways_for.py\"", "timeout": 10 }] },
+      { "matcher": "Read", "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/read_document.py\"", "timeout": 10 }] },
+      { "matcher": "Bash|PowerShell|mcp__.*", "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/paid_tool.py\"", "timeout": 10 }] },
+      { "matcher": "mcp__.*", "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/mail_gate.py\" || { printf '%s\\n' \"The check of the tools that send is broken, so no connected tool goes on. The terminal still works. Run this there:\" \"  git stash push -- .claude/hooks scripts\" \"It puts back the last saved version, and git stash keeps what you had. If that one is broken too, find one from before with git log --oneline -- .claude/hooks scripts and bring it back:\" \"  git checkout NUMBER -- .claude/hooks scripts\" \"If python3 --version does not answer, install Python.\" >&2; exit 2; }", "timeout": 20, "onFailure": "block" }] },
+      { "matcher": "Edit|Write|MultiEdit", "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/mail_gate.py\"", "timeout": 20 }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "mcp__.*", "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/mail_gate.py\"", "timeout": 20 }] }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/others.py\"", "timeout": 5 }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/stop.py\"", "timeout": 20 }] }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(bash scripts/save.sh:*)",
+      "Bash(python3 scripts/crm.py:*)",
+      "Bash(python3 scripts/radar.py:*)",
+      "Bash(python3 scripts/guard.py --*)",
+      "Bash(python3 scripts/guard.py rules:*)",
+      "Bash(python3 scripts/guard.py try:*)",
+      "Bash(python3 scripts/contact.py read:*)",
+      "Bash(python3 scripts/contact.py goals:*)",
+      "Bash(python3 scripts/contact.py steps:*)",
+      "Bash(python3 scripts/validate.py:*)",
+      "Bash(python3 scripts/ways.py)",
+      "Bash(python3 scripts/ways.py for:*)",
+      "Bash(python3 scripts/ways.py why:*)",
+      "Bash(python3 scripts/ways.py places:*)",
+      "Bash(python3 scripts/ways.py check:*)",
+      "Bash(python3 scripts/ways.py add:*)",
+      "Bash(python3 scripts/ways.py change:*)",
+      "Bash(python3 scripts/ways.py note:*)",
+      "Bash(python3 scripts/ways.py settle:*)",
+      "Bash(python3 scripts/catch_up.py:*)",
+      "Bash(python3 scripts/messages.py:*)",
+      "Bash(python3 scripts/money.py:*)",
+      "Bash(python3 scripts/routines.py list:*)",
+      "Bash(python3 scripts/routines.py check:*)",
+      "Bash(python3 scripts/routines.py stats:*)",
+      "Bash(python3 scripts/routines.py log:*)",
+      "Bash(python3 scripts/routines.py settle:*)",
+      "Bash(python3 scripts/proof.py:*)",
+      "Bash(python3 scripts/talk.py:*)",
+      "Bash(python3 scripts/value.py:*)",
+      "Bash(python3 scripts/works.py:*)",
+      "Bash(python3 scripts/rivals.py:*)",
+      "Bash(python3 scripts/events.py:*)",
+      "Bash(python3 scripts/sources.py:*)",
+      "Bash(python3 scripts/deck.py check:*)",
+      "Bash(python3 scripts/skills.py)",
+      "Bash(python3 scripts/campaign.py list:*)",
+      "Bash(python3 scripts/campaign.py show:*)",
+      "Bash(python3 scripts/campaign.py check:*)",
+      "Bash(python3 scripts/campaign.py preview:*)",
+      "Bash(python3 scripts/campaign.py next:*)",
+      "Bash(python3 scripts/campaign.py due:*)",
+      "Bash(python3 scripts/campaign.py results:*)",
+      "Bash(python3 scripts/campaign.py reply:*)",
+      "Bash(python3 scripts/environment.py:*)",
+      "Bash(python3 scripts/tools/documents.py:*)",
+      "Bash(python3 scripts/tools/scrape.py match:*)",
+      "Bash(python3 scripts/tools/scrape.py log:*)"
+    ],
+    "ask": [
+      "Bash(python3 scripts/guard.py off:*)",
+      "Bash(python3 scripts/guard.py on:*)",
+      "Bash(python3 scripts/guard.py learn:*)",
+      "Bash(python3 scripts/ways.py drop:*)"
+    ],
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push --force-with-lease *)",
+      "Bash(git push --mirror *)",
+      "Bash(git push --delete *)",
+      "Bash(gh repo delete *)",
+      "Bash(gh repo edit *)",
+      "Bash(gh secret *)",
+      "Bash(gh auth token *)",
+      "Bash(sendmail *)",
+      "Bash(msmtp *)",
+      "Bash(mutt *)",
+      "Read(.env)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.netrc)",
+      "Read(~/.git-credentials)"
+    ]
+  }
+}

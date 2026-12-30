@@ -1,0 +1,60 @@
+followup_id,due,owner,company_id,what,kind,status,source
+F0001,2026-12-03,manolo,C0002,"Send Yann the price sheet again, in French",email,done,I0029
+F0002,2026-12-11,tom,,Write the technical part of the food innovation grant,admin,dropped,notes/2026-12-09-grant-dropped.md
+F0003,2027-01-15,manolo,C0017,Invoice Herve Kergoz for three chuletones a week,admin,dropped,I0042
+F0004,2027-01-20,tom,C0007,"Send box 12 out again, with a buckled strap",product,done,I0064
+F0005,2027-02-26,manolo,C0009,Try Anxo once more about the 10%,call,dropped,I0095
+F0006,2027-03-08,manolo,C0010,"Send Sabela the invoice for 6,552",deal,done,I0121
+F0007,2027-03-09,manolo,C0001,Send Maeve the quote for six chuletones a week,deal,done,I0107
+F0008,2027-03-12,tom,,Put the two new labels on the ribs of hook 1 and hook 2,product,done,notes/2027-03-08-wrong-labels.md
+F0009,2027-03-12,manolo,C0004,Sit down with Marie Daniel at the end of the tasting,meeting,done,meetings/2027-03-12-auberge-du-ster-tasting-end.md
+F0010,2027-03-10,manolo,C0024,"Answer Solenn's email of 8 March with the prices, in French",email,open,I0127
+F0011,2027-03-11,manolo,C0007,Ask Donal for two sentences and a photo for the case study,email,open,I0074
+F0012,2027-03-12,tom,C0005,Ring Uxia with a plan for hook 3 and hook 6,call,open,I0123
+F0013,2027-03-12,manolo,C0014,Send Siobhan the message that is written,deal,open,I0138
+F0014,2027-03-15,tom,C0011,"Halfway call with Gwenn, compare our delivery notes with her notebook",call,open,I0140
+F0015,2027-03-16,manolo,C0001,"Call Maeve about the quote, after eleven",call,open,I0132
+F0016,2027-03-16,tom,C0028,Get the day of the van with the twelve ribs from Alda,email,open,I0133
+F0017,2027-03-16,bea,,Finish the check that stops a chuletón with fewer than 35 days in the ageing book,product,open,meetings/2027-03-15-carnicerias-manolo-weekly.md
+F0018,2027-03-16,manolo,C0022,Call Antia back after four and fix a visit,call,open,I0135
+F0019,2027-03-17,manolo,C0002,"Answer Yann's question about a discount, by email in French",deal,open,I0134
+F0020,2027-03-17,tom,C0012,"Go through the first two Fridays with Cathal, in the evening",call,open,I0136
+F0021,2027-03-18,manolo,C0023,"Call Eoin to fix a visit, and ask what the two tables of November had instead. Not on the 17th, holiday in Ireland",call,open,I0117
+F0022,2027-03-18,manolo,C0016,Ask Carme for the names of the three members,call,open,I0120
+F0023,2027-03-18,bea,C0019,"Book the second carrier for Ballintra, with two test boxes",product,open,notes/2027-02-15-where-the-van-gets.md
+F0024,2027-03-19,manolo,C0003,Ring Marie Le Goff the morning after the board of 18 March,call,open,I0122
+F0025,2027-03-19,manolo,C0004,Ring Marie Daniel if she has not answered,call,open,I0137
+F0026,2027-03-19,manolo,C0014,The quote for Drumlahan runs out. Ring Siobhan or let it go,deal,open,I0111
+F0027,2027-03-22,manolo,C0010,"Transfer of 6,552 from Sabela",deal,waiting,I0126
+F0028,2027-03-22,tom,C0028,Order ten more ribs if Yann or Maeve has said yes by now,product,open,notes/2027-03-10-stock-and-lead-times.md
+F0029,2027-03-24,tom,C0027,Twenty fresh ribs arrive,product,waiting,I0128
+F0030,2027-03-24,manolo,C0002,The quote for Kerbrat runs out,deal,open,I0116
+F0031,2027-03-30,tom,C0028,"Twelve ribs arrive, aged and ready",product,waiting,I0133
+F0032,2027-03-30,manolo,C0001,The quote for Carrow Grill runs out,deal,open,I0129
+F0033,2027-04-01,manolo,C0005,"Renewal of Asador Rande. Invoice for the first quarter at 35 a chuletón, 1,820",deal,open,decisions.md
+F0034,2027-04-05,tom,C0003,"First box of the tasting in Tanguy's kitchen with Ronan, if the board says yes",product,open,I0122
+F0035,2027-04-06,manolo,C0020,"Try Loic Lanvern once more, through Ronan",email,open,I0023
+F0036,2027-04-08,tom,C0007,"Wash the three boxes at Kilmorran and check their labels, or have Orla do it",product,open,notes/2027-03-08-wrong-labels.md
+F0037,2027-04-09,tom,,Read the new labels in the ageing room and decide,product,open,notes/2027-03-08-wrong-labels.md
+F0038,2027-04-12,tom,C0011,"End of the tasting at Rozveur. Sit down with Gwenn and leave her the quote, valid for 21 days",meeting,open,I0097
+F0039,2027-04-14,tom,C0010,First box of four at Punta Abelleira,product,open,I0130
+F0040,2027-04-21,manolo,C0013,Grill fair in Montalvo. Cook a chuletón for Filipa,meeting,open,I0108
+F0041,2027-04-21,manolo,C0021,Grill fair in Montalvo. Find Pedro and bring a rib he can hold,meeting,open,I0115
+F0042,2027-04-26,tom,C0012,End of the tasting at Inishgarve,meeting,open,I0113
+F0043,2027-03-19,tom,,Cancel PushPort (S0003) or keep it. It charges 39 dollars again on Sunday 21 March and nobody has opened the app since December,admin,open,money/subscriptions.csv
+F0044,2027-03-24,tom,C0027,"Pay Ganadería Carballal 2,100, the second half of the twenty ribs, when they arrive",admin,open,notes/2027-03-05-cash-and-runway.md
+F0045,2027-04-07,manolo,C0033,Write to Nuala Keaveney again. She was working on the new menu until Easter,email,open,I0145
+F0046,2027-09-06,manolo,C0037,Write to Peadar Lydon again. He will have the new kitchen by then,email,open,I0149
+F0047,2027-03-16,manolo,C0036,"Answer Erwan Quillien, who says yes to 13 April. He asks if it matters that no lorry gets into his street before noon",email,open,I0150
+F0048,2027-03-16,manolo,,Spring campaign. Read the nine messages that wait for a yes and the three second ones that are due,email,open,campaigns/2027-03-08-spring-menus/README.md
+F0049,2027-04-13,tom,C0036,"Take a rib to Keravalo between lunch and dinner, the day after Rozveur",meeting,open,I0150
+F0050,2027-04-05,manolo,,"Close the spring campaign and write what it taught us, whatever the result",admin,open,campaigns/2027-03-08-spring-menus/README.md
+F0051,2027-05-28,tom,C0006,Wash the five boxes at Soutelo and check the labels against the book. Four months since the first one,product,open,notes/2027-03-08-wrong-labels.md
+F0052,2027-06-22,tom,C0008,Wash the four boxes at Vilhena and check the labels against the book. Four months since the first one. Ask Duarte if he can do it,product,open,notes/2027-03-08-wrong-labels.md
+F0053,2027-03-16,manolo,,"Tom Hallam wants this from now on: ""A tasting lasts ten weeks"". Today it is ""A tasting is two chuletones a week, eight weeks and 200 euros"". Yes or no? (W0009)",admin,open,from tom
+F0054,2027-04-22,manolo,,"Montalvo. Everybody from the grill fair has their message before noon, with the skill field",email,open,notes/2027-03-16-event-montalvo.md
+F0055,2027-03-17,manolo,C0015,"Answer Iria Castro on LinkedIn and say yes to the lunch. At lunch, ask who has to say yes at Marbal for something like this",email,open,notes/2027-03-16-network-manolo.md
+F0056,2027-04-26,tom,,"See which of the three advisers was right about the ribs, and write it in playbooks/board.md",admin,open,notes/2027-03-16-board-ten-ribs.md
+F0057,2027-03-29,manolo,C0005,"Ring Uxia and thank her for sending us to Soutelo. Before the talk about the new plan, and on another day",call,open,playbooks/partners.md
+F0058,2027-03-22,tom,C0028,"Before ordering ten more ribs, have an answer from Alda about 4.2 (ribs on our own hooks) and 6.1 (only from them)",admin,open,notes/2027-03-16-contract-valmedo.md
+F0059,2027-04-21,manolo,C0013,"Ask Filipa in Montalvo if the restaurants she knows pay for Larder Direct, and what they get from it",meeting,open,context/competitors.md

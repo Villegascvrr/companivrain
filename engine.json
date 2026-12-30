@@ -1,0 +1,98 @@
+{
+  "about": "What in this repository is a machine and what is memory. scripts/engine.py reads it. Everything that no list here names is data: it is saved to main at once and reaches everybody. The rest runs on people's computers or tells agents what to do, so it takes another road, and a person looks at it first. Paths are compared without capitals. ** is any number of folders, * is anything inside a name.",
+  "engine": {
+    "about": "It comes with compani vrain. A new version replaces it. A file in these folders that no version brought, like a skill that you wrote, is yours: a new version leaves it alone, and it still needs a look.",
+    "paths": [
+      ".claude/**",
+      "CLAUDE.md",
+      "AGENTS.md",
+      ".agents/**",
+      ".codex/**",
+      ".cursor/**",
+      "SECURITY.md",
+      "CHANGELOG.md",
+      "LICENSE",
+      "VERSION",
+      "engine.json",
+      "release/**",
+      ".github/**",
+      ".gitattributes",
+      ".gitignore",
+      "scripts/**",
+      "tests/**",
+      "web/**",
+      "docs/**",
+      "blank/**",
+      "prompts/**"
+    ]
+  },
+  "yours": {
+    "about": "It is of your company, and it makes something run or tells agents what to do with nobody there. A new version never replaces it. A person looks at it before it reaches the others.",
+    "paths": [
+      "routines/routines.json",
+      "settings/tools.json",
+      "settings/environment.json",
+      ".mcp.json"
+    ]
+  },
+  "anywhere": {
+    "about": "The same, in any folder: the names that Claude Code, git, an editor or a package manager read by themselves, and the files that a computer runs. A file with permission to run counts too, whatever its name, when it has no ending or when its first letters are the ones of a program.",
+    "paths": [
+      "**/CLAUDE.md",
+      "**/CLAUDE.local.md",
+      "**/AGENTS.md",
+      "**/GEMINI.md",
+      "**/SKILL.md",
+      "**/.claude/**",
+      "**/.claude-plugin/**",
+      "**/.agents/**",
+      "**/.codex/**",
+      "**/.cursor/**",
+      "**/.cursorrules",
+      "**/.windsurfrules",
+      "**/.windsurf/**",
+      "**/.clinerules",
+      "**/.clinerules/**",
+      "**/opencode.json",
+      "**/opencode.jsonc",
+      "**/.mcp.json",
+      "**/.git*",
+      "**/.githooks/**",
+      "**/.husky/**",
+      "**/.pre-commit-config.yaml",
+      "**/.vscode/**",
+      "**/.idea/**",
+      "**/.devcontainer/**",
+      "**/.envrc",
+      "**/.npmrc",
+      "**/.yarnrc",
+      "**/.yarnrc.yml",
+      "**/mise.toml",
+      "**/.mise.toml",
+      "**/justfile",
+      "**/.justfile",
+      "**/Taskfile.yml",
+      "**/Taskfile.yaml",
+      "**/Makefile",
+      "**/Dockerfile",
+      "**/package.json",
+      "**/pyproject.toml",
+      "**/*.code-workspace",
+      "**/*.app/**",
+      "**/*.workflow/**"
+    ],
+    "endings": [
+      "py", "pyw", "pyc", "pyd", "pth", "ipynb", "so", "dll", "dylib",
+      "sh", "bash", "zsh", "fish", "csh", "tcsh", "ksh", "command", "tool", "terminal", "scpt", "applescript", "desktop", "appimage", "pkg", "mpkg",
+      "url", "webloc", "inetloc", "fileloc", "iqy", "oqy", "dqy", "rqy", "slk",
+      "ps1", "psm1", "bat", "cmd", "exe", "com", "msi", "scr", "pif", "cpl", "msc", "vbs", "vbe", "jse", "wsf", "wsh", "wsc", "sct", "hta", "chm", "lnk", "reg", "jar",
+      "js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx", "rb", "pl", "php", "lua", "wasm",
+      "docm", "xlsm", "pptm", "xlam", "dotm", "xla", "xll", "ppam", "potm"
+    ]
+  },
+  "settings": {
+    "about": "Parts of a file of data that decide what may leave, what may be spent, how a save travels and who is one of us. When one of them changes, the whole file takes the other road.",
+    "brain.json": ["people", "mail", "saving"],
+    "playbooks/limits.json": ["providers"]
+  }
+}

@@ -1,0 +1,565 @@
+{
+  "about": [
+    "What people say, in their language, so that the brain notices it without anybody typing a command. scripts/phrases.py reads it with every message.",
+    "To add a phrase or a language, add it here, or in playbooks/phrases.json, which is yours and has the same shape. Capital letters, accents and apostrophes do not matter.",
+    "(a|b) is one of them. (a)? may be there or not. word* is any ending, and *word any beginning. .. is up to eight words in between, in the same sentence. ^ is the first word of the sentence, and $ the last.",
+    "Then run: python3 scripts/phrases.py \"a sentence that somebody would type\""
+  ],
+  "stop_words": {
+    "en": "the and for with this that from have has was are our you your what when who how can please about into will would should could them they she her his its not but all any get did does just says said told now want need make let some more than then there here been being were also one two out over",
+    "es": "que del los las una uno unos unas por para con sin sobre esta este esto estas estos ese esa eso como cuando donde quien cual pero mas muy hay han has hemos fue ser era son estan esta estoy tengo tiene tienen sus les nos ella ellos ellas ahora hoy ayer entre desde hasta porque tambien algo todo toda todos todas otro otra dice dijo dicho hacer hace puede puedo quiero quiere favor gracias aqui asi solo",
+    "fr": "les des une que qui est pas pour dans sur avec sans plus par mais ont sont ete etre avoir cette ces ses son nos notre vos votre leur leurs aux vous nous ils elle elles quoi quand comment donc tout tous toute toutes fait faire dit aussi tres peut veut veux merci ici cela alors comme",
+    "de": "der das den dem des und ist sind ein eine einen einem einer eines nicht mit von auf fur bei nach aus wie wer wann warum ich wir sie ihr ihn ihm uns unser unsere sich auch noch nur schon sehr hat habe haben hatte wird werden wurde kann konnen soll sollen muss mussen aber oder wenn dass doch bitte danke hier dann mal zum zur vom",
+    "it": "che del della dei delle degli dal dalla nel nella sul sulla una uno gli per con non come quando dove chi cosa sono siamo hanno abbiamo stato stata essere avere fare fatto detto dice questo questa questi queste quello quella anche piu molto solo loro noi voi lui lei ora oggi ieri tra fra perche tutto tutti tutte puo vuole grazie",
+    "pt": "que dos das uma uns umas por para com sem sobre este esta isto esse essa isso como quando onde quem qual mas mais muito foi ser sao esta estao estou tenho tem temos nos nossa nosso ele ela eles elas agora hoje ontem entre desde ate porque tambem algo tudo todos todas outro outra disse dito fazer faz pode posso quero quer obrigado aqui pelo pela nao"
+  },
+  "questions": {
+    "en": ["what", "who", "whom", "whose", "when", "where", "why", "how", "which", "did", "do", "does", "has", "have", "is", "are", "was", "were", "can", "could", "should", "would", "will"],
+    "es": ["qué", "quién", "quiénes", "cuándo", "dónde", "por qué", "cómo", "cuál", "cuáles", "cuánto*", "cuánta*", "en qué", "a quién", "con quién", "de qué"],
+    "fr": ["que", "qu'est-ce", "est-ce", "qui", "quand", "où", "pourquoi", "comment", "quel*", "combien", "à qui", "avec qui"],
+    "de": ["was", "wer", "wen", "wem", "wann", "wo", "warum", "wieso", "wie", "welche*", "hat", "haben", "habe", "ist", "sind", "kann", "können", "soll", "sollen"],
+    "it": ["che", "cosa", "chi", "quando", "dove", "perché", "come", "quale", "quali", "quanto", "quanti", "quante", "a chi", "con chi", "di cosa"],
+    "pt": ["que", "o que", "quem", "quando", "onde", "porque", "por que", "como", "qual", "quais", "quanto*", "quanta*", "a quem", "com quem"]
+  },
+  "asks": {
+    "en": ["^(what|when|who|where|why|how|which) (did|do|does|has|have|was|were|is|are|should|can)", "^(did|does|has|have) (he|she|they|we|i|you|it)", "^(tell|remind|show) me (what|who|when|where|how|which)", "^(find|search|look for|look up|check) (what|who|when|if|whether|where)", "^if (he|she|they)"],
+    "es": ["^qué (me|te|le|les|nos|os)? (dijo|dijeron|dijimos|dije|ha dicho|han dicho|contestó|contestaron|respondió|hablamos|acordamos|quedamos)", "^(cuándo|quién|dónde|cómo) (me|te|le|les|nos|os)? (dijo|hablamos|llamó|hemos|he|quedamos|escribió|contestó)", "^(dime|recuérdame|busca|enséñame|mira) .. (qué|quién|cuándo|dónde|lo que|si)", "^si (me|nos|le|te)? (dice|dicen|contesta|contestan|llama|responde)"],
+    "fr": ["^(que|qu'est-ce que|qu') .. (dit|répondu|décidé|convenu)", "^(quand|qui|où|comment|pourquoi) .. (dit|parlé|appelé|répondu|vu)", "^(dis|rappelle|montre)-moi .. (ce que|qui|quand|où|si)", "^(cherche|regarde|trouve) .. (ce que|qui|quand|si)", "^(si|s') (il|elle|ils|elles|on)"],
+    "de": ["^(was|wann|wer|wen|wo|warum|wie) .. (gesagt|gesprochen|geschrieben|geantwortet|getroffen|besprochen|angerufen|vereinbart)", "^(sag|zeig|erinner*) (mir|mich) .. (was|wer|wann|wo|ob)", "^(such*|schau*|prüf*) .. (was|wer|wann|ob)", "^(wenn|falls) (er|sie)"],
+    "it": ["^(che|cosa|che cosa) .. (detto|risposto|deciso|concordato|scritto)", "^(quando|chi|dove|come|perché) .. (detto|parlato|chiamato|risposto|visto)", "^(dimmi|ricordami|fammi vedere|mostrami) .. (cosa|chi|quando|dove|se|quello che)", "^(cerca|guarda|controlla) .. (cosa|chi|quando|se)", "^se (mi|ci|gli)? (dice|dicono|risponde|chiama)"],
+    "pt": ["^(o)? que .. (disse|disseram|respondeu|decidimos|combinámos|combinamos|falámos|falamos)", "^(quando|quem|onde|como) .. (disse|falámos|falamos|ligou|respondeu|escreveu)", "^(diz|lembra|mostra)-me .. (o que|quem|quando|onde|se)", "^(me)? (diga|lembre|mostre) .. (o que|quem|quando|onde|se)", "^(procura|vê|veja|busca) .. (o que|quem|quando|se)", "^se (me|nos|ele|ela|eles)? (disser*|responder*|ligar*)"]
+  },
+  "happened": {
+    "en": [
+      "just (spoke|talked|met|called|got off|came out|came back|saw|heard|landed|had|finished|signed|paid|visited)", "(i|we) (spoke|talked|met|called|visited|decided|agreed|signed|saw|had lunch|had dinner|had coffee)", "(i've|we've|i have|we have) (just)? (spoken|talked|met|called|visited|decided|agreed|seen|had)", "had (a|the|my|our|another) .. (call|meeting|visit|coffee|lunch|chat)",
+      "(says|said) (yes|no|that|he|she|they|it|to|we)", "(told|tells) (me|us)", "(called|rang|phoned|emailed|texted|messaged) (me|us|back)", "(replied|answered|wrote back|got back to (me|us))", "they've (signed|accepted|paid|cancelled|confirmed|agreed|replied|refused|decided)", "(he|she|they) (said|called|replied|wrote|asked|accepted|agreed|signed|paid|cancelled|want|wants|confirmed)",
+      "(has|have|had) (accepted|signed|paid|cancelled|confirmed|agreed|replied|answered|refused|decided|asked)", "(accepted|signed|confirmed|refused|turned down|cancelled) (the|our) (quote|offer|contract|order|proposal|meeting|visit)", "(notes|minutes) (from|of)", "transcript", "(i|we) (sent|wrote|gave|told|promised|left) (it|him|her|them|the|a)", "it went out", "is on holiday until", "(has|have) moved to"
+    ],
+    "es": [
+      "acab* de (hablar|colgar|salir|ver|estar|reunir*|quedar|llamar|visitar|volver|firmar|recibir|comer|llegar)", "(he|hemos) (hablado|quedado|estado|llamado|visitado|decidido|acordado|visto|comido|firmado|tenido)", "(hablé|hablamos|quedé|quedamos|llamé|estuve|estuvimos|visité|visitamos|me reuní|nos reunimos) (con|en|a|ayer|hoy)", "(me|nos) (dijo|dice|dicen|dijeron|cuenta|contó|comenta|comentó|escribió|contestó|respondió|llamó|mandó|pasó|pidió|pide|piden|confirmó|confirma)",
+      "(me|nos) (ha|han) (dicho|contado|comentado|escrito|contestado|respondido|llamado|mandado|enviado|pasado|pedido|confirmado|firmado|pagado|cancelado|comprado|aceptado)", "(ha|han) (dicho|contestado|respondido|aceptado|firmado|pagado|cancelado|confirmado|rechazado|decidido|llamado|escrito)", "(dice|dicen|dijo|dijeron) (que|qué)", "(contestó|respondió|aceptó|firmó|confirmó|canceló)", "(le|les) (he|hemos) (escrito|mandado|enviado|dicho|contestado|respondido|llamado|pasado)",
+      "(le|les) (escribí|mandé|envié|dije|contesté|llamé|pasé|escribimos|mandamos|enviamos|dijimos)", "(notas|acta|transcripción) de", "(ya)? (lo|la|se lo|se la) (he|hemos) (mandado|enviado)", "está de vacaciones hasta"
+    ],
+    "fr": [
+      "(je|on|nous) (viens|vient|venons|sors|sort|sortons) (de|du|des|d')", "(j'ai|on a|nous avons) (parlé|eu|vu|rencontré|visité|décidé|convenu|appelé|signé|déjeuné|discuté|échangé)", "(m'a|nous a|m'ont|nous ont|t'a) (dit|répondu|appelé|écrit|rappelé|envoyé|confirmé|demandé|raconté|expliqué)", "(il|elle|ils|elles) (a|ont) (dit|répondu|accepté|refusé|signé|payé|confirmé|appelé|annulé|demandé|écrit)",
+      "(a|ont) (accepté|refusé|signé|payé|confirmé|annulé|répondu|rappelé|décidé)", "(dit|disent) (que|qu'|oui|non)", "(je|on|nous) (lui|leur) (ai|a|avons) (dit|écrit|envoyé|répondu|promis|laissé)", "(notes|compte rendu|transcription) (de|du|d')", "(je|on) l'(ai|a) envoyé*", "est en (vacances|congé*) jusqu*"
+    ],
+    "de": [
+      "(ich|wir) (habe|haben|hab) .. (gesprochen|telefoniert|getroffen|gesehen|besucht|entschieden|vereinbart|beschlossen|gehört|unterschrieben|geschickt|geschrieben)", "(habe|haben|hab) (ich|wir)? (gerade|eben|heute|gestern|vorhin) .. (gesprochen|telefoniert|getroffen|gesehen|besucht|entschieden|vereinbart|gehört|geschickt|geschrieben|aufgelegt)", "(hat|haben) .. (gesagt|geantwortet|zugesagt|abgesagt|angerufen|geschrieben|zurückgerufen|unterschrieben|bezahlt|bestätigt|akzeptiert|angenommen|abgelehnt|bestellt|storniert|entschieden)",
+      "(sagt|sagte|sagen|meint|meinte|schreibt|schrieb) .. (dass|ja|nein|sie|er|es)", "(sagt|sagte) (mir|uns)?", "(komme|kommen) (gerade|eben) (von|vom|aus)", "(ich|wir) (sprach|sprachen|traf|trafen|besuchte|besuchten)", "(Notizen|Protokoll|Transkript|Mitschrift) (von|vom|der|des|zum|aus)", "(ist|sind) (bis) .. (im)? (Urlaub)", "ist rausgegangen"
+    ],
+    "it": [
+      "(ho|abbiamo) (appena)? (parlato|sentito|visto|incontrato|visitato|deciso|concordato|chiamato|firmato|pranzato|avuto|finito|chiuso)", "(mi|ci) (ha|hanno) (appena)? (detto|risposto|chiamato|scritto|richiamato|mandato|confermato|chiesto|raccontato|spiegato)", "(ha|hanno) (detto|risposto|accettato|rifiutato|firmato|pagato|confermato|annullato|deciso|chiamato|scritto|ordinato)", "(dice|dicono) (che|di sì|di no|sì|no)", "(gli|le) (ho|abbiamo) (detto|scritto|mandato|risposto|inviato|promesso)", "(torno|esco|usciamo|torniamo) (ora|adesso|appena)? (da|dal|dalla|dall')", "(appunti|verbale|trascrizione) (di|della|del|dell')", "(l'ho|l'abbiamo) (mandat*|inviat*)", "è in (ferie|vacanza) fino"
+    ],
+    "pt": [
+      "(acabei|acabámos|acabamos) de (falar|sair|desligar|reunir|estar|ver|visitar|chegar|receber|ligar|assinar|almoçar)", "(falei|falámos|falamos|estive|estivemos|reuni|reunimos|almocei|liguei|visitei|visitámos|visitamos|encontrei) (com|a|o|na|no|ao|à)", "(ele|ela|eles|elas)? (disse|disseram)(-me|-nos)? (que|sim|não|me|nos|ao)", "(me|nos) (disse|disseram|respondeu|ligou|escreveu|pediu|contou|mandou|confirmou)", "(disse|respondeu|ligou|escreveu|pediu|contou|mandou|confirmou)-(me|nos)", "(já)? (respondeu|respondeu|aceitou|assinou|recusou|confirmou|cancelou|aceitaram|assinaram|confirmaram|cancelaram)", "(diz|dizem) que", "(decidimos|combinámos|combinamos|acordámos|acordamos)", "(mandei|enviei|escrevi|disse|respondi|mandámos|enviámos|enviamos)-(lhe|lhes)", "(eu)? (lhe)? (mandei|enviei|escrevi) (a|o|para|ao|à)", "(notas|ata|transcrição) (da|do|de)", "está de férias até"
+    ]
+  },
+  "a_text": {
+    "en": ["(write|reply|respond|answer|email|text|message) (back|to|him|her|them)", "(write|draft|prepare|send|give me) .. (email|message|mail|whatsapp|reply|answer|reminder|note|text)", "what (do|should|can) (i|we) (answer|reply|say|write|tell)", "(chase|remind|nudge|follow up with)"],
+    "es": ["(escríbele*|escríbeles|escribirle*|contéstale*|contestarle*|respóndele*|responderle*|dile*|diles|decirle*|mándale*|mandarle*|envíale*|enviarle*|recuérdale*|recordarle*)", "(escribe|escribir|redacta*|prepara*|manda*|hazme|haz|necesito|dame) .. (mensaje|correo|email|mail|whatsapp|wasap|recordatorio|respuesta)", "qué (le|les) (digo|decimos|contesto|contestamos|respondo|respondemos|escribo|escribimos|pongo)", "(responde|contesta|escribe) a"],
+    "fr": ["(écris|écrivez|réponds|répondez|envoie|envoyez|dis) (lui|leur)", "(écris|réponds) (à|au|aux)", "(lui|leur) (répondre|écrire|dire|envoyer)", "(écris|écrire|écrivez|rédige*|prépar*|envoie*|envoyer|fais|donne-moi) .. (mail|email|e-mail|message|mot|relance|réponse|whatsapp|courriel|sms)", "(que|quoi) .. (répondre|répond|répondons)", "relanc* (le|la|les|lui)"],
+    "de": ["(schreib*|antworte*|schick*|sag) (ihm|ihr|ihnen|dem|der|den|an|Herrn|Frau)", "(schreib*|entwirf|formulier*|verfass*|schick*|bereite|mach*|brauche) .. (Mail|E-Mail|Email|Nachricht|Antwort|WhatsApp|Erinnerung|SMS)", "was (antworte*|schreibe*|sage*|sagen|antworten|schreiben) (ich|wir)", "was soll* (ich|wir) .. (antworten|schreiben|sagen)"],
+    "it": ["(scrivigli|scrivile|rispondigli|rispondile|digli|dille|mandagli|mandale|ricordagli|ricordale|scrivergli|scriverle|rispondergli|risponderle)", "(scrivi|scrivere|rispondi|rispondere) (a|al|alla|ai)", "(scriv*|prepar*|manda*|invia*|fammi|dammi|mi serve) .. (mail|email|e-mail|messaggio|risposta|whatsapp|promemoria|sollecito)", "(cosa|che) (gli|le) (rispondo|diciamo|dico|scrivo|rispondiamo|scriviamo)"],
+    "pt": ["(escreve*|responde*|diz*|manda*|envia*|lembra*)-(lhe|lhes)", "(escreve|escreva|escrever|responde|responda|responder) (a|ao|à|para|aos)", "(escreve|escreva|escrever|redige|redija|prepar*|manda|mande|envia|envie|faz|faça|preciso de) .. (email|e-mail|mail|mensagem|resposta|whatsapp|lembrete)", "(o que|que) (é que)? (lhe|lhes)? (respondo|digo|escrevo|dizemos|respondemos|respondemos)"]
+  },
+  "a_file": {
+    "en": ["(attached|attachment*|enclosed)", "(here is|here's|this is|sent (me|us)|they sent|got|received) .. (file|document|pdf|contract|drawing|invoice|spreadsheet|certificate|plan|photo of|scan|signed)"],
+    "es": ["(adjunt*)", "(aquí|te paso|te mando|nos ha* (pasado|mandado|enviado)|me ha* (pasado|mandado|enviado)|ha llegado) .. (archivo|fichero|documento*|pdf|contrato|plano*|factura*|excel|certificado*|firmad*)"],
+    "fr": ["(ci-joint*|pièce* jointe*)", "(voici|voilà|(m'a|nous a|m'ont|nous ont) envoyé|reçu) .. (fichier|document*|pdf|contrat|plan*|facture*|excel|certificat*|signé*)"],
+    "de": ["(anbei|Anhang|angehängt|beigefügt)", "(hier ist|hier sind|geschickt|bekommen|erhalten) .. (Datei|Dokument*|PDF|Vertrag|Zeichnung*|Rechnung*|Zertifikat*)", "(Datei|Dokument*|PDF|Vertrag|Zeichnung*|Rechnung*|Zertifikat*) .. (geschickt|bekommen|erhalten)"],
+    "it": ["(allegat*|in allegato)", "(ecco|(mi|ci) (ha|hanno) (mandato|inviato|passato)|ricevuto) .. (file|documento|documenti|pdf|contratto|disegno|disegni|fattura|fatture|certificato|firmat*)"],
+    "pt": ["(em anexo|anexo|anexei|anexad*)", "(aqui está|segue|enviaram|enviou|mandou|mandaram|recebi|recebemos) .. (ficheiro|arquivo|documento*|pdf|contrato|desenho*|fatura*|certificado*|assinad*)"]
+  },
+  "skills": {
+    "rebuild": {
+      "when": "an account of Claude that is blocked, lost or new, or tasks that stopped running",
+      "en": ["account .. (blocked|suspended|banned|locked)", "(new|another) claude account", "(rebuild|recreate|restore|set up again) .. (tasks|routines|account)", "(tasks|routines) .. (stopped running|do not run|don't run)"],
+      "es": ["cuenta .. (bloquead*|suspendid*|banead*)", "cuenta (de claude)? nueva", "nueva cuenta de claude", "(rehacer|rehaz|recrea*|recupera*|volver a montar) .. (rutinas|tareas programadas|la cuenta)", "(rutinas|tareas programadas) .. (ya no corren|no se ejecutan|han dejado)"],
+      "fr": ["compte .. (bloqué|suspendu|banni)", "nouveau compte claude", "(refais|refaire|recrée*|rétabli*) .. (tâches|routines|compte)"],
+      "de": ["(Konto|Account) .. (gesperrt|blockiert)", "neue* claude (Konto|Account)", "(Aufgaben|Routinen) .. (neu anlegen|wiederherstellen|laufen nicht mehr)"],
+      "it": ["account .. (bloccat*|sospes*)", "nuovo account (di)? claude", "(rifai|rifare|ricrea*|ripristina*) .. (attività|routine|account)"],
+      "pt": ["conta .. (bloquead*|suspens*|banid*)", "nova conta (do|da)? claude", "(refazer|recria*|recupera*) .. (rotinas|tarefas|conta)"]
+    },
+    "handover": {
+      "when": "moving this conversation to a new one",
+      "en": ["(continue|carry on|go on|move|pass|pick) .. (another|new|different|fresh) (session|conversation|chat)", "(prompt|summary|note) .. (new|another|other|next) (session|conversation|chat)", "(session|conversation|chat) is .. (long|slow)", "hand* over .. (session|conversation)"],
+      "es": ["(sigue|seguir|seguimos|sigo|continúa*|continua*|pasa*|pása*|lleva*|abrir|abro) .. (otra|nueva) .. (sesión|conversación|chat)", "prompt .. (otra|nueva) (sesión|conversación)", "(sesión|conversación) .. (muy|demasiado) (larga|lenta)"],
+      "fr": ["(continue*|passe*|reprend*|poursui*) .. (autre|nouvelle) (session|conversation)", "(session|conversation) .. (trop|très) (longue|lente)", "prompt .. (autre|nouvelle) (session|conversation)"],
+      "de": ["(weiter*|übergib|übergeben|verschieb*) .. (neuen|neue|anderen|andere) (Sitzung|Session|Unterhaltung|Chat|Konversation)", "(neuen|neue|anderen|andere) (Sitzung|Session|Unterhaltung|Chat) .. weiter*", "(Sitzung|Session|Unterhaltung|Chat) ist .. (zu)? (lang|langsam)"],
+      "it": ["(continu*|passa*|spost*|riprend*) .. (altra|nuova) (sessione|conversazione|chat)", "(sessione|conversazione|chat) .. (troppo|molto) (lunga|lenta)"],
+      "pt": ["(continua*|passa*|segui*) .. (outra|nova) (sessão|conversa)", "(sessão|conversa) .. (muito|demasiado) (longa|comprida|lenta)"]
+    },
+    "expense": {
+      "when": "something that was bought or paid, or a subscription", "told": true, "hides": ["field", "take-in", "import", "meeting"],
+      "en": ["(i|we) (paid|bought|spent|got charged)", "^(just)? (paid|bought|spent) .. (euro*|pound*|dollar*|eur|gbp|usd|for|card)", "(i've|we've|i have|we have) (just)? (paid|bought|spent|been charged)", "(receipt*|expense claim*|reimburse*)", "(cancel|renew|check|new) .. subscription*", "(log|note|write down|add) .. expense*"],
+      "es": ["(he|hemos|acab* de) (pagado|comprado|gastado|pagar|comprar|gastar)", "(^|ayer|hoy|ya|yo|esta mañana) (pagué|compré|gasté)", "(tique*|recibo*)", "(apunta*|anota*|mete*) .. gasto*", "(me|nos) (han|ha) (cobrado|costado)", "suscripci*", "reembols*"],
+      "fr": ["(j'ai|on a|nous avons) (payé|acheté|dépensé|réglé)", "(ticket|reçu|facture) (de|du|d') .. (taxi|hôtel|restaurant|train|essence|caisse|déjeuner)", "note* de frais", "(annule*|renouvel*|nouvel*) .. abonnement*", "rembourse*"],
+      "de": ["(ich habe|wir haben|habe ich|haben wir|hab) .. (bezahlt|gekauft|ausgegeben)", "(Quittung*|Kassenbon*|Spesen*)", "(Abo|Abonnement*) .. (kündig*|verlänger*|neu*)"],
+      "it": ["(ho|abbiamo) (appena)? (pagato|comprato|speso|acquistato)", "(scontrin*|nota spese|rimborso spese)", "ricevuta (di|del|della) .. (taxi|albergo|hotel|ristorante|treno|benzina|pranzo)", "(disdi*|rinnova*|nuovo) .. abbonamento*"],
+      "pt": ["(paguei|pagámos|comprei|comprámos|gastei|gastámos)", "(acabei|acabámos|acabamos) de (pagar|comprar)", "(nós|já|hoje|ontem) (pagamos|compramos|gastamos)", "(regista*|aponta*|anota*) .. despesa*", "recibo* (do|da|de)", "reembols*"]
+    },
+    "meeting": {
+      "when": "what was said in a meeting, a call or a visit that has already happened", "told": true, "hides": ["prepare", "take-in", "import", "field"],
+      "en": ["(notes|minutes|transcript|transcription|summary|recording) (of|from) .. (meeting|call|visit|demo|coffee|lunch|board)", "^(here are)? (the|my)? (notes|minutes) from", "just (got off|finished|had|came out of|came back from|left) .. (call|meeting|visit|demo|phone|lunch)", "(had|we've had|i've had) (a|the|my|our) .. (call|meeting|visit|coffee|lunch|demo) (with|at|yesterday|today|this)", "(the|our|my) .. (meeting|call|visit|demo) .. (went|was (good|great|bad|short|long|ok|fine|hard))", "(i|we) (met|visited) .. (today|yesterday|this morning|this afternoon|on monday|on tuesday|on wednesday|on thursday|on friday|last week)", "(i|we)? (just)? (spoke|talked) (to|with)", "^(call|meeting|visit) with .. (today|yesterday|this morning)"],
+      "es": ["(notas|acta|resumen|transcripción|grabación) de .. (reunión|llamada|visita|café|comida|demo|videollamada)", "(acab*|vengo|salgo|venimos|salimos) de .. (reunión|reunirme|reunirnos|llamada|hablar|visita|visitar|ver a|estar con|colgar|comer con)", "(he|hemos) (tenido|hecho) .. (reunión|llamada|visita|videollamada|café)", "(he|hemos) (hablado|estado|quedado|comido) con", "(hablamos|estuve|estuvimos|me reuní|nos reunimos) con", "(^|ayer|hoy|ya|yo|esta mañana) (hablé|quedé) .. con", "(la|mi|nuestra) .. (reunión|llamada|visita) .. (fue|ha ido|salió|ha salido|ha sido)", "(visité|visitamos|hemos visitado|he visitado) a"],
+      "fr": ["(notes|compte rendu|résumé|transcription|enregistrement) (de|du|d') .. (réunion|appel|visite|rendez-vous|rdv|déjeuner|entretien)", "(je|on|nous) (viens|vient|venons|sors|sort|sortons) (de|du|des|d') .. (réunion|rendez-vous|rdv|parler|raccrocher|voir|visiter|appel|visite|chez|déjeuner)", "(j'ai|on a|nous avons) eu .. (réunion|appel|visite|rendez-vous|rdv|entretien)", "(j'ai|on a|nous avons) (parlé|déjeuné|discuté|échangé) (avec|à)", "(j'ai|on a|nous avons) (rencontré|visité) (madame|monsieur|m|mme|la|le|les|leur|notre|hier)", "(la|le|l'|notre|mon|ma) .. (réunion|appel|rendez-vous|rdv|visite) .. s'est .. passé*"],
+      "de": ["(Notizen|Protokoll|Mitschrift|Transkript|Aufzeichnung|Zusammenfassung) .. (Treffen|Besprechung|Meeting|Gespräch*|Anruf*|Telefonat*|Besuch*|Termin*)", "(komme|kommen) (gerade|eben) (von|vom|aus)", "(habe|haben|hab) .. (Besprechung|Meeting|Termin|Telefonat|Gespräch|Treffen) .. (gehabt|geführt)", "(habe|haben|hab) .. (gesprochen|telefoniert|getroffen|besucht)", "(Treffen|Besprechung|Gespräch|Termin|Meeting|Telefonat|Besuch) .. (lief|gelaufen|war (gut|schlecht|kurz|lang))"],
+      "it": ["(appunti|verbale|trascrizione|riassunto|registrazione) (di|della|del|dell') .. (riunione|chiamata|telefonata|visita|incontro|call|pranzo)", "(ho|abbiamo) (appena)? (finito|avuto|fatto|chiuso) .. (riunione|chiamata|telefonata|visita|incontro|call)", "(ho|abbiamo) (appena)? (parlato|pranzato|parlato oggi) con", "(ho|abbiamo) (appena)? (incontrato|visitato)", "(torno|esco|usciamo|torniamo) (ora|adesso|appena)? (da|dal|dalla|dall') .. (riunione|incontro|visita|cliente)", "(la|l'|il) .. (riunione|chiamata|incontro|visita|call) .. è andat*"],
+      "pt": ["(notas|ata|resumo|transcrição|gravação) (da|do|de) .. (reunião|chamada|ligação|visita|almoço|conversa)", "(acabei|acabámos|acabamos) de .. (falar|sair|desligar|reunir|visitar|ter|estar)", "(tive|tivemos|fizemos|fiz) .. (reunião|chamada|visita|ligação|almoço)", "(falei|falámos|falamos|almocei|almoçámos|almoçamos|reuni) .. com", "(estive|estivemos) .. com", "a .. (reunião|visita|chamada|ligação) .. (correu|foi)"]
+    },
+    "prepare": {
+      "when": "a meeting, a call or a visit that is coming",
+      "en": ["(prepare|prep|get ready for|get me ready for|brief me) .. (meeting|call|visit|demo|coffee|lunch|interview|appointment)", "(i|we) (have|got|have got) (a|an|the|my|our) .. (meeting|call|visit|demo|coffee|lunch|appointment) .. (tomorrow|today|tonight|on|next|later|this|at|with|in)", "(i'm|we're|i am|we are) (meeting|seeing|visiting|calling) .. (tomorrow|today|later|next|on|this)", "how .. approach .. (meeting|call|visit)"],
+      "es": ["prepar* .. (reunión|llamada|visita|demo|café|comida|cita|videollamada)", "(tengo|tenemos) (una|un|la|el) .. (reunión|llamada|visita|demo|café|comida|cita|videollamada) .. (mañana|el|hoy|pasado|con|esta|a las|en)", "(mañana|el lunes|el martes|el miércoles|el jueves|el viernes|esta tarde) .. (tengo|tenemos) .. (reunión|llamada|visita|cita|comida|café|demo|con)", "(mañana|el lunes|el martes|el miércoles|el jueves|el viernes|esta tarde) .. (veo a|vemos a|visito|visitamos|he quedado|hemos quedado|me reúno|nos reunimos)", "cómo .. (enfoco|enfocamos|afronto|afrontamos|planteo|planteamos) .. (reunión|llamada|visita)"],
+      "fr": ["prépar* .. (réunion|appel|rendez-vous|rdv|visite|démo|entretien|déjeuner)", "(j'ai|on a|nous avons|j'aurai) (un|une) .. (réunion|appel|rendez-vous|rdv|visite|démo|déjeuner) .. (demain|avec|à|cet|cette|lundi|mardi|mercredi|jeudi|vendredi|chez)", "(demain|lundi|mardi|mercredi|jeudi|vendredi) .. (je vois|on voit|nous voyons|je rencontre|on rencontre|j'appelle|on appelle)", "(je vois|on voit|je rencontre) .. (demain|lundi|mardi|mercredi|jeudi|vendredi)"],
+      "de": ["bereite* .. (Meeting|Termin|Gespräch|Anruf|Besuch|Treffen|Besprechung|Demo|Telefonat)", "(Meeting|Termin|Gespräch|Anruf|Besuch|Treffen|Besprechung|Demo|Telefonat) .. (vorbereiten|vorzubereiten)", "(habe|haben|hab) (ich|wir)? (morgen|übermorgen|heute|am|nächste*|gleich|einen|ein|eine) .. (Termin|Meeting|Besprechung|Treffen|Gespräch|Besuch|Telefonat) (mit|bei|um|am|in)", "(treffe|treffen|besuche|besuchen) (ich|wir)? .. (morgen|übermorgen|am montag|am dienstag|am mittwoch|am donnerstag|am freitag|nächste*)"],
+      "it": ["prepar* .. (riunione|chiamata|telefonata|visita|incontro|demo|appuntamento|call|pranzo)", "(ho|abbiamo) (un|una|un'|domani|oggi) .. (riunione|chiamata|telefonata|incontro|visita|appuntamento|call|demo|pranzo) .. (con|domani|alle|lunedì|martedì|mercoledì|giovedì|venerdì|da|dal)", "(domani|lunedì|martedì|mercoledì|giovedì|venerdì) .. (ho|abbiamo|vedo|vediamo|incontro|incontriamo|chiamo) .. (riunione|incontro|visita|con|la|il)"],
+      "pt": ["prepar* .. (reunião|chamada|visita|encontro|demo|ligação|almoço|café)", "(tenho|temos) (uma|um|amanhã|hoje) .. (reunião|chamada|visita|encontro|demo|ligação|almoço|café) .. (com|amanhã|às|na|no|hoje|em)", "(amanhã|na segunda|na terça|na quarta|na quinta|na sexta) .. (tenho|temos|visito|visitamos|encontro-me|reúno|vou reunir)"]
+    },
+    "field": {
+      "when": "cards, screenshots or voice notes from a fair, an event or a visit", "hides": ["take-in", "import"],
+      "en": ["business card*", "(back|coming back|just back|am|are|i'm|we're) (from|at) (the|a) .. (fair|show|expo|conference|event)", "(met|spoke to|talked to|spoke with|talked with) .. (at|in) (the|a|their|our) .. (fair|stand|booth|expo|conference|trade show|event)", "(screenshot*|photo*|picture*) .. (chat|conversation|whatsapp|card*|stand|booth)", "voice (note*|memo*|message*)"],
+      "es": ["tarjeta* de visita", "(tarjeta*) .. (stand|feria|evento|congreso)", "(vuelvo|volvemos|vengo|venimos|estoy|estamos|he estado|hemos estado) .. (feria|evento|congreso|salón)", "(captura*|pantallazo*|foto*) .. (chat|whatsapp|conversación|wasap|stand|tarjeta*)", "(nota*|audio*) de voz", "en (el|su|un|nuestro) stand"],
+      "fr": ["carte* de visite", "(reviens|revient|rentre|rentrons|suis|sommes|est) .. (salon|foire|congrès)", "(capture*|photo*) .. (conversation|whatsapp|chat|stand|carte*)", "(note*|message*) vocal*", "(sur|à) (le|leur|son|notre) stand"],
+      "de": ["Visitenkarte*", "(zurück|komme|kommen|bin|sind) .. (Messe|Kongress|Fachmesse)", "(Screenshot*|Bildschirmfoto*|Foto*) .. (Chat|WhatsApp|Unterhaltung|Stand)", "Sprachnachricht*", "(am|an ihrem|an unserem) (Stand|Messestand)"],
+      "it": ["bigliett* da visita", "(torno|torniamo|sono|siamo) .. (fiera|congresso)", "(screenshot|foto) .. (chat|conversazione|whatsapp|stand|bigliett*)", "(nota|note|messaggio|messaggi) vocal*", "(allo|al loro|al suo|al nostro) stand"],
+      "pt": ["cart* de visita", "(voltei|voltámos|voltamos|venho|vimos|estou|estamos) .. (feira|congresso)", "(captura*|print*|foto*) .. (conversa|whatsapp|chat|stand)", "(nota*|mensage*|áudio*) de voz", "no (stand|estande)"]
+    },
+    "win-loss": {
+      "when": "a deal that has just been won or lost", "told": true, "hides": ["take-in"],
+      "en": ["(we|we've|we have) (just)? (lost|won) .. (deal|order|customer|client|contract|account)", "why .. (lost|lose|win|won)", "(chose|went with|signed with|bought from|gone with|going with) (somebody else|someone else|a competitor|another|the competition|others)"],
+      "es": ["(hemos|han) (perdido|ganado) .. (trato|cliente|pedido|contrato|venta|cuenta)", "(perdimos|ganamos) .. (trato|cliente|pedido|contrato|venta|cuenta)", "por qué .. (perdido|perdimos|perdemos|ganamos|ganado)", "(se han ido|se ha ido|se van|se va|ha elegido|han elegido|se quedan|se queda) .. (competencia|con otro*|a otro|competidor)"],
+      "fr": ["(on a|nous avons|j'ai) (perdu|gagné|remporté) .. (client|contrat|affaire|commande|marché|vente)", "pourquoi .. (perdu|perd|gagné)", "(a|ont) (choisi|pris|signé avec) .. (autre|concurrent|concurrence)"],
+      "de": ["(haben|habe) .. (Auftrag|Kunden|Deal|Vertrag) .. (verloren|gewonnen)", "warum .. (verloren|gewonnen|verlieren)", "(hat|haben) sich .. (Konkurrenz|Wettbewerber|anderen Anbieter|jemand anderen) entschieden"],
+      "it": ["(ho|abbiamo) (perso|vinto) .. (cliente|contratto|ordine|trattativa|vendita)", "perché .. (perso|vinto|perdiamo)", "(ha|hanno) scelto .. (altro|concorrenza|concorrente)"],
+      "pt": ["(perdemos|ganhámos|ganhamos) .. (cliente|negócio|contrato|encomenda|pedido|venda)", "(porque|por que) .. (perdemos|perdeu|ganhámos|ganhamos)", "(escolheu|escolheram|foi com|foram com) .. (outro|outra|concorrência|concorrente)"]
+    },
+    "onboard": {
+      "when": "a customer who has just said yes, signed or paid", "told": true,
+      "en": ["after .. says yes", "(has|have|they|she|he) (just)? signed", "(accepted|signed|approved) (our|the) (quote|offer|contract|proposal)", "(new customer|trial) .. (starts|begins|start|begin)", "(onboard*|get them started)"],
+      "es": ["(ha|han) firmado", "(firmó|firmaron) (el|la|nuestr*)", "(ha|han)? (aceptado|aceptó|aceptaron) (el|la|nuestr*) (presupuesto|contrato|oferta|propuesta)", "(nuevo cliente|puesta en marcha|empieza la prueba|empiezan la prueba)"],
+      "fr": ["(a|ont) signé", "(a|ont) accepté (le|la|notre|l') (devis|contrat|offre|proposition)", "(nouveau client|mise en service|commence* l'essai|démarre* l'essai)"],
+      "de": ["(hat|haben) .. (unterschrieben|unterzeichnet|zugesagt)", "(hat|haben) .. (Angebot|Vertrag) .. angenommen", "(Neukunde*|neuer Kunde)", "(Testphase|Probezeit) .. (beginnt|startet)"],
+      "it": ["(ha|hanno) firmato", "(ha|hanno) accettato (il|la|l'|nostr*) (preventivo|contratto|offerta|proposta)", "(nuovo cliente|avvio del cliente|inizia la prova|iniziano la prova)"],
+      "pt": ["(assinou|assinaram)", "(aceitou|aceitaram) (o|a|noss*) (orçamento|contrato|proposta)", "(novo cliente|começa o teste|começam o teste|começa o período)"]
+    },
+    "incident": {
+      "when": "a customer with a problem because of us", "told": true, "hides": ["take-in"],
+      "en": ["(complain*|complaint*)", "(is|are|was|were) .. (angry|furious|upset|unhappy|fuming)", "(arrived|came|was delivered) (late|broken|damaged|wrong)", "(our|my) (mistake|fault)", "(stopped working|broke down)", "(does not work|doesn't work|is broken|is not working|isn't working) .. (at|since|customer|they)", "(sent|delivered|gave) .. wrong (one*|order|size|number|parts|invoice)"],
+      "es": ["(se (queja*|ha quejado|han quejado|quejó))", "(queja* de|reclamación*)", "(está*|estaba*) .. (enfadad*|cabread*|furios*|molest*)", "(llegó|llegaron|ha llegado|han llegado) .. (rot*|tarde|dañad*|mal|equivocad*)", "(culpa|error|fallo) (es)? nuestr*", "(dejó de|ha dejado de|han dejado de) funcionar", "se (le|les)? (ha|han) (roto|estropeado|parado)"],
+      "fr": ["(se plaint|se plaignent|s'est plaint*|se sont plaint*|réclamation*)", "(est|sont) .. (furieu*|en colère|mécontent*|fâché*)", "(est|sont) arrivé* .. (cassé*|abîmé*|en retard|endommagé*)", "(notre|de notre) (faute|erreur)", "(ne marche plus|ne fonctionne plus|est tombé* en panne|sont tombé* en panne)"],
+      "de": ["(beschwer*|Reklamation*|Beschwerde*|reklamier*)", "(ist|sind) .. (sauer|wütend|verärgert|unzufrieden)", "(beschädigt|kaputt|zu spät) .. (angekommen|geliefert)", "unser* (Fehler|Schuld)", "funktionier* nicht mehr"],
+      "it": ["(si lamenta*|si è lamentat*|si sono lamentat*|reclamo|reclami)", "(è|sono) .. (arrabbiat*|furios*|delus*)", "arrivat* .. (rott*|danneggiat*|in ritardo|sbagliat*)", "((colpa|errore) nostr*|nostr* (errore|colpa))", "(non funziona* più|si è rott*|si è guastat*|si sono rott*)"],
+      "pt": ["(queixou|queixaram|queixa*|reclamou|reclamaram|reclamaç*)", "(está|estão|ficou) .. (zangad*|furios*|chatead*|irritad*)", "(chegou|chegaram) .. (partid*|quebrad*|danificad*|atrasad*|errad*)", "((erro|culpa|falha) noss*|noss* (erro|culpa|falha))", "(deixou de funcionar|deixaram de funcionar|avariou|parou de funcionar)"]
+    },
+    "quote": {
+      "when": "a price, a quote or a discount", "hides": ["prepare"],
+      "en": ["(prepare|make|write|draft|send|do|need*|want*|ask* for|asking for|update|redo) .. (quote|quotation|estimate|price offer|pro forma)", "(how much|what) (do|would|should) (we|i) (charge|quote|ask)", "(want*|ask* for|asked for|asking for|give* .. a) .. discount", "(need|needs|want|wants|ask|asks|asked|asking) .. (new|better|lower|special) price", "price* for (them|him|her)"],
+      "es": ["(prepar*|haz*|hacer*|manda*|mánda*|envía*|enviar*|pide*|piden|ha pedido|han pedido|quier*|necesit*|cambia*) .. (presupuesto|cotización|proforma|oferta)", "(pide|piden|quiere|quieren|ha pedido|han pedido|hacerle*) .. descuento", "(cuánto|qué) (le|les)? (cobramos|cobraríamos|cobro|pedimos por)", "qué precio (le|les|ponemos|damos)"],
+      "fr": ["(prépar*|fais|faire|faites|envoie*|envoyer|veu*|veulent|demande*|établi*|besoin d'|refais|faut|faudrait) .. (devis|cotation|proforma)", "(veut|veulent|demande*|a demandé|ont demandé|faire) .. (remise|rabais|réduction|ristourne)", "(combien|quel prix) .. (facture*|demande*|propose*|on leur|on lui)"],
+      "de": ["(mach*|erstell*|schreib*|schick*|braucht|brauchen|brauche|will|wollen|möchte*) .. (Angebot|Kostenvoranschlag|Offerte)", "(will|wollen|möchte*|verlang*|fragt|fragen|bekommt) .. Rabatt", "(wie viel|wieviel|was) .. (verlangen|berechnen|nehmen) wir"],
+      "it": ["(prepar*|fai|fare|facciamo|fammi|manda*|invia*|vuole|vogliono|chied*|ha chiesto|hanno chiesto|serve) .. (preventivo|quotazione|proforma)", "(vuole|vogliono|chied*|ha chiesto|hanno chiesto|fare) .. sconto", "(quanto|che prezzo) (gli|le)? (facciamo|chiediamo|costa)"],
+      "pt": ["(prepar*|faz*|faç*|manda*|envia*|quer|querem|pediu|pede*|pediram|preciso) .. (orçamento|cotação|proforma)", "(quer|querem|pediu|pede*|pediram|fazer) .. desconto", "(quanto|que preço) (lhe|lhes)? (cobramos|pedimos|fazemos)"]
+    },
+    "campaign": {
+      "when": "writing to a list of companies that do not know us, or the answers to it", "hides": ["outreach"],
+      "en": ["(the|a|our|this|new|spring|next|start|stop) .. campaign", "campaign*$", "cold (email*|mail*|outreach|message*)", "(write|send|email|contact) .. (list|all the|everybody|every) .. (companies|prospects|leads|list)", "second (emails|messages)", "(write|email|send) .. to .. (this|the|a|that|my) list"],
+      "es": ["campaña*", "(correo*|email*|mail*|mensaje*) (en)? frío*", "segundos (correos|mensajes)", "(escribir*|mandar*|enviar*|escribe*|manda*|envía*) .. (a|esta|la|una) .. lista", "(escribir*|mandar*|enviar*|escribe*|manda*) .. (todos los|todas las) .. (empresas|hoteles|tiendas|contactos|restaurantes|clínicas)"],
+      "fr": ["campagne (de|d'|mail|email)", "(la|une|notre|cette) campagne", "(mail*|email*|e-mail*|prospection|message*) à froid", "(écri*|envoy*) .. (à|toute|cette|la|une) .. liste", "deuxième* (mail*|message*)"],
+      "de": ["Kampagne*", "Kaltakquise*", "kalte* (Mail*|E-Mail*|Nachricht*)", "(schreib*|schick*) .. Liste", "zweite* (Mail*|Nachricht*)"],
+      "it": ["campagna (di|email|mail|commerciale)", "(la|una|nostra|questa) campagna", "(email|mail|contatti|messaggi) a freddo", "(scriv*|manda*|invia*) .. (a|alla|tutta|questa) .. lista", "second* (mail|email|messaggi*)"],
+      "pt": ["campanha*", "(email*|e-mail*|mail*|mensage*) (a|em)? fri*", "(escrev*|manda*|envia*) .. (a|à|esta|toda) .. lista", "segund* (email*|e-mail*|mensage*)"]
+    },
+    "collect": {
+      "when": "finding companies or getting a list of them", "hides": ["scrape", "outreach", "import"],
+      "en": ["companies like (our|my|the)", "(find|look for|search for|get|get me|collect|build|give me|need) .. (companies|exhibitors|leads|prospects|distributors|members of|farms|hotels|shops|clinics) .. (in|that|from|of|near|with|for|around)", "list of (exhibitors|members|companies|distributors|leads|prospects)", "(exhibitors|members) (list|of the)"],
+      "es": ["(busca*|búsca*|encuentra*|saca*|sáca*|consigue*|consígue*|hazme|dame|necesito) .. (empresas|expositores|socios|distribuidores|leads|prospectos|clientes potenciales|hoteles|tiendas|clínicas|restaurantes)", "(lista|listado) de (los)? (expositores|socios|empresas|distribuidores|miembros|asociados)"],
+      "fr": ["(trouv*|cherch*|récupèr*|récupérer|donne-moi|fais-moi) .. (entreprises|sociétés|exposants|adhérents|distributeurs|prospects|hôtels|magasins)", "liste (des|d'|de) (exposants|membres|entreprises|adhérents|distributeurs|sociétés)"],
+      "de": ["(such*|find*|hol*|erstell*|mach*|brauche) .. (Firmen|Unternehmen|Aussteller*|Händler*|Interessenten|Hotels)", "(Ausstellerliste|Mitgliederliste|Firmenliste|Liste der (Aussteller|Mitglieder|Firmen|Händler))"],
+      "it": ["(trova*|cerca*|dammi|fammi|scarica*|mi serve) .. (aziende|espositori|distributori|imprese|clienti potenziali|hotel|negozi)", "(lista|elenco) (degli|dei|di|delle) (espositori|soci|aziende|distributori|associati|imprese)"],
+      "pt": ["(encontra*|procura*|busca*|arranja*|consegue*|dá-me|preciso de) .. (empresas|expositores|distribuidores|associados|potenciais clientes|hotéis|lojas)", "lista (de|dos|das) (expositores|sócios|empresas|distribuidores|associados)"]
+    },
+    "scrape": {
+      "when": "taking information from a web page",
+      "en": ["(scrape|scraping|crawl)", "(download|extract|read|pull|take) .. (website|web page|webpage|web site|whole site)"],
+      "es": ["(scrap*|raspar|raspa)", "(descarga*|extrae*|lee|leer|léete|saca*|baja*) .. (web|página web|sitio web)"],
+      "fr": ["(télécharg*|extrai*|lis|lire|aspire*|récupèr*) .. (site|page web)"],
+      "de": ["(lies|lade|lade|extrahier*|hol*) .. (Webseite|Website|Internetseite)", "(Webseite|Website|Internetseite) .. (auslesen|herunterladen)"],
+      "it": ["(scarica*|estrai*|leggi*|leggere) .. (sito|pagina web)"],
+      "pt": ["(descarreg*|baix*|extrai*|lê|ler|leia) .. (site|página web|página da)"]
+    },
+    "import": {
+      "when": "bringing in what is in another tool or file",
+      "en": ["(import|migrate|bring in|bring|load|move) .. (spreadsheet|notion|hubspot|salesforce|pipedrive|chatgpt|airtable|trello|drive|excel|csv|old crm)", "(export|history) (of|from) .. (chatgpt|claude|hubspot|notion|salesforce|pipedrive|airtable|crm)"],
+      "es": ["(importa*|migra*|trae*|tráe*|pasa|pasar|pása*|carga*|mete|métem*) .. (notion|hubspot|salesforce|pipedrive|chatgpt|airtable|trello|excel|csv|hoja de cálculo|crm antiguo|crm viejo)", "(exportación|historial) de (chatgpt|claude|hubspot|notion|salesforce|pipedrive)"],
+      "fr": ["(importe*|migre*|récupèr*|ramène*|charge*) .. (notion|hubspot|salesforce|pipedrive|chatgpt|airtable|trello|excel|csv|tableur|ancien crm)"],
+      "de": ["(importier*|migrier*|übernimm|übernehmen|lade*|hol*) .. (notion|hubspot|salesforce|pipedrive|chatgpt|airtable|trello|excel|csv|tabelle|alten crm)", "(notion|hubspot|salesforce|pipedrive|chatgpt|excel|csv) .. importieren"],
+      "it": ["(importa*|migra*|porta*|carica*) .. (notion|hubspot|salesforce|pipedrive|chatgpt|airtable|trello|excel|csv|foglio di calcolo|vecchio crm)"],
+      "pt": ["(importa*|migra*|traz*|carrega*|passa*) .. (notion|hubspot|salesforce|pipedrive|chatgpt|airtable|trello|excel|csv|folha de cálculo|planilha|crm antigo)"]
+    },
+    "apply": {
+      "when": "an application to a grant, a programme, a competition or a tender",
+      "en": ["(apply*|application|applying|enter) .. (grant|competition|programme|program|accelerator|award|call|tender|prize|incubator|subsidy)", "(grant|competition|accelerator|tender) .. (application|form|questions|worth)", "(fill in|fill out|questions of|questions from) .. form"],
+      "es": ["(solicit*|candidatura|presentar*|inscrib*|inscripción|rellena*|aplicar|optar) .. (concurso|ayuda|subvención|programa|premio|aceleradora|formulario|licitación|convocatoria|incubadora)", "preguntas del formulario", "(convocatoria|licitación|subvención) .. (presentarnos|presentarme|merece|vale|preguntas|plazo)"],
+      "fr": ["(candidat*|postul*|dossier|dépos*|rempli*|inscri*) .. (concours|subvention|programme|prix|accélérateur|formulaire|appel d'offres|appel à projets|incubateur|aide)", "(appel d'offres|appel à projets) .. (répondre|vaut|questions)"],
+      "de": ["(bewerb*|Antrag|beantrag*|ausfüllen) .. (Wettbewerb|Förderung|Programm|Preis|Ausschreibung|Formular|Zuschuss|Accelerator)", "(Wettbewerb|Förderung|Ausschreibung|Formular|Zuschuss|Förderprogramm) .. (bewerb*|beantrag*|ausfüll*|teilnehm*)"],
+      "it": ["(candidat*|domanda|iscriv*|compil*|partecip*) .. (concorso|bando|programma|premio|acceleratore|modulo|gara|contributo|finanziamento)"],
+      "pt": ["(candidat*|inscrev*|inscrição|preench*|concorr*) .. (concurso|apoio|programa|prémio|prêmio|aceleradora|formulário|subsídio|edital|incentivo)"]
+    },
+    "rehearse": {
+      "when": "practising a pitch, a demo or a talk",
+      "en": ["(rehears*|practi*) .. (pitch|talk|demo|presentation|speech)", "(listen to|score|judge|hear) .. (my|our|the) .. (pitch|talk)"],
+      "es": ["(ensay*|practic*) .. (pitch|presentación|charla|demo|discurso)", "(escucha*|puntúa*) .. (pitch|charla)"],
+      "fr": ["(répét*|entraîn*|essay*|m'exercer) .. (pitch|présentation|démo|discours)"],
+      "de": ["(üb*|prob*) .. (Pitch|Präsentation|Vortrag|Demo|Rede)", "(Pitch|Präsentation|Vortrag|Rede) .. (üben|proben|einüben)"],
+      "it": ["(prov*|esercit*|allena*) .. (pitch|presentazione|discorso|demo)"],
+      "pt": ["(ensai*|pratic*|treina*) .. (pitch|apresentação|discurso|demo)"]
+    },
+    "brand": {
+      "when": "making or correcting a document that carries our name",
+      "en": ["(make|change|design|redo|fix|update|create|prepare) .. (slides|slide|deck|leaflet|brochure|flyer|poster|presentation|one-pager|one pager|letterhead|pdf report)", "(logo|font|colour*|color*|margin*|title|slide) .. (smaller|bigger|too|ugly|wrong|different|like)"],
+      "es": ["(haz*|hacer|prepara*|crea*|diseña*|cambia*|arregla*|quita*|corrige*) .. (diapositiva*|presentación|folleto*|cartel*|dosier|póster|portada|logo|tipografía|membrete)", "(logo|letra|tipografía|color*|título|diapositiva) .. (más|demasiado|muy|no me gusta)"],
+      "fr": ["(fais|faire|crée*|prépar*|chang*|corrig*|refais) .. (diapo*|présentation|plaquette|brochure|affiche|logo|couverture|dépliant)", "(logo|police|couleur*|titre) .. (plus|trop)"],
+      "de": ["(mach*|erstell*|gestalt*|änder*|bereite) .. (Folie*|Präsentation|Broschüre|Flyer|Plakat|Logo|Deckblatt)", "(Logo|Schrift|Farbe*|Titel) .. (kleiner|größer|zu)"],
+      "it": ["(fai|fare|fammi|crea*|prepar*|cambia*|correggi*) .. (slide|presentazione|brochure|volantino|locandina|logo|copertina|manifesto)", "(logo|carattere|colore|colori|titolo) .. (più|troppo)"],
+      "pt": ["(faz*|faç*|cria*|prepar*|muda*|corrig*) .. (slide*|apresentação|brochura|folheto|cartaz|logo|logotipo|capa)", "(logo|letra|cor|cores|título) .. (mais|demasiado|muito)"]
+    },
+    "renewal": {
+      "when": "a customer whose contract, year or trial is about to end",
+      "en": ["renew* .. (contract|customer|year|agreement|them|him|her|for|with)", "(contract|year|trial|agreement) .. (is about to end|ends|runs out|expires|is ending|is up)", "renewal*"],
+      "es": ["renov* .. (contrato|cliente|acuerdo|año|con)", "(contrato|prueba|acuerdo) .. (se acaba|termina|vence|caduca|se le acaba)"],
+      "fr": ["renouvel* .. (contrat|client|accord|avec)", "(contrat|essai|accord) .. (se termine|expire|finit|arrive à échéance|prend fin)"],
+      "de": ["(verlänger*|Verlängerung) .. (Vertrag|Kunde*|mit)", "(Vertrag|Testphase|Jahr) .. (läuft .. (aus|ab)|endet|verlänger*)"],
+      "it": ["rinnov* .. (contratto|cliente|accordo|con)", "(contratto|prova|accordo) .. (scade|finisce|termina|sta per scadere)"],
+      "pt": ["renov* .. (contrato|cliente|acordo|com)", "(contrato|teste|acordo) .. (acaba|termina|vence|expira|está a acabar)"]
+    },
+    "buy": {
+      "when": "stock, what to order, or a day of delivery",
+      "en": ["(do|have) we (have|got) .. (stock|enough|left)", "(can|could|when can) we deliver", "(what|how many|how much|when) .. (we|i) (order|reorder|buy)", "(stock|reorder|lead time*)"],
+      "es": ["(tenemos|hay|queda|quedan|nos quedan) .. (stock|existencias|suficiente*)", "(cuándo|podemos) .. entregar", "(cuánt*|qué|cuándo) .. (pedimos|pedir|encargamos|encargar) .. (proveedor|fábrica|unidades|a)", "(proveedor*) .. (fecha|retras*|tarda*|plazo*|retraso)"],
+      "fr": ["(a-t-on|avons-nous|on a|il reste|reste-t-il|il nous reste) .. (stock|assez)", "(quand|peut-on|pouvons-nous|on peut) .. livrer", "(que|combien|quand) .. commander", "fournisseur* .. (retard*|délai*|date)"],
+      "de": ["(haben wir|reicht|ist noch) .. (Lager|Bestand|genug|vorrätig)", "(können wir|wann) .. liefern", "(was|wie viel*|wieviel*|wann) .. (bestellen|nachbestellen)", "Lieferant* .. (später|verspät*|Termin)"],
+      "it": ["(abbiamo|c'è|ci sono|restano|resta) .. (magazzino|scorte|scorta|abbastanza)", "(quando|possiamo) .. consegnare", "(cosa|quanto|quanti|quante|quando) .. ordinare", "fornitor* .. (ritard*|data|tempi)"],
+      "pt": ["(temos|há|restam) .. (stock|estoque|suficiente*)", "(quando|podemos) .. entregar", "(quanto|quantos|quantas|o que|quando) .. (encomendar|encomendamos)", "fornecedor* .. (atras*|data|prazo*)"]
+    },
+    "market": {
+      "when": "who we sell to, how the market is divided, or who to work on first", "hides": ["collect", "week"],
+      "en": ["(ideal|perfect|best|typical|good) customer* .. (profile|look* like|is|are|be)", "(who|whom) (should|do|could|can) we (sell|be selling) to", "(who|which companies) .. (look like|are like|similar to) .. (best|good) customers", "(divide|split|segment*) .. (market|customers|companies)", "(size of|how big is) (the|our) market", "icp"],
+      "es": ["(cliente|perfil) ideal", "a quién (le)? (vendemos|vendo|deberíamos vender|podemos vender|vender*|deberíamos vender*)", "(divid*|segment*) .. (mercado|clientes|empresas)", "(tamaño del|cómo de grande es el) mercado", "(se parecen|parecid*) a (nuestros|los) mejores clientes", "icp"],
+      "fr": ["(client|profil) idéal", "à qui (on|nous|devons-nous|devrions-nous|faut-il)? .. (vend*)", "(divis*|segment*|découp*) .. (marché|clients|entreprises)", "taille (du|de notre) marché", "icp"],
+      "de": ["(idealer|ideale|idealen|typischer) (Kunde|Kunden)", "Kundenprofil", "wem (sollen|sollten|können|verkaufen) (wir)? (verkaufen)?", "(Markt|Kunden) .. (aufteilen|segmentier*|einteilen)", "wie groß ist (der|unser) Markt", "icp"],
+      "it": ["(cliente|profilo) ideale", "a chi (vendiamo|dobbiamo vendere|dovremmo vendere|possiamo vendere|vendere)", "(divid*|segment*) .. (mercato|clienti|aziende)", "(dimensione del|quanto è grande il) mercato", "icp"],
+      "pt": ["(cliente|perfil) ideal", "a quem (vendemos|devemos vender|devíamos vender|podemos vender|vender)", "(divid*|segment*) .. (mercado|clientes|empresas)", "(tamanho do|qual é o tamanho do) mercado", "icp"]
+    },
+    "enrich": {
+      "when": "what is missing about companies we have, or a list to bring in", "hides": ["collect", "scrape", "import", "outreach", "prospect"],
+      "en": ["enrich*", "(complete|fill in|fill out) .. (companies|company|contacts|data|details|missing)", "(find|get|look for) (me)? .. (email|emails|email address*|phone number*) (of|for|from) .. (companies|company|people|them|these|those|contacts|manager|owner)", "find (their|his|her) (email*|phone*|website*|number*)", "who else works (there|at|for|in)", "add (this|the|these) (list|companies|names)", "(is this|is that|is it) still (true|right|correct)", "what (is|do we have) missing .. (companies|company|them)"],
+      "es": ["enriquec*", "(completa*|complétam*|rellena*) .. (empresas|empresa|contactos|datos|fichas)", "(busca*|búsca*|encuentra*|consigue*|saca*) .. (sus|los|su|el) (correo*|email*|mail|mails|teléfono*|web|webs)", "quién más trabaja (ahí|allí|en)", "(añade|mete|sube|importa) (esta|la) lista", "(sigue siendo|esto es todavía|aún es) (verdad|cierto|así)", "qué (nos)? falta (por saber)? .. (empresas|de ellos|de ellas)"],
+      "fr": ["enrich*", "(complèt*|compléter|remplis) .. (entreprises|sociétés|fiches|contacts|données)", "(trouv*|cherch*) .. (leurs|leur|son|les) (mail*|email*|adresse* mail|téléphone*|numéro*|site*)", "qui d'autre travaille (là|chez|dans|là-bas)", "(ajout*|import*) (cette|la) liste", "(est-ce|c'est) toujours (vrai|le cas|exact)"],
+      "de": ["(anreicher*|reicher* .. an)", "(ergänz*|vervollständig*) .. (Firmen|Unternehmen|Kontakte|Daten)", "(such*|find*) .. (ihre|deren|die) (E-Mail*|Mail*|Mailadresse*|Telefonnummer*|Webseite*)", "wer arbeitet (dort|da|sonst|noch)", "(importier*|füg*) (diese|die) Liste", "stimmt das noch"],
+      "it": ["arricchi*", "(completa*|completare|riempi) .. (aziende|azienda|contatti|dati|schede)", "(trova*|cerca*) .. (le loro|la loro|i loro|il loro|la sua) (mail|email|telefon*|numer*|sito|siti)", "chi altro lavora (lì|là|in|da)", "(aggiungi|importa|carica) (questa|la) lista", "è ancora (vero|così|valido)"],
+      "pt": ["enriquec*", "(completa*|preenche*) .. (empresas|empresa|contactos|contatos|dados|fichas)", "(encontra*|procura*|busca*) .. (os|o|as) (email*|e-mail*|mail*|telefone*|sites) (deles|delas|dele|dela|das empresas)", "quem mais trabalha (lá|ali|na|no|em)", "(adiciona|importa|mete) (esta|a) lista", "ainda é (verdade|assim|certo)"]
+    },
+    "qualify": {
+      "when": "whether a company is worth our time", "hides": ["prospect"],
+      "en": ["good customer for (us|me)", "(is|are) .. worth (it|our time|the time|the effort|a visit|writing|visiting|calling)", "(does|do|would) (it|they|he|she|this company) fit", "(is|are|would be) .. a good fit", "qualify"],
+      "es": ["(merece*|vale*) la pena", "(encaja|encajan|encajaría*) .. (con nosotros|como cliente|cliente ideal|con lo que (vendemos|buscamos))", "cualific*"],
+      "fr": ["(vaut|valent) (la peine|le coup)", "(correspond*|convien*) .. (à notre|à nos|pour nous)", "qualifi* .. (entreprise|société|prospect*|lead*)"],
+      "de": ["(lohnt|lohnen) sich", "(passt|passen) .. (zu uns|als Kunde)", "qualifizier*"],
+      "it": ["(vale|valgono|varrebbe) la pena", "(è|sono) .. adatt* .. (noi|cliente)", "qualific* .. (azienda|contatto|lead)"],
+      "pt": ["vale* a pena", "(encaixa|encaixam) .. (connosco|conosco|perfil)", "qualific* .. (empresa|contacto|lead)"]
+    },
+    "prospect": {
+      "when": "a company or a person to put in the CRM",
+      "en": ["(add|register|create|put) .. (crm|as a (customer|client|lead|prospect|contact))", "(add|register|create) .. (company|contact|lead|prospect|customer)", "new (lead|prospect|contact)"],
+      "es": ["(añade*|añáde*|añadir|mete|métel*|métem*|crea|da de alta|dar de alta) .. (crm|empresa|contacto|prospecto|cliente nuevo|como cliente)", "apunta* .. como (cliente|contacto|prospecto)", "nuevo (contacto|lead|prospecto)"],
+      "fr": ["(ajout*|crée*|enregistr*|mets|mettre) .. (crm|entreprise|société|contact|prospect)", "nouveau (contact|prospect)"],
+      "de": ["(füg*|leg*|trag*|nimm|erfass*) .. (crm|Firma|Kontakt|Interessent*|Kunde* an)", "neuer (Kontakt|Interessent|Lead)"],
+      "it": ["(aggiung*|crea|creare|inserisc*|metti|registra*) .. (crm|azienda|contatto|cliente)", "nuovo (contatto|lead|prospect)"],
+      "pt": ["(adiciona*|cria*|regista*|mete*|coloca*|insere) .. (crm|empresa|contacto|contato|cliente)", "novo (contacto|contato|lead)"]
+    },
+    "signals": {
+      "when": "news about a customer or a company", "hides": ["state"],
+      "en": ["(any|some|the latest|what's the) (news|signal*) .. (about|on|from|at|customers|companies)", "(what's|what is|anything) new (at|with|about|from)"],
+      "es": ["(noticias|novedades) (de|sobre)", "qué hay de nuevo (de|en|con|sobre)", "señales de (compra|clientes|empresas)"],
+      "fr": ["(nouvelles|actualités|actus|quoi de neuf) (de|sur|du|chez|avec|d')", "signaux (d'achat|de clients)"],
+      "de": ["(Neuigkeiten|Neues|Nachrichten) (von|über|bei|zu)", "gibt es (etwas|was) Neues", "Kaufsignale"],
+      "it": ["(notizie|novità) (su|di|da|sul*|dal*)", "segnali (di acquisto|d'acquisto)"],
+      "pt": ["(notícias|novidades) (de|sobre|da|do|dos)", "sinais de compra"]
+    },
+    "plan": {
+      "when": "the plan of the quarter, and if the goal can be reached",
+      "en": ["(can|will|do) we (reach|make|hit|get to) .. (goal|target|number)", "(plan|bets) .. (quarter|go to market|go-to-market|for the next months)", "(go to market|go-to-market) .. (plan|strategy)?$", "how many (deals|customers|meetings|calls) .. (need|to reach|to get)", "(time|ready|when) .. (to hire|hire) .. (sales|somebody to sell|salesperson|seller)"],
+      "es": ["(llegamos|llegaremos|vamos a llegar|podemos llegar) .. objetivo", "plan .. (trimestre|de ventas|go to market|comercial)", "(estrategia|plan) .. go to market", "cuántos (tratos|clientes|contratos|reuniones) .. (necesitamos|hacen falta|para llegar)", "(contratar|fichar) .. (comercial|vendedor|alguien para vender)"],
+      "fr": ["(va-t-on|allons-nous|peut-on|on va|on peut) .. (atteindre|arriver) .. objectif", "plan .. (trimestre|commercial|de vente)", "combien de (clients|affaires|rendez-vous) .. (faut|besoin)", "(embaucher|recruter) .. (commercial*|vendeur*)"],
+      "de": ["(schaffen|erreichen) wir .. Ziel", "(Plan|Vertriebsplan) .. (Quartal|Vertrieb)", "wie viele (Kunden|Deals|Termine) .. (brauchen|nötig)", "(einstellen|Vertriebler einstellen|Verkäufer einstellen)$"],
+      "it": ["(arriviamo|arriveremo|possiamo arrivare|raggiungiamo) .. obiettivo", "piano .. (trimestre|commerciale|vendite)", "(quanti|quante) (clienti|trattative|riunioni) .. (servono|ci vogliono|bisogno)", "assumere .. (commerciale|venditor*)"],
+      "pt": ["(chegamos|vamos chegar|conseguimos chegar|atingimos) .. (objetivo|meta)", "plano .. (trimestre|comercial|vendas)", "(quantos|quantas) (clientes|negócios|reuniões) .. (precisamos|preciso|faltam)", "contratar .. (comercial|vendedor*)"]
+    },
+    "position": {
+      "when": "why somebody would buy from us, and the words for each one",
+      "en": ["why .. buy from us", "why (would|should|do) .. (buy from us|choose us|pick us)", "^why us", "what do we (say|tell) to .. (who|cfo|owner|boss|finance)", "(how do we|how should we) (explain|describe|say) what we (do|sell)", "(positioning|value proposition)"],
+      "es": ["por qué .. (nos|a nosotros) .. (compr*|elig*|elegir*)", "por qué (nosotros|comprarnos|elegirnos)", "qué (le|les) (decimos|contamos) (al|a la|a los) que (paga*|decide*|firma*|usa*)", "cómo explicamos .. (lo que|qué) (hacemos|vendemos)", "(posicionamiento|propuesta de valor)"],
+      "fr": ["pourquoi (nous|nous choisir|acheter chez nous)$", "pourquoi .. (choisir*|achèter*) .. nous", "comment (expliquer|expliquons-nous) ce (que|qu'on) .. (fait|faisons|vend|vendons)", "(positionnement|proposition de valeur)"],
+      "de": ["warum .. (bei uns kaufen|für uns entscheiden)", "warum (gerade)? wir$", "wie erklären wir .. (was wir|unser Angebot)", "(Positionierung|Wertversprechen|Nutzenversprechen)"],
+      "it": ["perché .. (comprare da noi|scegliere noi|sceglierci)", "perché noi$", "come spieghiamo .. (cosa|quello che) .. (facciamo|vendiamo)", "(posizionamento|proposta di valore)"],
+      "pt": ["(porque|por que|porquê) .. (comprar a nós|comprar de nós|escolher-nos|nos escolher)", "(porquê|por que) nós$", "como explicamos .. (o que) .. (fazemos|vendemos)", "(posicionamento|proposta de valor)"]
+    },
+    "deal": {
+      "when": "one deal that has to move",
+      "en": ["who is who", "(gone|went|going|been) (quiet|silent|cold|dark)", "(move|unblock|unstick|push|close) .. (this|the|that|my) deal", "(ask*|want*|push*) .. (discount|better price|lower price)", "who (else)? .. (decides|has to approve|do i need to talk to|signs)", "what .. (stopping|blocking|holding up) .. (deal|them)", "(hasn't|haven't|hasnt|havent) (answered|replied) .. (weeks|since|quote|days)"],
+      "es": ["(no contesta*|no responde*|no ha contestado|no han contestado|callad*|en silencio|desaparecid*) .. (presupuesto|oferta|semanas|días|desde)?$", "(mover|desatascar|desbloquear|cerrar) .. (este|el|ese) (trato|negocio|acuerdo)", "(pid*|quier*) .. (descuento|rebaja|mejor precio)", "quién (más)? .. (decide|firma|tiene que aprobar)", "qué .. (frena*|bloquea*|para) .. (trato|venta)"],
+      "fr": ["(ne répond* plus|plus de nouvelles|silence radio)", "(faire avancer|débloquer|conclure) .. (affaire|vente)", "(demand*|veu*) .. (remise|réduction|rabais|ristourne)", "qui (décide|signe|doit approuver)"],
+      "de": ["(meldet|melden|antwortet|antworten) sich? .. nicht mehr", "(Deal|Geschäft|Abschluss) .. (voranbringen|weiterbringen|abschließen)", "(will|wollen|möchte*|verlang*|frag*) .. Rabatt", "wer (entscheidet|unterschreibt|muss zustimmen)"],
+      "it": ["(non risponde* più|spariti|sparito|sparita)", "(sbloccare|portare avanti|chiudere) .. (trattativa|affare)", "(chied*|vuole|vogliono|vorrebbe*) .. sconto", "chi (decide|firma|deve approvare)"],
+      "pt": ["(não responde* mais|deixou de responder|deixaram de responder|desapareceu|sumiu)", "(desbloquear|avançar|fechar) .. (este|o) negócio", "(pede*|pedi*|quer*) .. desconto", "quem (decide|assina|tem de aprovar|tem que aprovar)"]
+    },
+    "inbound": {
+      "when": "somebody who wrote to us first",
+      "en": ["(answer|answers) .. (stranger|strangers|enquiries)", "(filled in|filled out|came through|from) .. (the|our|contact|web)? form", "(stranger|somebody|someone) .. (wrote|written|emailed) .. (asking|to us|through)", "(new|an) (enquiry|inquiry|inbound)", "who .. (has no|is waiting for|without) .. (answer|reply)", "how (fast|quick*|long) .. (answer|reply|respond) .. (new|enquir*|stranger*|leads|people)?"],
+      "es": ["(rellen*|formulario) .. (formulario|web|contacto)", "(nos)? ha (escrito|llegado) .. (alguien|desconocid*|web|formulario)", "quién .. (sin respuesta|esperando respuesta|no hemos contestado)", "cuánto tardamos .. (contestar|responder)"],
+      "fr": ["(formulaire|via le site) .. (rempli|contact|site)?", "(quelqu'un|un inconnu|une inconnue) .. (nous a écrit|a écrit)", "qui .. (attend|sans) .. réponse", "combien de temps .. (répond*)"],
+      "de": ["(Kontaktformular|Formular) .. (ausgefüllt|gekommen|Anfrage)?", "(neue|eine) (Anfrage|Kundenanfrage) .. (gekommen|bekommen|Website)?", "wer .. (wartet|keine) .. Antwort", "wie (schnell|lange) .. antworten wir"],
+      "it": ["(modulo|form) .. (compilato|contatto|sito)", "(qualcuno|uno sconosciuto) .. (ci ha scritto|ha scritto)", "chi .. (aspetta|senza) .. risposta", "quanto (ci mettiamo|tempo) .. rispondere"],
+      "pt": ["(formulário) .. (preench*|contacto|contato|site)?", "(alguém|um desconhecido) .. (escreveu-nos|nos escreveu)", "quem .. (espera|sem) .. resposta", "quanto tempo .. (responder|demoramos)"]
+    },
+    "accounts": {
+      "when": "how the customers we have are doing",
+      "en": ["why .. (customer|customers) bought", "how (are|is) .. (our|my|the) (customers|clients|accounts)", "who (might|could|is going to|will) (leave|churn|cancel)", "who .. (ask for|give us) .. (a name|names|referral*|introduction)", "(customer|success) stor(y|ies)", "(could|can|would) .. (buy more|upsell|expand)", "(ask|asking) .. for a (name|referral)"],
+      "es": ["cómo (están|van) .. (clientes|cuentas)", "quién .. (se puede ir|se va a ir|puede irse|corre riesgo)", "a quién .. (pedir*|pedimos) .. (nombre|recomendación|referid*|contacto)", "(caso de éxito|historia de cliente|testimonio)", "(podría|podrían|puede*) .. comprar* más"],
+      "fr": ["comment vont .. (clients|comptes)", "qui (risque de|va|pourrait) (partir|nous quitter)", "à qui .. demander .. (nom|recommandation)", "(cas client|témoignage client)"],
+      "de": ["wie geht es .. (Kunden|Bestandskunden)", "welche* Kunde* .. (abspringen|kündigen|verlieren)", "wen .. (Empfehlung|Referenz) .. (bitten|fragen)?", "(Kundengeschichte|Referenzkunde|Erfolgsgeschichte)"],
+      "it": ["come (stanno|vanno) .. (clienti|nostri clienti)", "chi .. (potrebbe andarsene|rischiamo di perdere)", "a chi .. chiedere .. (nome|referenza|contatto)", "(caso di successo|storia di un cliente)"],
+      "pt": ["como (estão|vão) .. (clientes)", "quem .. (pode sair|vai sair|corre o risco)", "a quem .. pedir .. (nome|recomendação|referência)", "(caso de sucesso|história de cliente|testemunho)"]
+    },
+    "pipeline": {
+      "when": "a look at all the open deals",
+      "en": ["how right (were|was) (we|the forecast)", "(what|how much|which) .. (will close|going to close|is coming in|will come in)", "forecast", "(review|go through|look at|go over|how is|how's|how are) .. (pipeline|open deals|the deals|our deals|sales)", "(which|what) deals"],
+      "es": ["(qué|cuánto) .. (va a cerrar|vamos a cerrar|cerraremos|va a entrar)", "previsión de ventas", "(revis*|repasa*|cómo van|cómo va|mira*|miremos|vamos a ver) .. (pipeline|las ventas|tratos|oportunidades|embudo)", "qué (tratos|ventas|oportunidades)"],
+      "fr": ["(qu'est-ce qui|combien) .. (va se signer|va rentrer|allons-nous signer)", "prévision* de vente*", "(revoir|passe* en revue|passer en revue|comment vont|comment va|état|regard*|point sur) .. (pipeline|ventes|affaires|opportunités)", "quelles (affaires|opportunités|ventes)"],
+      "de": ["(was|wie viel) .. (schließen wir ab|kommt rein)", "(Prognose|Umsatzprognose)", "(Pipeline|offenen (Deals|Geschäfte|Angebote|Aufträge)) .. (durchgehen|anschauen|prüfen|ansehen)", "wie .. (läuft|laufen|steht|stehen) .. (Verkauf|Vertrieb|Pipeline|Deals|Verkäufe)", "(geh*|schau*|prüf*) .. (Pipeline|offenen Deals|offenen Angebote)", "welche (Deals|Angebote|Geschäfte)"],
+      "it": ["(cosa|quanto) .. (chiuderemo|chiudiamo|entrerà)", "previsione .. vendite", "(rivedi*|rivediamo|guard*|come vanno|come va|passiamo in rassegna) .. (pipeline|vendite|trattative|opportunità)", "quali (trattative|vendite|opportunità)"],
+      "pt": ["(o que|quanto) .. (vamos fechar|vai fechar|vai entrar)", "previsão .. vendas", "(rever|revê|reve*|revis*|como vão|como estão|vamos ver|olha*) .. (pipeline|vendas|negócios|oportunidades)", "que (negócios|vendas|oportunidades)"]
+    },
+    "ops-review": {
+      "when": "how the company ran this month",
+      "en": ["(monthly|end of month|month end) (review|closing)", "(review|look back at|close) .. (the|this|last) month", "(everything takes|things get) .. (too long|lost)"],
+      "es": ["(revisión|cierre|repaso) (mensual|del mes|de mes)", "(revis*|repasa*|cerrar|cerramos|cierra) .. (el|este) mes", "(todo tarda|se pierden cosas|se nos pasan cosas)"],
+      "fr": ["(bilan|revue|clôture) (mensuel*|du mois)", "(revoir|clôtur*) .. (le|ce) mois"],
+      "de": ["(Monatsrückblick|Monatsreview|Monatsabschluss|Monatsbericht)", "(Rückblick|Bilanz) .. Monat"],
+      "it": ["(revisione|bilancio|chiusura) (mensile|del mese|di fine mese)"],
+      "pt": ["(revisão|balanço|fecho|fechamento) (mensal|do mês)"]
+    },
+    "week": {
+      "when": "a look back at the week against the goal",
+      "en": ["(weekly|friday) (review|report|summary)", "(review|look back at|close|wrap up|summary of|summarise|summarize|how was|how did) .. (the|this|our|last) week", "how (are we doing|did we do) .. (week|goal|month|target)"],
+      "es": ["(revisión|resumen|informe|balance|cierre) (semanal|de la semana|de esta semana)", "(revis*|cerrar|cerramos|cierra|repasa*|repasamos) .. semana", "cómo (hemos ido|ha ido la semana|va la semana)", "^(y)? cómo vamos (de|con|con el|respecto al|esta semana|este mes)? (objetivo|semana|mes)?$"],
+      "fr": ["(bilan|revue|résumé|point) (hebdo*|de la semaine|de cette semaine)", "où (en est-on|on en est) .. (objectif|semaine)", "comment s'est passé* .. semaine"],
+      "de": ["(Wochenrückblick|Wochenreview|Wochenbericht|Wochenabschluss)", "(Woche) .. (abschließen|zusammenfassen|gelaufen|auswerten)", "wie (stehen|liegen) wir .. (Ziel|Woche)", "wie (war|lief) (die|diese|unsere) Woche"],
+      "it": ["(revisione|riepilogo|bilancio|riassunto|chiusura) (settimanale|della settimana)", "(chiudi*|rived*|riepilog*) .. settimana", "come (stiamo andando|è andata la settimana)"],
+      "pt": ["(revisão|resumo|balanço|fecho) (semanal|da semana)", "(fechar|fechamos|rever|resumir) .. semana", "como (estamos a ir|correu a semana|foi a semana|estamos indo)"]
+    },
+    "daily": {
+      "when": "what one person has today",
+      "en": ["what (do i have|have i got|do we have|is there|should i do|do i do) .. (today|this morning|this afternoon|tomorrow|first|now|next)", "what's (on|due|next) .. (today|tomorrow|for me)", "what is (on|due) .. (today|tomorrow)", "(plan|prepare|start) my day", "^good morning$", "(my|the) day today"],
+      "es": ["^(y|bueno|hola|buenos días|dime)? qué (tengo|hay|me toca|toca|tenemos|hago) .. (hoy|mañana|esta mañana|esta tarde|ahora|primero|pendiente)", "(por dónde empiezo) .. (hoy)", "^(buenos días|buenas)$", "(prepárame el día|el parte de hoy|el parte del día)"],
+      "fr": ["(qu'est-ce que|qu'est-ce qu'|que) .. (j'ai|je dois|on a|il y a) .. (aujourd'hui|demain|ce matin|cet après-midi)", "(ma journée|mon programme)", "par (quoi|où) je commence", "^bonjour$"],
+      "de": ["was (steht|habe ich|haben wir|liegt|muss ich|ist) .. (heute|morgen|an)", "(mein|meinen) Tag", "(womit|wo) (fange|beginne) ich", "^guten morgen$"],
+      "it": ["^(e|ciao|dimmi)? (cosa|che cosa|che) (ho|abbiamo|devo fare|c'è) .. (oggi|domani|stamattina|da fare|pomeriggio)", "la mia giornata", "da dove (comincio|inizio)", "^buongiorno$"],
+      "pt": ["^(e|olá|diz-me)? (o que|que) (é que)? (tenho|temos|há|devo fazer) .. (hoje|amanhã|esta manhã|para fazer|esta tarde)", "(o)? meu dia", "por onde começo", "^bom dia$"]
+    },
+    "state": {
+      "when": "where the company stands",
+      "en": ["where (do we|do things|does the company) stand", "where (we|things) (are|stand)", "(state|status) of the (company|business)", "(bring|get) me up to (date|speed)", "catch me up"],
+      "es": ["(dónde|en qué punto|en qué) estamos", "estado de la empresa", "(ponme|pónme|poner*) al día", "cómo está todo"],
+      "fr": ["où en (est-on|sommes-nous)$", "(mets|mettez)-moi (à jour|au courant)", "(état|situation) de (l'entreprise|la société)"],
+      "de": ["(wo|wie) stehen wir$", "auf den (neuesten|aktuellen) Stand", "(Stand|Lage) der Firma"],
+      "it": ["a che punto siamo", "(aggiornami|mettimi al corrente)", "(stato|situazione) dell'azienda"],
+      "pt": ["em que (ponto|pé) estamos", "(põe-me|coloca-me|me põe|me coloca|me atualiza|atualiza-me) .. (a par|em dia|ao corrente)?", "(estado|situação) da empresa"]
+    },
+    "sweep": {
+      "when": "tidying up the data",
+      "en": ["(tidy up|clean up|clean|tidy) .. (brain|crm|duplicates|the data|database)", "(duplicate*|repeated) (companies|contacts|rows|people)", "check .. (for)? duplicates"],
+      "es": ["(limpia*|límpia*|ordena*|ordéna*) .. (brain|crm|duplicad*|los datos|la base)", "(empresas|contactos|filas|clientes) (duplicad*|repetid*)", "(quita*|busca*) .. duplicad*"],
+      "fr": ["(nettoie*|nettoy*|range*) .. (brain|crm|doublons|données|base)", "(entreprises|contacts|clients) en double", "doublons"],
+      "de": ["(räum*|bereinig*) .. (Brain|CRM|Daten|Dubletten|Duplikate)", "(doppelte*) (Firmen|Kontakte|Einträge|Kunden)", "Dubletten"],
+      "it": ["(pulisci*|ripulisci*|sistema*) .. (brain|crm|duplicat*|i dati|doppion*)", "(aziende|contatti|clienti) (duplicat*|doppi*)"],
+      "pt": ["(limpa*|arruma*) .. (brain|crm|duplicad*|os dados|base)", "(empresas|contactos|contatos|clientes) (duplicad*|repetid*)"]
+    },
+    "settings": {
+      "when": "how the brain works for this company: stages, people, fields",
+      "en": ["(add|rename|remove|move|change|new|create) .. (stage*|column*|custom field*|field*|channel*) .. (to|of|called|in|for|between|after|before|from)?", "(joined|joins|is joining|left|has left|is leaving) (us|the team|the company)", "(new|we hired a) (colleague|teammate|hire|person in the team)"],
+      "es": ["(añade*|añadir|renombra*|cambia*|cámbia*|quita*|crea*|mueve*|poner|pon) .. (etapa*|fase*|campo*|columna*)", "(entra|ha entrado|se incorpora|se va|se ha ido|deja|ha dejado) .. (el equipo|la empresa|nuestro equipo)", "(nuevo|nueva) (compañer*|empleado|empleada)"],
+      "fr": ["(ajout*|renomm*|chang*|supprim*|crée*|déplac*) .. (étape*|colonne*|champ*)", "(rejoint|quitte|a rejoint|a quitté) .. (équipe|entreprise|société)"],
+      "de": ["(füg*|benenn*|änder*|entfern*|lösch*|erstell*) .. (Phase*|Stufe*|Spalte*|Feld*)", "(verlässt|hat .. verlassen|kommt neu|fängt .. an) .. (Team|Firma)", "neue* (Kolleg*|Mitarbeiter*)"],
+      "it": ["(aggiung*|rinomin*|cambia*|togli*|elimina*|crea*|sposta*) .. (fase|fasi|colonna|colonne|campo|campi)", "(entra|è entrat*|lascia|ha lasciato) .. (squadra|team|azienda)"],
+      "pt": ["(adiciona*|renomeia*|muda*|tira*|remove*|cria*) .. (etapa*|fase*|coluna*|campo*)", "(entra|entrou|sai|saiu|deixou) .. (equipa|equipe|empresa)", "(novo|nova) (colega|colaborador*)"]
+    },
+    "correct": {
+      "when": "a way of doing things that somebody wants from now on",
+      "en": ["from now on", "(never|don't|do not|stop) (write|say|use|put|do|call|send|writing|saying|using|putting|doing|calling|add|adding) .. (again|any more|anymore|ever)", "^(never|always) (write|say|use|put|do|call|send|start|end|add|ask)", "(i|we) (already)? (told|said) .. (already|before|not to|a thousand times)"],
+      "es": ["(a partir de ahora|de ahora en adelante|desde ahora|a partir de hoy)", "no (vuelvas a|pongas|escribas|digas|uses|hagas) .. (más|nunca|nunca más|así)", "no vuelvas a", "^(nunca|siempre) (pongas|escribas|digas|uses|hagas|pon|escribe|di|usa|haz|empieza|que)", "te (he dicho|dije) (que|ya|mil)", "ya te (he dicho|dije|lo he dicho|lo dije)"],
+      "fr": ["(désormais|dorénavant|à partir de maintenant|à partir d'aujourd'hui)", "(n'écris|ne mets|ne dis|n'utilise|ne fais|n'envoie) (plus|jamais)", "(mets|écris|utilise|dis|fais|commence) toujours", "je t'ai (déjà)? dit"],
+      "de": ["(ab jetzt|von jetzt an|ab sofort|von nun an|ab heute)", "(schreib*|nimm|benutz*|mach*|sag*|verwend*) .. (nie|niemals|nicht) (mehr|wieder)", "(schreib*|nimm|mach*|benutz*|sag*|verwend*) .. immer", "habe* (ich)? dir (schon|doch|bereits)? .. gesagt"],
+      "it": ["(d'ora in poi|d'ora in avanti|da adesso in poi|da ora in poi|da oggi in poi)", "non (scrivere|mettere|dire|usare|fare|mandare) (più|mai)", "(scrivi|metti|usa|fai|di|inizia) sempre", "(te l'ho|ti ho) (già)? detto"],
+      "pt": ["(a partir de agora|de agora em diante|daqui para a frente|daqui em diante|daqui pra frente)", "(não|nunca) (escrevas|ponhas|uses|digas|faças|escreva|coloque|use|diga|faça|mandes|mande) .. (mais|nunca)", "(escreve|põe|usa|faz|diz|coloque|escreva|use) sempre", "já te (disse|tinha dito|falei)"]
+    },
+    "start-here": {
+      "when": "filling a brain that is new",
+      "en": ["(set up|fill|fill in|start|configure) .. brain", "(brain|this) is empty", "how do (i|we) (start|begin) (with|using) (this|the brain)", "^(where|how) do (i|we) (start|begin)$"],
+      "es": ["(configura*|rellena*|llena*|montar|monta*|empeza* con) .. brain", "(brain|esto) está vacío", "^(por dónde|cómo) (empezamos|empiezo|empezar)$"],
+      "fr": ["(configur*|rempli*|mettre en place) .. brain", "(brain|c') est vide", "^(par où|comment) .. (commence*|commencer)$"],
+      "de": ["(einricht*|füll*|befüll*) .. Brain", "Brain .. (einrichten|füllen|befüllen|leer)", "^(wo|wie|womit) (fange|fangen|beginne|beginnen) (ich|wir) (an)?$"],
+      "it": ["(configura*|riempi*|imposta*) .. brain", "(il brain|questo) è vuoto", "^(da dove|come) (comincio|inizio|cominciamo|iniziamo)$"],
+      "pt": ["(configura*|preench*|encher|montar) .. brain", "(o brain|isto|isso) está vazio", "^(por onde|como) (começo|começamos)$"]
+    },
+    "outreach": {
+      "when": "a text for somebody outside", "same_as": "a_text"
+    },
+    "first-contact": {
+      "when": "writing for the first time to one person, from a profile or a name, and what comes after", "hides": ["outreach", "prospect", "take-in"],
+      "en": ["(write|reach out|message|contact|approach) .. (profile|linkedin pdf)", "(profile|linkedin pdf) .. (write|reach out|message|contact|approach|get to|get in)", "(first|cold) (message|email|contact) (to|for|with) (this|him|her|them|one)", "(has not|hasn't|have not|haven't|didn't|did not|never) (answered|replied|written back|answer|reply) .. (what|now|next|then)"],
+      "es": ["(escrib*|escríb*|contact*|entrar*|entramos|mensaje) .. perfil", "perfil .. (escrib*|escríb*|contact*|entramos|entrarle|entro|mensaje|abordar*|abordamos)", "primer (mensaje|correo|contacto) (a|para|con) (este|esta|él|ella|esa|ese)", "no (ha|me ha|nos ha|han|me han|nos han)? (contestado|respondido|contesta|responde|contestó|respondió) .. (qué|ahora|siguiente|toca)"],
+      "fr": ["(écri*|contact*|message|aborder) .. profil", "profil .. (écri*|contact*|message|aborder|aborde)", "premier (message|mail|contact) (à|pour|avec) (cette|ce|lui|elle)", "(n'a pas|n'ont pas|n'a jamais|ne répond) .. (répondu|réponse|pas) .. (quoi|maintenant|suite)"],
+      "de": ["(schreib*|anschreib*|kontaktier*|Nachricht) .. Profil", "Profil .. (schreib*|anschreib*|anzuschreiben|kontaktier*|Nachricht)", "erste (Nachricht|Mail|E-Mail) (an|für) (ihn|sie|diese*)", "(hat|haben) .. (nicht|nie) (geantwortet|reagiert) .. (was|jetzt|nächste*)"],
+      "it": ["(scriv*|contatt*|messaggio) .. profilo", "profilo .. (scriv*|contatt*|messaggio|approcci*)", "primo (messaggio|contatto) (a|per|con) (questa|questo|lui|lei)", "non (ha|hanno|mi ha|ci ha) risposto .. (cosa|adesso|ora|poi)"],
+      "pt": ["(escrev*|contact*|contat*|mensagem) .. perfil", "perfil .. (escrev*|contact*|contat*|mensagem|abord*)", "(primeira mensagem|primeiro contacto|primeiro contato) (a|para|com) (esta|este|ele|ela)", "não (respondeu|responderam|me respondeu|nos respondeu) .. (o que|agora|seguir)"]
+    },
+    "board": {
+      "when": "a hard decision, seen by several advisers",
+      "en": ["(what|which) (would|should) (you|we|i) .. (do|choose|pick) (here|if)?$", "should (we|i) .. or", "(other|different|another|more) (points of view|point of view|perspective*)", "what (am|are) (i|we) (not seeing|missing)", "can't (decide|make up my mind)"],
+      "es": ["qué (harías|haríais|haría usted)", "(no sé|no sabemos) si (*ar|*er|*ir) .. o", "(dudo|dudamos) (si|entre) .. o", "(otros|otro|más) puntos? de vista", "qué (no estoy viendo|no estamos viendo|se me escapa|se nos escapa)"],
+      "fr": ["(que|qu'est-ce que) (tu ferais|vous feriez|ferais-tu|feriez-vous)", "(on hésite|j'hésite|nous hésitons) entre", "(d'autres|un autre) (points|point) de vue", "qu'est-ce (qu'on|que je|que nous) .. (voit|vois|voyons) pas"],
+      "de": ["was (würdest du|würden sie|würdet ihr) .. (tun|machen)", "(ich weiß nicht|wir wissen nicht|soll ich|sollen wir) .. oder", "(andere|weitere) (Sichtweisen|Meinungen|Perspektiven)", "was (übersehe ich|übersehen wir)"],
+      "it": ["(cosa|che cosa) (faresti|farebbe|fareste)", "(non so|non sappiamo|sono indeciso|siamo indecisi) (se|tra) .. o", "(altri|altro) (punti|punto) di vista", "cosa (non sto|non stiamo) vedendo"],
+      "pt": ["(o que|que) (farias|faria|fariam)", "(não sei|não sabemos|estou na dúvida|estamos na dúvida) (se|entre) .. ou", "(outros|outro) (pontos|ponto) de vista", "o que (não estou|não estamos) a? (ver|vendo)"]
+    },
+    "competitors": {
+      "when": "what a customer could use instead of us, and what we say about it",
+      "en": ["(who|what) .. (compete with|competing with|competitors|rivals|competition)", "(our|the) (competitors|competition|rivals) (in|page|for|now)", "(if|when) (they|somebody|someone|a customer|he|she) (mention*|bring* up|ask* about|compare*)", "(how|why) .. (different from|better than)"],
+      "es": ["(quién|quiénes|cuál|cuáles) .. (competencia|competidores|compite*)", "(nuestra competencia|nuestros competidores)", "(si|cuando) (nos|me)? (mencionan|menciona|comparan|compara|hablan de|sacan) .. qué", "(en qué nos diferenciamos|qué nos diferencia|en qué somos mejores)", "qué .. (decimos|digo|respondo|respondemos) .. si .. (mencionan|comparan|hablan)"],
+      "fr": ["(qui|quels|quel) .. (concurrents|concurrence|concurrent)", "(nos concurrents|notre concurrence)", "(s'ils|si on nous|s'il) .. (parlent de|parle de|mentionne*|compare*)", "(en quoi|qu'est-ce qui) .. (différents|différent|différencie)"],
+      "de": ["(wer|welche) .. (Konkurrenz|Konkurrenten|Wettbewerber|Mitbewerber)", "(unsere|unseren) (Konkurrenz|Konkurrenten|Wettbewerber)", "(worin|wie) .. unterscheid*", "was .. (sagen|antworten) .. (wenn|falls) .. (erwähn*|vergleich*)"],
+      "it": ["(chi|quali) .. (concorrenti|concorrenza)", "(i nostri concorrenti|la nostra concorrenza)", "(se|quando) .. (nominano|parlano di|ci confrontano)", "(in cosa|cosa) .. (diversi|differenzia*|distingue)"],
+      "pt": ["(quem|quais) .. (concorrentes|concorrência)", "(os nossos|nossos|a nossa|nossa) (concorrentes|concorrência)", "(se|quando) .. (mencionarem|falarem de|falam de|compararem)", "(em que|o que) .. (diferentes|diferencia*|distingue)"]
+    },
+    "contract": {
+      "when": "a contract or some terms that we have to sign or accept",
+      "en": ["(can|should|may) (we|i) sign (this|it|that|their)", "(contract|nda|agreement|terms|order form) .. (sign|check|review|read|look at|clause*|fair|ok|okay)", "(read|review|check|look at|go through) .. (contract|nda|agreement|clause*|their terms)", "(this|that|the|which) clause"],
+      "es": ["(puedo|podemos|firmo|firmamos|debería firmar|deberíamos firmar) .. (firmar|esto|contrato|nda)$", "(revisa*|mira*|léete*|lee*|repasa*) .. (contrato|cláusula*|nda|acuerdo de confidencialidad|condiciones del proveedor)", "(contrato|nda|acuerdo de confidencialidad) .. (revis*|míra*|mira*|firm*|léelo|qué te parece)", "(esta|esa|la|qué) cláusula"],
+      "fr": ["(peut-on|on peut|je peux|pouvons-nous|puis-je) signer", "(relis|relire|regarde*|vérifie*|lis) .. (contrat|clause*|accord de confidentialité|leurs conditions)", "contrat .. (signer|relire|regarder|vérifier)", "(cette|la|quelle) clause"],
+      "de": ["(können|kann|sollen|soll) (wir|ich) .. (unterschreiben|unterzeichnen)", "(prüf*|lies|schau*|lesen) .. (Vertrag|Klausel*|NDA|Geheimhaltungsvereinbarung|AGB)", "Vertrag .. (prüfen|unterschreiben|durchlesen|anschauen|ansehen)", "(diese|dieser|die|welche) Klausel"],
+      "it": ["(possiamo|posso|dobbiamo|devo) firmare", "(controlla*|guarda*|leggi*|rileggi*|rivedi*) .. (contratto|clausol*|accordo di riservatezza|loro condizioni)", "contratto .. (firmare|controllare|leggere|rivedere)", "(questa|quella|la|quale) clausola"],
+      "pt": ["(podemos|posso|devemos|devo) assinar", "(revê|revê-me|vê|lê|verifica*|analisa*|revisa*) .. (contrato|cláusula*|acordo de confidencialidade|condições deles)", "contrato .. (assinar|rever|revisar|ler|verificar|analisar)", "(esta|essa|a|qual) cláusula"]
+    },
+    "deck": {
+      "when": "slides, a presentation or a page that goes instead of them",
+      "en": ["(make|build|prepare|need|do|write|want|create|draft) .. (deck|slides|presentation|slide|one pager|pitch deck)", "(have|has) to present .. (to|on|at)", "(deck|slides|presentation) for"],
+      "es": ["(haz*|prepar*|necesito|hacer|quiero|crea*|monta*) .. (presentación|diapositivas|deck|slides|powerpoint|dossier de una página)", "(tengo|tenemos) que presentar .. (a|al|ante|en|el)", "(presentación|diapositivas|deck) para"],
+      "fr": ["(fais*|prépar*|j'ai besoin|il me faut|faire|crée*|monte*) .. (présentation|diapositives|diapos|slides|deck|powerpoint)", "(je dois|on doit|nous devons) présenter", "(présentation|diapos|slides|deck) pour"],
+      "de": ["(mach*|erstell*|brauche*|bau*|bereite*) .. (Präsentation|Folien|Deck|Slides|PowerPoint)", "(muss|müssen) .. präsentieren", "(Präsentation|Folien|Deck) für"],
+      "it": ["(fammi|fai|prepar*|mi serve|mi servono|fare|crea*) .. (presentazione|diapositive|slide|slides|deck|powerpoint)", "(devo|dobbiamo) presentare .. (a|al|alla|ai|davanti)", "(presentazione|diapositive|slide|deck) per"],
+      "pt": ["(faz*|prepar*|preciso|precisamos|fazer|cria*|monta*) .. (apresentação|diapositivos|slides|deck|powerpoint)", "(tenho|temos) (de|que) apresentar", "(apresentação|slides|deck) para"]
+    },
+    "demo": {
+      "when": "showing our product to one company",
+      "en": ["(want*|asked|like) to see it", "(what|which) .. show (them|him|her) (first)?", "(prepare|prep|plan|build|make|set up|have|give|giving|doing) .. demo", "(show|showing) .. (our product|the product) to", "demo (for|with|to|on|at)"],
+      "es": ["qué .. (enseño|enseñamos|muestro|mostramos|enseñarles|mostrarles|enseñarle|mostrarle)", "(prepar*|monta*|tengo|tenemos|hacer|hacemos|haz*|damos) .. demo", "(enseñ*|mostr*|muestr*) .. (el producto|la herramienta|la plataforma|la aplicación|la app) a", "(quieren|quiere) ver .. (funcionando|en marcha|el producto|cómo funciona)", "demo (para|con|a)"],
+      "fr": ["(qu'est-ce qu'on|qu'est-ce que je|que) .. (montre|montrer) .. (leur|lui)?", "(prépar*|j'ai|on a|faire|fait|monte*) .. démo", "(montrer|présenter) .. (le produit|notre produit|l'outil) à", "(veulent|veut) (le|la)? voir .. (fonctionner|marcher|produit)", "démo (pour|chez|avec)"],
+      "de": ["was .. (zeigen|zeige) (ich|wir)? .. (ihnen|ihm|denen)", "(bereite*|mach*|habe*|geben|zeigen) .. (Demo|Vorführung)", "(wollen|will|möchte*) es .. sehen", "(Demo|Vorführung) (für|bei|mit)"],
+      "it": ["(cosa|che cosa) .. (mostriamo|mostro|facciamo vedere|faccio vedere)", "(prepar*|facciamo|faccio|ho|abbiamo|fare) .. demo", "(mostr*|far vedere) .. (il prodotto|il nostro prodotto) a", "(vogliono|vuole) (vederlo|vedere) .. (funzionare|prodotto|funziona)?", "demo (per|con|a|alla|al)"],
+      "pt": ["(o que|que) .. (mostramos|mostro|mostrar)", "(prepar*|temos|tenho|fazer|fazemos|dar) .. (demo|demonstração)", "(mostrar|mostro) .. (o produto|o nosso produto) a", "(querem|quer) (vê-lo|ver) .. (funcionar|produto|a trabalhar)", "(demo|demonstração) (para|com|a|na|no)"]
+    },
+    "discovery": {
+      "when": "how a first conversation with a possible customer went",
+      "en": ["how did (i|we|it) (do|go) .. (call|meeting|conversation|visit)", "what .. (forget|forgot|didn't we|did we not|didn't i|did i not|should i have|should we have) .. ask*", "(score|look at|go through|review) .. (first|discovery) (call|calls|conversation|meeting)", "(did i|did we) talk too much", "why .. know so little about"],
+      "es": ["(cómo|qué tal) (lo hice|estuve|he estado|lo he hecho|estuvimos) .. (llamada|reunión|conversación|visita)", "qué .. (olvidó|olvidamos|faltó|faltaba|tendría|debería|deberíamos|no les) .. pregunt*", "(hablé|he hablado|hablamos) demasiado", "(analiza*|repasa*) .. primera (llamada|reunión|conversación)", "por qué sabemos tan poco"],
+      "fr": ["comment .. (sorti|sortis|débrouillé|été) .. (appel|réunion|entretien|rendez-vous)", "(qu'est-ce qu'on|qu'est-ce que j'ai|que) .. (oublié|pas) .. demand*", "(j'ai|on a) trop parlé", "(analyse*|revois|regarde*) .. premier (appel|entretien|rendez-vous)"],
+      "de": ["wie (war ich|habe ich|hab ich|haben wir) .. (Gespräch|Anruf|Telefonat|Termin)", "was .. (vergessen|nicht) .. (fragen|gefragt)", "(habe|hab) ich zu viel geredet", "erst* (Gespräch|Anruf|Telefonat|Termin) .. (auswerten|analysier*|durchgehen)"],
+      "it": ["(come|com'è) (sono|siamo|me la sono|è) .. (andat*|cavat*) .. (chiamata|telefonata|riunione|call|incontro)", "cosa .. (dimenticat*|non abbiamo|non ho) .. (chies*|chiedere)", "(ho|abbiamo) parlato troppo", "(analizza*|rivedi*) .. prima (chiamata|call|telefonata|riunione)"],
+      "pt": ["como .. (correu|saí|estive|me saí|fomos) .. (chamada|reunião|conversa|ligação)", "o que .. (esquecemos|esqueci|faltou|não) .. pergunt*", "(falei|falámos|falamos) demais", "(analisa*|revê) .. primeira (chamada|reunião|conversa|ligação)"]
+    },
+    "event": {
+      "when": "a fair, an open day or an evening: whether to go, who to look for, and what it gave",
+      "en": ["(fair|trade show|conference|expo|exhibition|trade fair|open day|networking event) .. (worth|go|going|attend|visit|stand|booth|prepare|next|who|give|gave)", "(worth|go to|going to|attend) .. (fair|fairs|trade show|trade shows|conference|expo|exhibition|events)", "(which|what) (fair|fairs|trade shows|conferences|events)"],
+      "es": ["(feria*|congreso*|salón profesional|evento*|jornada*) .. (merece*|vale|ir|vamos|voy|stand|prepar*|quién|sali*|sirvi*)", "(merece*|ir a|vamos a|voy a) .. (feria*|congreso*|salón profesional|eventos)", "(qué|cuáles) (ferias|congresos|eventos)"],
+      "fr": ["(salon*|foire*|congrès|événement*) .. (vaut|vaudrait|aller|vais|stand|prépar*|qui|rapporté)", "(vaut|aller|allons|quel|quels) .. (salon professionnel|salons|foire*|congrès|événements)", "(vaut|aller|allons) .. (au|le|du) salon"],
+      "de": ["(Messe*|Kongress*|Fachmesse*|Veranstaltung*) .. (lohn*|gehen|fahren|hin|Stand|vorbereit*|wer|gebracht)", "(lohnt|lohnen|welche|gehen|fahren) .. (Messe*|Kongress*|Fachmesse*|Veranstaltungen)"],
+      "it": ["(fiera|fiere|congresso|salone|evento) .. (vale|conviene|andare|andiamo|vado|stand|prepar*|chi)", "(vale|conviene|andare|andiamo|quali|quale) .. (fiera|fiere|congresso|salone|eventi)"],
+      "pt": ["(feira*|congresso*|salão|evento*) .. (vale|ir|vamos|vou|stand|prepar*|quem|compens*)", "(vale|compensa|ir|vamos) .. (feira*|congresso*|eventos)", "(quais|que) (feiras|congressos|eventos)"]
+    },
+    "judge": {
+      "when": "a finished piece, marked by readers who did not write it", "hides": ["outreach", "quote"],
+      "en": ["(is|are) (this|it|these|that) .. (good|clear|strong|ready) (enough|to go|to send)", "tear .. apart", "(second opinion|fresh eyes) .. (on|for)?", "(be harsh|be brutal|don't be nice)"],
+      "es": ["(está|es) (esto|esta|este)? .. (bastante|suficientemente|lo bastante) (bien|bueno|buena|claro|clara)", "(destroza*|machaca*|hazlo pedazos)", "(segunda opinión|sé duro|sé brutal|sin piedad)"],
+      "fr": ["(est-ce|c'est|c'est-ce) .. (assez) (bon|bien|clair|bonne)", "(démolis*|démonte*) .. (ce|cette|ma|mon|la|le)", "(deuxième avis|second avis|sois dur|sans pitié)"],
+      "de": ["(ist|sind) (das|es|die|der) .. gut genug", "(zerreiß*|zerleg*|zerpflück*)", "(zweite Meinung|sei hart|sei streng)"],
+      "it": ["(è|va) .. abbastanza (buono|buona|bene|chiaro|chiara)", "(distruggi*|fai a pezzi|demolisci*)", "(un secondo parere|una seconda opinione|sii duro|senza pietà)"],
+      "pt": ["(está|é) .. (suficientemente|bastante) (bom|boa|bem|claro|clara)", "(arrasa*|desfaz*) .. (com|esta|este|a|o)", "(segunda opinião|sê duro|sem piedade)"]
+    },
+    "network": {
+      "when": "who we already know, and who could introduce us",
+      "en": ["who (do|does) (i|we|tom|she|he) know (at|in|from)", "who .. (introduce|intro) (us|me)", "who have i not answered", "(linkedin) .. (export|archive|data|contacts)"],
+      "es": ["a quién(es)? (conozco|conocemos)", "(a quién|a quiénes) (conozco|conocemos) .. (en|de)", "quién .. (presentar|presente|presentarnos|presentarme|introducir*)", "(exportación|archivo|datos|contactos) .. linkedin"],
+      "fr": ["qui .. (connais|connaissons|connaît-on|on connaît) .. (chez|à|dans)", "qui .. (présenter|introduire)", "(export|archive|contacts|données) .. linkedin"],
+      "de": ["(wen|wer) .. (kenne ich|kennen wir) .. (bei|in|von)", "wer .. (vorstellen|bekannt machen)", "linkedin .. (export|archiv|kontakte|daten)"],
+      "it": ["chi (conosco|conosciamo)", "chi .. (presentarci|presentarmi|introdurci)", "(esportazione|archivio|contatti|dati) .. linkedin"],
+      "pt": ["(quem|a quem) .. (conheço|conhecemos)", "quem .. (apresentar-nos|nos apresentar|apresentar-me|nos apresente)", "(exportação|arquivo|contactos|contatos|dados) .. linkedin"]
+    },
+    "partners": {
+      "when": "the people who bring us customers",
+      "en": ["(referral|commission|finder's fee|introduc* fee)", "(find|look for|looking for|need|want) .. (partners|partner|distributor*|reseller*|agents)", "(bring*|brought|send*) us .. (customer*|client*|business)", "(recommend*|refer*) us"],
+      "es": ["(busc*|busqu*|encontr*|necesit*) .. (distribuidor*|socios comerciales|partners|partner|revendedor*|colaborador*)", "(comisión|recomendación) .. (pag*|damos|quien|por)", "(pag*|damos) .. (comisión|por recomendar*|por traer*)", "(trae*|traído|trajo) .. (un cliente|clientes)", "(nos recomienda*|nos ha recomendado|recomendarnos)"],
+      "fr": ["(cherch*|trouv*) .. (distributeur*|partenaire*|revendeur*|apporteur*)", "(commission|apporteur d'affaires|parrainage)", "(apporte*|amène*|envoie*) .. (un client|des clients)", "(nous recommande*|recommander)"],
+      "de": ["(such*|find*|brauche*) .. (Vertriebspartner|Partner|Händler|Distributor*|Wiederverkäufer)", "(Provision|Vermittlungsprovision|Empfehlungsprovision)", "(bringt|bringen|vermittelt|vermitteln) uns .. (Kunden|Kunde)", "(empfiehlt|empfehlen|empfohlen) uns"],
+      "it": ["(cerc*|trov*) .. (distributor*|partner|rivenditor*|segnalator*)", "(provvigion*|commissione)", "(porta*|portato|manda*) .. (un cliente|clienti)", "ci (consiglia|raccomanda|ha consigliato)"],
+      "pt": ["(procur*|encontr*|precis*) .. (distribuidor*|parceiro*|revendedor*)", "(comissão)", "(traz*|trouxe|trazer) .. (um cliente|clientes)", "(nos recomenda*|recomendar-nos|recomendou-nos)"]
+    },
+    "value": {
+      "when": "what our product is worth to one customer, in money",
+      "en": ["how much .. (save|saves|saving|worth|earn|gain) .. (with|to|from|by|them|us|year|month)", "(what is|what's|what are) .. worth to", "(justify|defend) .. price", "(return on|roi|payback|pay for itself|pays for itself)", "(say|says|said|think*) .. (it's|it is|we're|we are) .. (expensive|too expensive|too dear)"],
+      "es": ["cuánto (se)? .. (ahorra*|gana*|vale)", "(cómo)? .. (justific*|defend*) .. precio", "(retorno|roi|se amortiza|se paga solo|amortización)", "(dice*|dicen|dijo|cree*|creen) .. (es|somos|le parece|les parece) .. car*"],
+      "fr": ["combien .. (économis*|gagne*|rapporte*|vaut)", "(justifi*|défend*) .. prix", "(retour sur investissement|roi|rentabilis*)", "(dit|disent|trouve*) .. (trop cher|cher)"],
+      "de": ["wie viel .. (spar*|bringt|wert)", "(rechtfertig*|begründ*) .. Preis", "(rendite|roi|amortisier*|rechnet sich)", "(sagt|sagen|findet|finden) .. (zu teuer|teuer)"],
+      "it": ["quanto .. (risparmi*|guadagn*|vale)", "(giustific*|difend*) .. prezzo", "(ritorno sull'investimento|roi|si ripaga)", "(dice|dicono|trova*) .. (troppo caro|caro|cara)"],
+      "pt": ["quanto .. (poupa*|economiza*|ganha*|vale)", "(justific*|defend*) .. preço", "(retorno|roi|paga-se sozinho|se paga sozinho)", "(diz|dizem|acha*) .. (muito caro|caro|cara)"]
+    },
+    "what-works": {
+      "when": "what works and what does not in how we sell",
+      "en": ["(try|test) one .. against", "(try|test) .. (another|a different|two) .. (message|email|subject|price|offer|opening)", "a/b", "what('s| is|s)? .. (working|work|works) .. (best|for us|and what|in sales|selling)?$", "which (channel|channels|message|messages|source|place) .. (best|works|working|better|brings|gives)", "(why|where) .. deals .. (stuck|stop|stall|die)", "should we stop (doing|writing|calling|going)"],
+      "es": ["(probar|probemos|probamos) .. (otro|otra|dos) .. (mensaje|correo|asunto|precio|oferta)", "qué .. (funciona*|funcionando) .. (y qué no|mejor|vender|ventas|nos)", "qué (canal|canales|mensaje|mensajes|fuente) .. (funciona*|mejor|trae*|da)", "(por qué|dónde) .. (tratos|negocios|ventas|oportunidades|ofertas) .. (atasc*|paran|paradas|parados|se quedan|mueren)", "deberíamos dejar de"],
+      "fr": ["(qu'est-ce qui|ce qui) .. (marche|fonctionne)", "quel (canal|canaux|message) .. (marche|fonctionne|mieux|meilleur|rapporte)", "(pourquoi|où) .. (affaires|ventes|opportunités) .. (bloqu*|coinc*|arrêt*|stagn*)"],
+      "de": ["was .. funktioniert .. (nicht|besten|uns|Verkauf|Vertrieb)?", "welche* (Kanal|Kanäle|Nachricht*|Quelle) .. (besten|funktionier*|besser|bringt)", "(warum|wo) .. (Deals|Geschäfte|Aufträge|Verkäufe) .. (hängen|stecken|stocken|bleiben)"],
+      "it": ["(cosa|che cosa) .. (funziona|sta funzionando)", "quale (canale|messaggio|fonte) .. (funziona|meglio|migliore|porta)", "(perché|dove) .. (trattative|vendite|affari|opportunità) .. (blocc*|ferm*|arenan*)"],
+      "pt": ["o que .. (funciona|está a funcionar|está funcionando|resulta)", "(que|qual) (canal|mensagem|fonte) .. (funciona|melhor|traz)", "(porque|por que|porquê|onde) .. (negócios|vendas|oportunidades) .. (parad*|bloquead*|presos|empac*)"]
+    },
+    "page": {
+      "when": "a page of the brain: a new one, or one to rename, move or archive",
+      "en": ["(make|create|start|open|write|add) .. (new page|page for|page about|page with|page like|project plan|account plan)", "(rename|move|archive) .. (page|pages|note|notes|document|documents)", "(use|from|new|make) .. template*"],
+      "es": ["(haz*|crea*|créa*|abre*|ábre*|monta*) .. (página nueva|nueva página|una página|plan de proyecto|plan de cuenta)", "(renombra*|mueve*|muévem*|archiva*|archíva*) .. (página*|nota|notas|documento*)", "(usa*|desde|con|nueva|crea*) .. plantilla*"],
+      "fr": ["(fais|faire|crée*|créer|ouvre*) .. (nouvelle page|une page|plan de projet|plan de compte)", "(renomme*|déplace*|archive|archiver|archivez) .. (page*|note|notes|document|documents)", "(utilise*|avec|partir|nouveau|crée*) .. modèle de page"],
+      "de": ["(mach*|erstell*|öffne*|leg*) .. (neue Seite|eine Seite|Projektplan|Kundenplan)", "(benenn*|verschieb*|archivier*) .. (Seite*|Notiz*|Dokument|Dokumente)", "(aus|mit|neue|nimm) .. Seitenvorlage*"],
+      "it": ["(fai|fammi|crea*|apri*) .. (nuova pagina|una pagina|piano di progetto|piano cliente)", "(rinomina*|sposta*|archivia*) .. (pagina|pagine|nota|note|documento|documenti)", "(usa*|dal|con|nuovo|crea*) .. modello di pagina"],
+      "pt": ["(faz*|cria*|abre*) .. (nova página|página nova|uma página|plano de projeto|plano de conta)", "(renomeia*|renomear|move|mover|muda|arquiva*) .. (página*|nota|notas|documento*)", "(usa*|com|novo|cria*) .. modelo de página"]
+    },
+    "table": {
+      "when": "a list of the company's own with rows and columns, which is not customers",
+      "en": ["(make|create|start|set up|add) .. (new table|table for|table of|table to|table with|board for|board of)", "keep a (list|table) of", "(add|change|put) .. (row|rows|column|columns) .. (table|board)"],
+      "es": ["(haz*|crea*|créa*|monta*|ábre*) .. (una tabla|tabla nueva|nueva tabla|un tablero)", "(llevar|tener|lleva) (una lista|una tabla) de", "(añade*|cambia*|mete*|pon*) .. (fila*|columna*) .. (tabla|tablero)"],
+      "fr": ["(fais|faire|crée*|créer) .. (un tableau|nouveau tableau|une table) (de|des|du|pour|avec)", "tenir (une liste|un tableau) (de|des|du)", "(ajoute*|change*|mets) .. (ligne*|colonne*) .. tableau"],
+      "de": ["(mach*|erstell*|leg*) .. (Tabelle|Liste) (für|mit|von|der|aller)", "(füg*|änder*) .. (Zeile*|Spalte*) .. (Tabelle|Board)"],
+      "it": ["(fai|fammi|crea*) .. (una tabella|nuova tabella|una bacheca) (di|dei|delle|degli|del|per|con)", "tenere (una lista|una tabella|un elenco) (di|dei|delle|degli|del)", "(aggiung*|cambia*|metti) .. (riga|righe|colonna|colonne) .. (tabella|bacheca)"],
+      "pt": ["(faz*|cria*) .. (uma tabela|nova tabela|tabela nova|um quadro) (de|dos|das|do|da|para|com)", "(ter|manter) (uma lista|uma tabela) (de|dos|das|do|da)", "(acrescenta*|adiciona*|muda*|põe) .. (linha*|coluna*) .. (tabela|quadro)"]
+    },
+    "save": {
+      "when": "keeping what was said", "hides": ["prospect"],
+      "en": ["(save|store|remember|write down|note down|log|keep) (this|that|it|everything|all this|all of this)", "make a note"],
+      "es": ["(guarda|apunta|anota) (esto|eso|todo|que)", "recuerda (esto|eso)", "(guárdalo|guárdamelo|apúntalo|apúntame*|anótalo|acuérdate|que no se (te)? olvide)"],
+      "fr": ["(enregistre|garde|note|retiens|sauvegarde) (ça|cela|ceci|tout|bien)", "(note-le|retiens-le|garde-le|souviens-toi)"],
+      "de": ["(speicher*|merk*|notier*) .. (das|dies|alles|es|dir|dass)", "(schreib|halt) .. (das|alles) (auf|fest)"],
+      "it": ["(salva|segna|annota) (questo|tutto|che|questa)", "ricorda questo", "(salvalo|segnalo|annotalo|segnati|ricordati)"],
+      "pt": ["(guarda|anota|aponta|regista|salva|anote|guarde) (isto|isso|tudo|que)", "(guarda-o|anota-o|aponta-o|não te esqueças)"]
+    }
+  }
+}

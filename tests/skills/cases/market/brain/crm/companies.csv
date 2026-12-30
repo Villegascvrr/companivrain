@@ -1,0 +1,6 @@
+company_id,name,aliases,type,country,region,size,fit,source,notes
+C0001,Northwind,NW,restaurant,Spain,Vigo,14,A,The fair,
+C0002,Kestrel Grill,Kestrel,restaurant,Spain,Lugo,11,A,The fair,
+C0003,Lantern,,restaurant,Spain,Vigo,4,C,A neighbour,
+C0004,Old Mill,,restaurant,Spain,Ourense,3,C,They wrote to us,
+C0005,Harbour Nine,,restaurant,Spain,Vigo,2,C,The fair,

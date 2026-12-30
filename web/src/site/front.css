@@ -1,0 +1,89 @@
+/* The front page, under its story. Each part is a piece of the product at its size, and no two have the same shape. */
+.site .s-band ins, .team ins { text-decoration: none; background: var(--mark-soft); padding: 1px 5px; margin: 0 -1px; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.site .s-band del { color: var(--muted); text-decoration-thickness: 1px; }
+
+/* one call: the sheet of what changed */
+.site .call-sheet { display: block; margin: 0; border-top: 2px solid var(--ink); }
+.call-sheet > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 4px 56px; padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
+.site .call-sheet dt { color: var(--ink); font-weight: 500; font-size: 18px; line-height: 1.35; } .site .call-sheet dt code { display: block; background: none; border: 0; padding: 0; font: 400 13px/1.5 var(--mono); color: var(--muted); overflow-wrap: anywhere; margin-top: 2px; }
+.site .call-sheet dd { margin: 0; display: grid; gap: 9px; font-size: 17px; } .call-sheet dd > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 24px; line-height: 1.45; }
+.call-sheet dd span { color: var(--muted); font-size: 15.5px; padding-top: 1px; } .site .call-sheet p { margin: 0; max-width: 68ch; } .call-sheet s { color: var(--muted); }
+/* the deal is what everybody asks about, so it is the biggest */
+.call-sheet > div:nth-child(3) p { font-size: clamp(21px, 1.9vw, 29px); line-height: 1.25; letter-spacing: -0.02em; } .call-sheet > div:nth-child(3) span { padding-top: 5px; }
+.site .warned h2 { max-width: 20ch; } .warned .s-in > div { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 72px; margin-top: clamp(30px, 5svh, 56px); }
+.warned article { display: flex; flex-direction: column; } .site .warned h3 { color: #fff; font-size: clamp(22px, 1.9vw, 30px); line-height: 1.2; letter-spacing: -0.02em; } .site .warned article > p { color: #d0dfe2; margin: 10px 0 24px; max-width: 46ch; }
+.warned blockquote { margin: auto 0 0; background: #fff; color: var(--ink); border-radius: 4px; padding: 20px 24px 18px; font-size: 18px; line-height: 1.4; } .warned cite { display: block; font-style: normal; font-size: 15px; color: var(--ink-soft); margin-top: 12px; } .site .warned cite a { color: var(--ink) !important; white-space: nowrap; }
+.site .warned-end { margin: clamp(28px, 5svh, 48px) 0 0; font-size: clamp(19px, 1.5vw, 23px); }
+
+/* two computers, from one side of the page to the other */
+.site .team-top { padding-bottom: 0; } .team-top .s-top { margin-bottom: clamp(26px, 5svh, 52px); }
+.desks { --side: max(var(--edge), calc((100vw - 1440px) / 2 + var(--edge))); display: grid; grid-template-columns: minmax(0, 11fr) minmax(210px, 5fr) minmax(0, 12fr); }
+.desk { padding: clamp(28px, 5svh, 52px) clamp(24px, 3vw, 48px) clamp(34px, 6svh, 60px); } .desk.one { background: var(--pale); padding-left: var(--side); } .desk.two { background: #fff; padding-right: var(--side); }
+.site .desk h3 { font-size: 17px; margin-bottom: 20px; } .site .desk-said { background: #fff; border-radius: 4px 14px 14px 14px; padding: 13px 18px 14px; width: fit-content; max-width: 40ch; line-height: 1.45; margin: 0 0 12px; } .site .two .desk-said { background: var(--hover); } .site .desk-said.old { color: var(--muted); }
+.site .desk-answer { font-size: clamp(20px, 1.75vw, 27px); line-height: 1.3; letter-spacing: -0.018em; max-width: 32ch; margin: 24px 0 0; } .site .one .desk-answer { font-size: 18px; letter-spacing: -0.01em; } .desk-answer b { font-weight: 500; background: var(--mark-soft); border-radius: 3px; box-shadow: 0 0 0 3px var(--mark-soft); }
+.desk-way { list-style: none; margin: 0; padding: 30px 26px; display: flex; flex-direction: column; justify-content: center; gap: 26px; font-size: 16px; line-height: 1.4; color: var(--ink-soft); } .desk-way b { display: block; font-weight: 300; font-size: clamp(34px, 3.4vw, 54px); letter-spacing: -0.045em; line-height: 1.05; color: var(--mid); margin-bottom: 4px; }
+.site .team-more { padding-top: clamp(34px, 6svh, 60px); } .team-more ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 56px; } .team-more li { display: flex; flex-direction: column; align-items: flex-start; } .site .team-more h3 { font-size: 21px; line-height: 1.25; } .site .team-more li p { color: var(--ink-soft); margin: 8px 0 10px; } .team-more li a { margin-top: auto; font-weight: 500; } .site .team-more .s-soft { margin: 34px 0 0; font-size: 15px; }
+
+/* from a list to a renewal */
+.site .s-band:has(.sale) { background: var(--wash); }
+.sale { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(40px, 6vw, 96px); align-items: start; }
+.sale-way { list-style: none; counter-reset: n; margin: 0; padding: 0; } .sale-way li { counter-increment: n; display: grid; grid-template-columns: 30px minmax(0, 6fr) minmax(0, 6fr); gap: 0 10px; padding: 10px 0; border-top: 1px solid #18181c1f; line-height: 1.35; align-items: baseline; } .sale-way li::before { content: counter(n); color: var(--mid); font-variant-numeric: tabular-nums; font-size: 15px; } .sale-way b { font-weight: 500; } .sale-way span { font-size: 15px; color: var(--ink-soft); }
+.sale-one { margin: 0; background: #fff; border-radius: 5px; box-shadow: 0 0 0 1px #18181c14, 0 24px 48px -34px #18181c90; } .sale-one figcaption { padding: 18px 28px; font-weight: 500; font-size: 19px; border-bottom: 1px solid var(--line); }
+.site .sale-one dl { margin: 0; padding: 16px 28px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; background: var(--bg-soft); border-bottom: 1px solid var(--line); font-size: 15.5px; } .sale-one dl div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 0 16px; } .sale-one dt { color: var(--muted); } .sale-one dd { margin: 0; }
+.sale-mail { padding: 22px 28px 8px; font-size: 16.5px; line-height: 1.5; } .site .sale-mail p { margin: 0 0 12px; max-width: 62ch; } .site .sale-to { color: var(--ink-soft); padding-bottom: 12px; border-bottom: 1px solid var(--line-soft); } .sale-mail mark { background: var(--mark-soft); color: inherit; padding: 1px 4px; border-radius: 3px; } .sale-sign { white-space: pre-line; }
+.site .sale-yes { margin: 0; padding: 16px 28px 18px; background: var(--primary); color: #fff; border-radius: 0 0 5px 5px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 24px; align-items: baseline; } .sale-yes b { font-weight: 500; font-size: 19px; } .sale-yes span { font-size: 15.5px; color: #dbe8eb; }
+.sale-links { list-style: none; margin: 0; padding: 22px 0 0; border-top: 1px solid #18181c1f; display: grid; gap: 9px; font-weight: 500; }
+
+/* the first week */
+.monday { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px clamp(40px, 6vw, 96px); align-items: start; }
+.monday-way ol { list-style: none; counter-reset: n; margin: clamp(24px, 4svh, 40px) 0 0; padding: 0; } .monday-way li { counter-increment: n; position: relative; padding: 0 0 26px 52px; } .monday-way li::before { content: counter(n); position: absolute; left: 0; top: -5px; font-size: 36px; font-weight: 300; letter-spacing: -0.04em; color: var(--mid); line-height: 1; } .site .monday-way h3 { font-size: 20px; line-height: 1.25; } .site .monday-way li p { margin: 6px 0 8px; color: var(--ink-soft); max-width: 48ch; } .monday-way li a { font-weight: 500; }
+.monday-text { position: sticky; top: calc(var(--head) + 24px); } .site .monday-text > h3 { font-size: 20px; } .monday-from { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+.site .monday-from button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 40px; padding: 8px 14px; border-radius: 5px; background: var(--hover); font-size: 15.5px; font-weight: 500; } .site .monday-from button:hover { background: var(--wash); } .site .monday-from button[aria-pressed="true"] { background: var(--primary); color: #fff; } .site .monday-from button:focus-visible { outline: 3px solid var(--mid); outline-offset: 2px; }
+.monday-paper { border: 1px solid var(--line); border-radius: 5px; padding: 22px 26px 24px; } .site .monday-paper h4 { margin: 0; font-size: 19px; font-weight: 500; letter-spacing: -0.015em; } .site .monday-paper > p { margin: 5px 0 14px; color: var(--ink-soft); } .site .monday-paper pre { font: 14.5px/1.55 "Geist Variable", sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg-soft); border-radius: 4px; padding: 16px 18px; margin: 0 0 18px; height: min(300px, 34svh); overflow: auto; } .monday-paper > div { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+
+/* the app */
+.look-tabs { display: flex; gap: 6px 30px; overflow-x: auto; scrollbar-width: none; margin-bottom: 18px; }
+.site .look-tabs button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 42px; display: flex; align-items: center; font-size: clamp(18px, 1.5vw, 22px); letter-spacing: -0.015em; color: var(--muted); white-space: nowrap; box-shadow: inset 0 -2px 0 transparent; } .site .look-tabs button:hover { color: var(--ink); } .site .look-tabs button[aria-selected="true"] { color: var(--ink); font-weight: 500; box-shadow: inset 0 -2px 0 var(--ink); } .site .look-tabs button:focus-visible { outline: 3px solid var(--mid); outline-offset: -3px; }
+.look-stage { display: block; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 40px 70px -50px #0f3f4999; background: #fff; } .look-stage picture[hidden] { display: none; } .look-stage img { display: block; width: 100%; height: auto; }
+.site .look-says { margin: 18px 0 0; color: var(--ink-soft); }
+
+/* next to what they have */
+.beside { width: 100%; border-collapse: collapse; border: 1px solid var(--line); background: #fff; font-size: 16.5px; line-height: 1.45; } .beside :is(th, td) { text-align: left; vertical-align: top; padding: 20px 26px 22px; border: 1px solid var(--line); } .beside thead th { font-weight: 500; font-size: 15px; color: var(--ink-soft); padding-block: 12px; background: var(--bg-soft); } .beside tbody th { font-weight: 500; font-size: 19px; line-height: 1.3; letter-spacing: -0.015em; width: 25%; } .beside td { color: var(--ink-soft); } .beside td:nth-child(2) { width: 27%; color: var(--ink); } .beside a { white-space: nowrap; }
+
+/* what it needs, and what it does not do */
+.limits .s-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px clamp(40px, 6vw, 96px); align-items: start; } .site .limits dl { display: block; margin: 26px 0 0; } .site .limits dt { color: var(--ink); font-weight: 500; font-size: 18.5px; letter-spacing: -0.012em; line-height: 1.3; } .limits dd { margin: 5px 0 0; color: var(--ink-soft); font-size: 16px; line-height: 1.5; } .limits .s-in > div > p { margin: 26px 0 0; color: var(--ink-soft); }
+.limits-need dl > div { padding: 0 0 22px; } .limits-need { position: sticky; top: calc(var(--head) + 24px); } .site .limits-not dl { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; } .limits-not dl > div { border-top: 1px solid var(--line); padding-top: 14px; }
+
+/* who runs on it */
+.site .ours h2 { max-width: 30ch; }
+.ours-all { list-style: none; margin: clamp(30px, 5svh, 52px) 0 0; padding: 0; max-width: 1080px; font-size: clamp(22px, 2.35vw, 38px); line-height: 1.34; letter-spacing: -0.022em; color: #a9c3c8; font-weight: 300; }
+.ours-all li { display: inline; } .ours-all li::after { content: ". "; } .ours-all b { font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; } .ours-all strong { font-weight: 500; color: #fff; }
+.site .ours p { color: #d0dfe2; margin: 16px 0 0; max-width: 56ch; } .site .ours .ours-day { font-size: 16px; margin-top: 22px; max-width: none; }
+.ours-one { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 20px clamp(40px, 5vw, 84px); align-items: center; margin-top: clamp(48px, 8svh, 84px); padding-top: clamp(40px, 7svh, 72px); border-top: 1px solid #ffffff2e; }
+.ours-n { font-weight: 300; font-size: clamp(150px, 19vw, 300px); line-height: 0.78; letter-spacing: -0.075em; margin-left: -0.05em; color: #fff; } .site .ours h3 { color: #fff; font-size: clamp(25px, 2.3vw, 36px); font-weight: 500; line-height: 1.14; letter-spacing: -0.026em; max-width: 24ch; margin: 0; }
+.site .ours .go { margin-top: 28px; background: #fff; color: var(--ink) !important; } @media (hover: hover) { .site .ours .go:hover { background: var(--pale); } }
+
+@media (max-width: 1080px) {
+  .desks { grid-template-columns: 1fr 1fr; } .desk-way { grid-column: 1 / -1; grid-row: 2; flex-direction: row; gap: 40px; padding-inline: var(--side); padding-block: 24px; } .desk-way li { flex: 1; }
+  .sale, .monday { grid-template-columns: minmax(0, 1fr); } .monday-text, .limits-need { position: static; } .limits .s-in { grid-template-columns: minmax(0, 1fr); } .call-sheet dd > div { grid-template-columns: 150px minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .call-sheet > div { grid-template-columns: minmax(0, 1fr); gap: 12px; } .call-sheet dt { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; } .site .call-sheet dt code { display: inline; }
+  .warned .s-in > div { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .desks { display: block; } .desk, .desk.one, .desk.two { padding: 26px var(--edge) 34px; } .desk-way { flex-direction: row; gap: 24px; padding: 24px var(--edge); font-size: 15px; }
+  .team-more ul { grid-template-columns: minmax(0, 1fr); } .team-more li a, .sale-links a, .monday-way li a, .s-more a, .look-says a { display: inline-flex; align-items: center; min-height: 40px; }
+  .site .team-more li p { margin-bottom: 2px; } .sale-links { display: grid; gap: 0; }
+  .beside, .beside tbody, .beside tr, .beside :is(th, td) { display: block; width: auto !important; border: 0; } .beside thead { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; } .beside { background: none; } .beside tr { border-top: 1px solid var(--line); padding: 18px 0 14px; } .beside :is(tbody th, td) { padding: 0; } .beside td { margin-top: 10px; } .beside td::before { content: attr(data-t); display: block; font-size: 14.5px; color: var(--muted); } .beside td a { display: flex; align-items: center; min-height: 40px; width: fit-content; }
+  .site .limits-not dl { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .ours-one { grid-template-columns: minmax(0, 1fr); gap: 28px; } .ours-n { font-size: 44vw; } .ours-all { font-size: 21.5px; line-height: 1.32; } .ours-all li { display: block; margin-top: 14px; }
+}
+@media (max-width: 560px) {
+  .call-sheet dd > div { grid-template-columns: minmax(0, 1fr); } .call-sheet dd { gap: 12px; } .call-sheet dd span { font-size: 14.5px; padding: 0 !important; }
+  .sale-way li { grid-template-columns: 24px minmax(0, 1fr); } .sale-way span { grid-column: 2; } .sale-one figcaption, .site .sale-one dl, .sale-mail, .site .sale-yes { padding-inline: 18px; } .sale-one dl div, .site .sale-yes { grid-template-columns: minmax(0, 1fr); } .site .sale-one dl { gap: 12px; }
+  .monday-paper { padding: 18px 16px 20px; } .site .monday-paper pre { height: 170px; } .monday-way li { padding-left: 40px; }
+}
+/* a marked line ends with its own margin and with the space where it was cut: they stay inside the column too */
+.site .call-sheet dd p, .site .sale-one dd { padding-right: 10px; }
+.other :is(th, td) { padding: 15px 18px 16px; font-size: 15.5px; } .other thead :is(th, td) { white-space: nowrap; } .other thead > tr > :first-child { width: 27%; }
+@media (min-width: 861px) { .beside.other { table-layout: fixed; } }
+@media (max-width: 860px) { .beside.other tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; } .beside.other tbody th { grid-column: 1 / -1; } }

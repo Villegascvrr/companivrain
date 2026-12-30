@@ -1,0 +1,6 @@
+interaction_id,date,company_id,person_id,channel,direction,summary,by
+I0001,2026-12-10,C0001,P0001,call,both,"Showed her the planner. Last month they sent the same order twice, 180 euros of fish",ana
+I0002,2026-12-14,C0001,P0001,email,out,Quote for one year. 1080,ana
+I0003,2026-12-17,C0001,P0001,email,in,"Thank you. The kitchen is in the basement and we lose the connection. Does it keep working then?",ben
+I0004,2027-01-04,C0001,P0001,email,out,Asked if she had seen the quote,ana
+I0005,2027-01-12,C0001,P0001,email,out,Asked again if she had decided,ana

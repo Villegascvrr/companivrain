@@ -1,0 +1,4 @@
+person_id,name,aliases,company_id,role,email,phone,prefers,notes
+P0001,Marta Lind,,C0001,Owner,,,call,
+P0002,Tomás Peña,,C0002,Buyer,,,email,
+P0004,Tomás Lind,,C0001,Accounts,tomas.lind@northwind.example.com,,email,

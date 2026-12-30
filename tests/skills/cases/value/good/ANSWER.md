@@ -1,0 +1,1 @@
+With what they have told us it does not pay. Two hours a week are about 1,400 a year and we charge 3,600. I would not send this. Ask Leo one thing first: how many tubes were cut wrong last year, and what did they cost?

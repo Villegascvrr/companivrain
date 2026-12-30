@@ -1,0 +1,453 @@
+sent_id,queue_id,step,date,by,address,subject,text
+Q0001-1,Q0001,1,2026-11-16,manolo,carme@example.com,"Chuletón madurado, para Cooperativa A Canteira","Ola Carme:
+
+Na lista da Oficina de Seguridade Alimentaria hai tres socios vosos con grella de carbón. Somos carniceiros en Vigo e maduramos o chuletón co óso cinco semanas como mínimo. A tarde antes, ás 18:00, o socio recibe unha mensaxe que di se o seu pedido vai completo.
+
+Podo achegarme unha mañá a explicalo aos socios que queiran?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0002-1,Q0002,1,2026-11-16,manolo,amancio.outes@example.com,"Chuletón madurado, para Cooperativa Illa Cativa","Ola Amancio:
+
+Na lista da Oficina de Seguridade Alimentaria hai dous socios vosos con grella de carbón. Somos carniceiros en Vigo e maduramos o chuletón co óso cinco semanas como mínimo. A tarde antes, ás 18:00, o socio recibe unha mensaxe que di se o seu pedido vai completo.
+
+Podo achegarme unha mañá a explicalo aos socios que queiran?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0003-1,Q0003,1,2026-11-16,manolo,pilar.caamano@example.com,"Chuletón madurado, para Asociación do Cabo Liño","Ola Pilar:
+
+Na lista da Oficina de Seguridade Alimentaria hai catro socios vosos con grella de carbón. Somos carniceiros en Vigo e maduramos o chuletón co óso cinco semanas como mínimo. A tarde antes, ás 18:00, o socio recibe unha mensaxe que di se o seu pedido vai completo.
+
+Podo achegarme unha mañá a explicalo aos socios que queiran?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0004-1,Q0004,1,2026-11-16,manolo,xurxo.lema@example.com,"Chuletón madurado, para Cooperativa Val de Beiro","Ola Xurxo:
+
+Na lista da Oficina de Seguridade Alimentaria hai tres socios vosos con grella de carbón. Somos carniceiros en Vigo e maduramos o chuletón co óso cinco semanas como mínimo. A tarde antes, ás 18:00, o socio recibe unha mensaxe que di se o seu pedido vai completo.
+
+Podo achegarme unha mañá a explicalo aos socios que queiran?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0005-1,Q0005,1,2026-11-16,manolo,dores.muino@example.com,"Chuletón madurado, para Cooperativa Sete Pedras","Ola Dores:
+
+Na lista da Oficina de Seguridade Alimentaria hai dous socios vosos con grella de carbón. Somos carniceiros en Vigo e maduramos o chuletón co óso cinco semanas como mínimo. A tarde antes, ás 18:00, o socio recibe unha mensaxe que di se o seu pedido vai completo.
+
+Podo achegarme unha mañá a explicalo aos socios que queiran?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0006-1,Q0006,1,2026-11-16,manolo,elisa.tarrio@example.com,"Chuletón madurado, para Asociación de Porto Salgueiro","Ola Elisa:
+
+Na lista da Oficina de Seguridade Alimentaria hai cinco socios vosos con grella de carbón. Somos carniceiros en Vigo e maduramos o chuletón co óso cinco semanas como mínimo. A tarde antes, ás 18:00, o socio recibe unha mensaxe que di se o seu pedido vai completo.
+
+Podo achegarme unha mañá a explicalo aos socios que queiran?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0007-1,Q0007,1,2026-11-16,manolo,moncho.rey@example.com,"Chuletón madurado, para Cooperativa O Con Grande","Ola Moncho:
+
+Na lista da Oficina de Seguridade Alimentaria hai tres socios vosos con grella de carbón. Somos carniceiros en Vigo e maduramos o chuletón co óso cinco semanas como mínimo. A tarde antes, ás 18:00, o socio recibe unha mensaxe que di se o seu pedido vai completo.
+
+Podo achegarme unha mañá a explicalo aos socios que queiran?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0008-1,Q0008,1,2026-11-16,manolo,breixo.verdia@example.com,"Chuletón madurado, para Cooperativa Punta Lirio","Ola Breixo:
+
+Na lista da Oficina de Seguridade Alimentaria hai tres socios vosos con grella de carbón. Somos carniceiros en Vigo e maduramos o chuletón co óso cinco semanas como mínimo. A tarde antes, ás 18:00, o socio recibe unha mensaxe que di se o seu pedido vai completo.
+
+Podo achegarme unha mañá a explicalo aos socios que queiran?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0010-1,Q0010,1,2026-11-23,manolo,nuala.keaveney@example.com,"Rinnaglas Hotel, the evening before","Hi Nuala,
+
+Orla Devane tells me that the dining room at Rinnaglas was without rib of beef for about three weeks last winter. We are butchers in Vigo, in Spain. We age rib of beef on the bone for five weeks at least, and at six the evening before you get an SMS that says if your order is complete.
+
+Tom is in Kerry with Orla in the first week of December, with a rib in the van. Would you like to taste it?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0011-1,Q0011,1,2026-11-23,manolo,padraic.folan@example.com,"Derrymoyle Inn, the evening before","Hi Padraic,
+
+Orla Devane tells me that you had no rib of beef for sixteen or seventeen nights last winter. We are butchers in Vigo, in Spain. We age rib of beef on the bone for five weeks at least, and at six the evening before you get an SMS that says if your order is complete.
+
+Tom is in Kerry with Orla in the first week of December, with a rib in the van. Would you like to taste it?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0013-1,Q0013,1,2026-11-23,manolo,bridie.lavelle@example.com,"Ardkeel Kitchen, the evening before","Hi Bridie,
+
+Orla Devane tells me that your butcher left you without rib of beef in the first week of February. We are butchers in Vigo, in Spain. We age rib of beef on the bone for five weeks at least, and at six the evening before you get an SMS that says if your order is complete.
+
+Tom is in Kerry with Orla in the first week of December, with a rib in the van. Would you like to taste it?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0014-1,Q0014,1,2026-11-23,manolo,tomas.heraghty@example.com,"Cloonmara Lodge, the evening before","Hi Tomas,
+
+Orla Devane tells me that Cloonmara had no rib of beef for two weeks before Easter. We are butchers in Vigo, in Spain. We age rib of beef on the bone for five weeks at least, and at six the evening before you get an SMS that says if your order is complete.
+
+Tom is in Kerry with Orla in the first week of December, with a rib in the van. Would you like to taste it?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0015-1,Q0015,1,2026-11-23,manolo,sorcha.mannion@example.com,"Inishkerry Inn, the evening before","Hi Sorcha,
+
+Orla Devane tells me that you run out of rib of beef each time there is a wedding on the island. We are butchers in Vigo, in Spain. We age rib of beef on the bone for five weeks at least, and at six the evening before you get an SMS that says if your order is complete.
+
+Tom is in Kerry with Orla in the first week of December, with a rib in the van. Would you like to taste it?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0016-1,Q0016,1,2026-11-23,manolo,dermot.coyne@example.com,"Glenaskeel Arms, the evening before","Hi Dermot,
+
+Orla Devane tells me that your order came short twice in one month last winter. We are butchers in Vigo, in Spain. We age rib of beef on the bone for five weeks at least, and at six the evening before you get an SMS that says if your order is complete.
+
+Tom is in Kerry with Orla in the first week of December, with a rib in the van. Would you like to taste it?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0002-2,Q0002,2,2026-11-24,manolo,amancio.outes@example.com,"Chuletón madurado, para Cooperativa Illa Cativa","Amancio, a cooperativa non ten que mercar nada. Cada socio decide pola súa conta, e iso é o que máis me preguntan.
+
+Mando unha folla para o taboleiro?
+
+Manolo"
+Q0003-2,Q0003,2,2026-11-24,manolo,pilar.caamano@example.com,"Chuletón madurado, para Asociación do Cabo Liño","Pilar, a cooperativa non ten que mercar nada. Cada socio decide pola súa conta, e iso é o que máis me preguntan.
+
+Mando unha folla para o taboleiro?
+
+Manolo"
+Q0004-2,Q0004,2,2026-11-24,manolo,xurxo.lema@example.com,"Chuletón madurado, para Cooperativa Val de Beiro","Xurxo, a cooperativa non ten que mercar nada. Cada socio decide pola súa conta, e iso é o que máis me preguntan.
+
+Mando unha folla para o taboleiro?
+
+Manolo"
+Q0005-2,Q0005,2,2026-11-24,manolo,dores.muino@example.com,"Chuletón madurado, para Cooperativa Sete Pedras","Dores, a cooperativa non ten que mercar nada. Cada socio decide pola súa conta, e iso é o que máis me preguntan.
+
+Mando unha folla para o taboleiro?
+
+Manolo"
+Q0006-2,Q0006,2,2026-11-24,manolo,elisa.tarrio@example.com,"Chuletón madurado, para Asociación de Porto Salgueiro","Elisa, a cooperativa non ten que mercar nada. Cada socio decide pola súa conta, e iso é o que máis me preguntan.
+
+Mando unha folla para o taboleiro?
+
+Manolo"
+Q0007-2,Q0007,2,2026-11-24,manolo,moncho.rey@example.com,"Chuletón madurado, para Cooperativa O Con Grande","Moncho, a cooperativa non ten que mercar nada. Cada socio decide pola súa conta, e iso é o que máis me preguntan.
+
+Mando unha folla para o taboleiro?
+
+Manolo"
+Q0012-1,Q0012,1,2026-11-24,manolo,martin.gilvarry@example.com,"Tullybeg Tavern, the evening before","Hi Martin,
+
+Orla Devane tells me that Tullybeg ran out of rib of beef four times last winter. We are butchers in Vigo, in Spain. We age rib of beef on the bone for five weeks at least, and at six the evening before you get an SMS that says if your order is complete.
+
+Tom is in Kerry with Orla in the first week of December, with a rib in the van. Would you like to taste it?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0017-1,Q0017,1,2026-11-24,manolo,aine.kilcoyne@example.com,"Rossbeag Grill, the evening before","Hi Aine,
+
+Orla Devane tells me that Rossbeag had no rib of beef for ten days in January. We are butchers in Vigo, in Spain. We age rib of beef on the bone for five weeks at least, and at six the evening before you get an SMS that says if your order is complete.
+
+Tom is in Kerry with Orla in the first week of December, with a rib in the van. Would you like to taste it?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0018-1,Q0018,1,2026-11-25,manolo,cormac.duane@example.com,"Rib of beef on the bone, aged for five weeks","Hi Cormac,
+
+We are Carnicerías Manolo, butchers in Vigo, in Spain. We age rib of beef on the bone for five weeks and send it to restaurants cut for two, about 1.2 kilos each. We call it a chuletón.
+
+It costs 27 a kilo, weighed after ageing, and there is a tasting of eight weeks for 200. Would you like to try it?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0019-1,Q0019,1,2026-11-25,manolo,una.conneely@example.com,"Rib of beef on the bone, aged for five weeks","Hi Una,
+
+We are Carnicerías Manolo, butchers in Vigo, in Spain. We age rib of beef on the bone for five weeks and send it to restaurants cut for two, about 1.2 kilos each. We call it a chuletón.
+
+It costs 27 a kilo, weighed after ageing, and there is a tasting of eight weeks for 200. Would you like to try it?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0020-1,Q0020,1,2026-11-25,manolo,brendan.faherty@example.com,"Rib of beef on the bone, aged for five weeks","Hi Brendan,
+
+We are Carnicerías Manolo, butchers in Vigo, in Spain. We age rib of beef on the bone for five weeks and send it to restaurants cut for two, about 1.2 kilos each. We call it a chuletón.
+
+It costs 27 a kilo, weighed after ageing, and there is a tasting of eight weeks for 200. Would you like to try it?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0021-1,Q0021,1,2026-11-25,manolo,mairead.toole@example.com,"Rib of beef on the bone, aged for five weeks","Hi Mairead,
+
+We are Carnicerías Manolo, butchers in Vigo, in Spain. We age rib of beef on the bone for five weeks and send it to restaurants cut for two, about 1.2 kilos each. We call it a chuletón.
+
+It costs 27 a kilo, weighed after ageing, and there is a tasting of eight weeks for 200. Would you like to try it?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0022-1,Q0022,1,2026-11-25,manolo,sean.mulvey@example.com,"Rib of beef on the bone, aged for five weeks","Hi Sean,
+
+We are Carnicerías Manolo, butchers in Vigo, in Spain. We age rib of beef on the bone for five weeks and send it to restaurants cut for two, about 1.2 kilos each. We call it a chuletón.
+
+It costs 27 a kilo, weighed after ageing, and there is a tasting of eight weeks for 200. Would you like to try it?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0023-1,Q0023,1,2026-11-25,manolo,kathleen.ruane@example.com,"Rib of beef on the bone, aged for five weeks","Hi Kathleen,
+
+We are Carnicerías Manolo, butchers in Vigo, in Spain. We age rib of beef on the bone for five weeks and send it to restaurants cut for two, about 1.2 kilos each. We call it a chuletón.
+
+It costs 27 a kilo, weighed after ageing, and there is a tasting of eight weeks for 200. Would you like to try it?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0025-1,Q0025,1,2026-11-25,manolo,filipa@example.com,Duarte gave me your name,"Hi Filipa,
+
+Duarte Vilhena told me that you cook beef over charcoal near him. We are the butchers whose chuletones he is about to try, aged on the bone for five weeks at least. At six the evening before, he will know if his order is complete.
+
+What do you do now when the meat does not come?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0026-1,Q0026,1,2026-11-26,manolo,jean.kerviel@example.com,"La veille, à 18 h","Bonjour Monsieur Kerviel,
+
+Vous étiez parmi les inscrits du salon de la restauration de Lorient en octobre. Nous sommes bouchers à Vigo et nous faisons maturer la côte de bœuf sur l'os pendant cinq semaines au moins. La veille, à 18 h, un SMS vous dit si votre commande est complète.
+
+Ronan Penhoat livre pour nous dans le Morbihan. Voulez-vous qu'il vous en fasse goûter une ?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0027-1,Q0027,1,2026-11-26,manolo,erwan.quillien@example.com,"La veille, à 18 h","Bonjour Monsieur Quillien,
+
+Vous étiez parmi les inscrits du salon de la restauration de Lorient en octobre. Nous sommes bouchers à Vigo et nous faisons maturer la côte de bœuf sur l'os pendant cinq semaines au moins. La veille, à 18 h, un SMS vous dit si votre commande est complète.
+
+Ronan Penhoat livre pour nous dans le Morbihan. Voulez-vous qu'il vous en fasse goûter une ?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0028-1,Q0028,1,2026-11-26,manolo,annick.salaun@example.com,"La veille, à 18 h","Bonjour Madame Salaun,
+
+Vous étiez parmi les inscrits du salon de la restauration de Lorient en octobre. Nous sommes bouchers à Vigo et nous faisons maturer la côte de bœuf sur l'os pendant cinq semaines au moins. La veille, à 18 h, un SMS vous dit si votre commande est complète.
+
+Ronan Penhoat livre pour nous dans le Morbihan. Voulez-vous qu'il vous en fasse goûter une ?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0029-1,Q0029,1,2026-11-26,manolo,paul.le.meur@example.com,"La veille, à 18 h","Bonjour Monsieur Le Meur,
+
+Vous étiez parmi les inscrits du salon de la restauration de Lorient en octobre. Nous sommes bouchers à Vigo et nous faisons maturer la côte de bœuf sur l'os pendant cinq semaines au moins. La veille, à 18 h, un SMS vous dit si votre commande est complète.
+
+Ronan Penhoat livre pour nous dans le Morbihan. Voulez-vous qu'il vous en fasse goûter une ?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0030-1,Q0030,1,2026-11-26,manolo,soizic.guivarch@example.com,"La veille, à 18 h","Bonjour Madame Guivarch,
+
+Vous étiez parmi les inscrits du salon de la restauration de Lorient en octobre. Nous sommes bouchers à Vigo et nous faisons maturer la côte de bœuf sur l'os pendant cinq semaines au moins. La veille, à 18 h, un SMS vous dit si votre commande est complète.
+
+Ronan Penhoat livre pour nous dans le Morbihan. Voulez-vous qu'il vous en fasse goûter une ?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0031-1,Q0031,1,2026-11-26,manolo,denis.calvez@example.com,"La veille, à 18 h","Bonjour Monsieur Calvez,
+
+Vous étiez parmi les inscrits du salon de la restauration de Lorient en octobre. Nous sommes bouchers à Vigo et nous faisons maturer la côte de bœuf sur l'os pendant cinq semaines au moins. La veille, à 18 h, un SMS vous dit si votre commande est complète.
+
+Ronan Penhoat livre pour nous dans le Morbihan. Voulez-vous qu'il vous en fasse goûter une ?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0032-1,Q0032,1,2026-11-26,manolo,rozenn.abgrall@example.com,"La veille, à 18 h","Bonjour Madame Abgrall,
+
+Vous étiez parmi les inscrits du salon de la restauration de Lorient en octobre. Nous sommes bouchers à Vigo et nous faisons maturer la côte de bœuf sur l'os pendant cinq semaines au moins. La veille, à 18 h, un SMS vous dit si votre commande est complète.
+
+Ronan Penhoat livre pour nous dans le Morbihan. Voulez-vous qu'il vous en fasse goûter une ?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0033-1,Q0033,1,2026-11-26,manolo,alain.penhoel@example.com,"La veille, à 18 h","Bonjour Monsieur Penhoel,
+
+Vous étiez parmi les inscrits du salon de la restauration de Lorient en octobre. Nous sommes bouchers à Vigo et nous faisons maturer la côte de bœuf sur l'os pendant cinq semaines au moins. La veille, à 18 h, un SMS vous dit si votre commande est complète.
+
+Ronan Penhoat livre pour nous dans le Morbihan. Voulez-vous qu'il vous en fasse goûter une ?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0034-1,Q0034,1,2026-11-27,manolo,nolwenn.tanguy@example.com,"La veille, à 18 h","Bonjour Madame Tanguy,
+
+Vous étiez parmi les inscrits du salon de la restauration de Lorient en octobre. Nous sommes bouchers à Vigo et nous faisons maturer la côte de bœuf sur l'os pendant cinq semaines au moins. La veille, à 18 h, un SMS vous dit si votre commande est complète.
+
+Ronan Penhoat livre pour nous dans le Morbihan. Voulez-vous qu'il vous en fasse goûter une ?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0035-1,Q0035,1,2026-11-27,manolo,yves.morvan@example.com,"La veille, à 18 h","Bonjour Monsieur Morvan,
+
+Vous étiez parmi les inscrits du salon de la restauration de Lorient en octobre. Nous sommes bouchers à Vigo et nous faisons maturer la côte de bœuf sur l'os pendant cinq semaines au moins. La veille, à 18 h, un SMS vous dit si votre commande est complète.
+
+Ronan Penhoat livre pour nous dans le Morbihan. Voulez-vous qu'il vous en fasse goûter une ?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0036-1,Q0036,1,2026-11-27,manolo,gael.riou@example.com,"La veille, à 18 h","Bonjour Monsieur Riou,
+
+Vous étiez parmi les inscrits du salon de la restauration de Lorient en octobre. Nous sommes bouchers à Vigo et nous faisons maturer la côte de bœuf sur l'os pendant cinq semaines au moins. La veille, à 18 h, un SMS vous dit si votre commande est complète.
+
+Ronan Penhoat livre pour nous dans le Morbihan. Voulez-vous qu'il vous en fasse goûter une ?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0037-1,Q0037,1,2026-11-27,manolo,katell.briand@example.com,"La veille, à 18 h","Bonjour Madame Briand,
+
+Vous étiez parmi les inscrits du salon de la restauration de Lorient en octobre. Nous sommes bouchers à Vigo et nous faisons maturer la côte de bœuf sur l'os pendant cinq semaines au moins. La veille, à 18 h, un SMS vous dit si votre commande est complète.
+
+Ronan Penhoat livre pour nous dans le Morbihan. Voulez-vous qu'il vous en fasse goûter une ?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0038-1,Q0038,1,2026-11-27,manolo,herve.donnart@example.com,"La veille, à 18 h","Bonjour Monsieur Donnart,
+
+Vous étiez parmi les inscrits du salon de la restauration de Lorient en octobre. Nous sommes bouchers à Vigo et nous faisons maturer la côte de bœuf sur l'os pendant cinq semaines au moins. La veille, à 18 h, un SMS vous dit si votre commande est complète.
+
+Ronan Penhoat livre pour nous dans le Morbihan. Voulez-vous qu'il vous en fasse goûter une ?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0039-1,Q0039,1,2026-11-27,manolo,martine.cozic@example.com,"La veille, à 18 h","Bonjour Madame Cozic,
+
+Vous étiez parmi les inscrits du salon de la restauration de Lorient en octobre. Nous sommes bouchers à Vigo et nous faisons maturer la côte de bœuf sur l'os pendant cinq semaines au moins. La veille, à 18 h, un SMS vous dit si votre commande est complète.
+
+Ronan Penhoat livre pour nous dans le Morbihan. Voulez-vous qu'il vous en fasse goûter une ?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0040-1,Q0040,1,2026-11-27,manolo,loig.kerneis@example.com,"La veille, à 18 h","Bonjour Monsieur Kerneis,
+
+Vous étiez parmi les inscrits du salon de la restauration de Lorient en octobre. Nous sommes bouchers à Vigo et nous faisons maturer la côte de bœuf sur l'os pendant cinq semaines au moins. La veille, à 18 h, un SMS vous dit si votre commande est complète.
+
+Ronan Penhoat livre pour nous dans le Morbihan. Voulez-vous qu'il vous en fasse goûter une ?
+
+Manolo
+Carnicerías Manolo, Vigo"
+Q0010-2,Q0010,2,2026-12-01,manolo,nuala.keaveney@example.com,"Rinnaglas Hotel, the evening before","Nuala, a chef asked me last week if she could order for the next day. She cannot, because a rib hangs for five weeks. What we can do is keep yours on its own hook and tell you the truth at six.
+
+Tom is on your coast until Tuesday 8 December. Shall he ring you?
+
+Manolo"
+Q0011-2,Q0011,2,2026-12-01,manolo,padraic.folan@example.com,"Derrymoyle Inn, the evening before","Padraic, a chef asked me last week if she could order for the next day. She cannot, because a rib hangs for five weeks. What we can do is keep yours on its own hook and tell you the truth at six.
+
+Tom is on your coast until Tuesday 8 December. Shall he ring you?
+
+Manolo"
+Q0013-2,Q0013,2,2026-12-01,manolo,bridie.lavelle@example.com,"Ardkeel Kitchen, the evening before","Bridie, a chef asked me last week if she could order for the next day. She cannot, because a rib hangs for five weeks. What we can do is keep yours on its own hook and tell you the truth at six.
+
+Tom is on your coast until Tuesday 8 December. Shall he ring you?
+
+Manolo"
+Q0014-2,Q0014,2,2026-12-01,manolo,tomas.heraghty@example.com,"Cloonmara Lodge, the evening before","Tomas, a chef asked me last week if she could order for the next day. She cannot, because a rib hangs for five weeks. What we can do is keep yours on its own hook and tell you the truth at six.
+
+Tom is on your coast until Tuesday 8 December. Shall he ring you?
+
+Manolo"
+Q0015-2,Q0015,2,2026-12-01,manolo,sorcha.mannion@example.com,"Inishkerry Inn, the evening before","Sorcha, a chef asked me last week if she could order for the next day. She cannot, because a rib hangs for five weeks. What we can do is keep yours on its own hook and tell you the truth at six.
+
+Tom is on your coast until Tuesday 8 December. Shall he ring you?
+
+Manolo"
+Q0016-2,Q0016,2,2026-12-01,manolo,dermot.coyne@example.com,"Glenaskeel Arms, the evening before","Dermot, a chef asked me last week if she could order for the next day. She cannot, because a rib hangs for five weeks. What we can do is keep yours on its own hook and tell you the truth at six.
+
+Tom is on your coast until Tuesday 8 December. Shall he ring you?
+
+Manolo"
+Q0018-2,Q0018,2,2026-12-02,manolo,cormac.duane@example.com,"Rib of beef on the bone, aged for five weeks","Cormac, Tom is on your coast until Tuesday 8 December with a rib in the van. Shall he ring you?
+
+Manolo"
+Q0019-2,Q0019,2,2026-12-02,manolo,una.conneely@example.com,"Rib of beef on the bone, aged for five weeks","Una, Tom is on your coast until Tuesday 8 December with a rib in the van. Shall he ring you?
+
+Manolo"
+Q0020-2,Q0020,2,2026-12-02,manolo,brendan.faherty@example.com,"Rib of beef on the bone, aged for five weeks","Brendan, Tom is on your coast until Tuesday 8 December with a rib in the van. Shall he ring you?
+
+Manolo"
+Q0021-2,Q0021,2,2026-12-02,manolo,mairead.toole@example.com,"Rib of beef on the bone, aged for five weeks","Mairead, Tom is on your coast until Tuesday 8 December with a rib in the van. Shall he ring you?
+
+Manolo"
+Q0022-2,Q0022,2,2026-12-02,manolo,sean.mulvey@example.com,"Rib of beef on the bone, aged for five weeks","Sean, Tom is on your coast until Tuesday 8 December with a rib in the van. Shall he ring you?
+
+Manolo"
+Q0023-2,Q0023,2,2026-12-02,manolo,kathleen.ruane@example.com,"Rib of beef on the bone, aged for five weeks","Kathleen, Tom is on your coast until Tuesday 8 December with a rib in the van. Shall he ring you?
+
+Manolo"
+Q0026-2,Q0026,2,2026-12-03,manolo,jean.kerviel@example.com,"La veille, à 18 h","Monsieur Kerviel, on me demande si on peut commander pour demain. Non, une côte passe cinq semaines sur le crochet. C'est pour cela que nous disons la veille ce qui arrive, et ce qui manque.
+
+Ronan peut passer avec une côte le mardi 8 décembre. Est-ce que cela vous convient ?
+
+Manolo"
+Q0027-2,Q0027,2,2026-12-03,manolo,erwan.quillien@example.com,"La veille, à 18 h","Monsieur Quillien, on me demande si on peut commander pour demain. Non, une côte passe cinq semaines sur le crochet. C'est pour cela que nous disons la veille ce qui arrive, et ce qui manque.
+
+Ronan peut passer avec une côte le mardi 8 décembre. Est-ce que cela vous convient ?
+
+Manolo"
+Q0028-2,Q0028,2,2026-12-03,manolo,annick.salaun@example.com,"La veille, à 18 h","Madame Salaun, on me demande si on peut commander pour demain. Non, une côte passe cinq semaines sur le crochet. C'est pour cela que nous disons la veille ce qui arrive, et ce qui manque.
+
+Ronan peut passer avec une côte le mardi 8 décembre. Est-ce que cela vous convient ?
+
+Manolo"
+Q0029-2,Q0029,2,2026-12-03,manolo,paul.le.meur@example.com,"La veille, à 18 h","Monsieur Le Meur, on me demande si on peut commander pour demain. Non, une côte passe cinq semaines sur le crochet. C'est pour cela que nous disons la veille ce qui arrive, et ce qui manque.
+
+Ronan peut passer avec une côte le mardi 8 décembre. Est-ce que cela vous convient ?
+
+Manolo"
+Q0030-2,Q0030,2,2026-12-03,manolo,soizic.guivarch@example.com,"La veille, à 18 h","Madame Guivarch, on me demande si on peut commander pour demain. Non, une côte passe cinq semaines sur le crochet. C'est pour cela que nous disons la veille ce qui arrive, et ce qui manque.
+
+Ronan peut passer avec une côte le mardi 8 décembre. Est-ce que cela vous convient ?
+
+Manolo"
+Q0031-2,Q0031,2,2026-12-03,manolo,denis.calvez@example.com,"La veille, à 18 h","Monsieur Calvez, on me demande si on peut commander pour demain. Non, une côte passe cinq semaines sur le crochet. C'est pour cela que nous disons la veille ce qui arrive, et ce qui manque.
+
+Ronan peut passer avec une côte le mardi 8 décembre. Est-ce que cela vous convient ?
+
+Manolo"
+Q0032-2,Q0032,2,2026-12-03,manolo,rozenn.abgrall@example.com,"La veille, à 18 h","Madame Abgrall, on me demande si on peut commander pour demain. Non, une côte passe cinq semaines sur le crochet. C'est pour cela que nous disons la veille ce qui arrive, et ce qui manque.
+
+Ronan peut passer avec une côte le mardi 8 décembre. Est-ce que cela vous convient ?
+
+Manolo"
+Q0033-2,Q0033,2,2026-12-03,manolo,alain.penhoel@example.com,"La veille, à 18 h","Monsieur Penhoel, on me demande si on peut commander pour demain. Non, une côte passe cinq semaines sur le crochet. C'est pour cela que nous disons la veille ce qui arrive, et ce qui manque.
+
+Ronan peut passer avec une côte le mardi 8 décembre. Est-ce que cela vous convient ?
+
+Manolo"
+Q0034-2,Q0034,2,2026-12-04,manolo,nolwenn.tanguy@example.com,"La veille, à 18 h","Madame Tanguy, on me demande si on peut commander pour demain. Non, une côte passe cinq semaines sur le crochet. C'est pour cela que nous disons la veille ce qui arrive, et ce qui manque.
+
+Ronan peut passer avec une côte le mardi 8 décembre. Est-ce que cela vous convient ?
+
+Manolo"
+Q0036-2,Q0036,2,2026-12-04,manolo,gael.riou@example.com,"La veille, à 18 h","Monsieur Riou, on me demande si on peut commander pour demain. Non, une côte passe cinq semaines sur le crochet. C'est pour cela que nous disons la veille ce qui arrive, et ce qui manque.
+
+Ronan peut passer avec une côte le mardi 8 décembre. Est-ce que cela vous convient ?
+
+Manolo"
+Q0037-2,Q0037,2,2026-12-04,manolo,katell.briand@example.com,"La veille, à 18 h","Madame Briand, on me demande si on peut commander pour demain. Non, une côte passe cinq semaines sur le crochet. C'est pour cela que nous disons la veille ce qui arrive, et ce qui manque.
+
+Ronan peut passer avec une côte le mardi 8 décembre. Est-ce que cela vous convient ?
+
+Manolo"
+Q0038-2,Q0038,2,2026-12-04,manolo,herve.donnart@example.com,"La veille, à 18 h","Monsieur Donnart, on me demande si on peut commander pour demain. Non, une côte passe cinq semaines sur le crochet. C'est pour cela que nous disons la veille ce qui arrive, et ce qui manque.
+
+Ronan peut passer avec une côte le mardi 8 décembre. Est-ce que cela vous convient ?
+
+Manolo"
+Q0039-2,Q0039,2,2026-12-04,manolo,martine.cozic@example.com,"La veille, à 18 h","Madame Cozic, on me demande si on peut commander pour demain. Non, une côte passe cinq semaines sur le crochet. C'est pour cela que nous disons la veille ce qui arrive, et ce qui manque.
+
+Ronan peut passer avec une côte le mardi 8 décembre. Est-ce que cela vous convient ?
+
+Manolo"
+Q0040-2,Q0040,2,2026-12-04,manolo,loig.kerneis@example.com,"La veille, à 18 h","Monsieur Kerneis, on me demande si on peut commander pour demain. Non, une côte passe cinq semaines sur le crochet. C'est pour cela que nous disons la veille ce qui arrive, et ce qui manque.
+
+Ronan peut passer avec une côte le mardi 8 décembre. Est-ce que cela vous convient ?
+
+Manolo"

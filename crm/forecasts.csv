@@ -1,0 +1,29 @@
+forecast_id,date,until,deal_id,call,value_eur,why,by
+J0001,2026-12-14,2027-01-31,D0017,in,5460,he said yes on the phone on 30 November,manolo
+J0002,2026-12-14,2027-01-31,D0006,could,9100,the price is not on the table yet,manolo
+J0003,2026-12-14,2027-01-31,D0018,could,14560,the price is not on the table yet,manolo
+J0004,2026-12-14,2027-01-31,D0002,could,18200,the price is not on the table yet,manolo
+J0005,2026-12-14,2027-01-31,D0008,could,7280,the price is not on the table yet,manolo
+J0006,2026-12-14,2027-01-31,D0004,could,7280,the price is not on the table yet,manolo
+J0007,2026-12-14,2027-01-31,D0001,out,10920,no time. Nobody has got from Discovery to a yes in so few days,manolo
+J0008,2027-02-01,2027-02-28,D0008,in,6552,"they said yes, and spoke the day before",manolo
+J0009,2027-02-01,2027-02-28,D0010,could,6552,the price is not on the table yet,manolo
+J0010,2027-02-01,2027-02-28,D0009,could,9100,the price is not on the table yet,manolo
+J0011,2027-02-01,2027-02-28,D0002,could,18200,the price is not on the table yet,manolo
+J0012,2027-02-01,2027-02-28,D0001,could,10920,nobody has told us that Maeve Tierney decides; the price is not on the table yet,manolo
+J0013,2027-02-01,2027-02-28,D0004,out,7280,no time. Nobody has got from Pilot to a yes in so few days,manolo
+J0014,2027-02-01,2027-02-28,D0011,out,9100,no time. Nobody has got from Discovery to a yes in so few days,manolo
+J0015,2027-03-15,2027-03-31,D0010,in,6552,"they said yes, and spoke 10 days ago",manolo
+J0016,2027-03-15,2027-03-31,D0002,likely,18200,whoever decides has the price and spoke 4 days ago,manolo
+J0017,2027-03-15,2027-03-31,D0001,could,10920,nobody has told us that Maeve Tierney decides,manolo
+J0018,2027-03-15,2027-03-31,D0013,could,10920,their last word was 19 days ago,manolo
+J0019,2027-03-15,2027-03-31,D0011,could,9100,nobody knows who decides; the price is not on the table yet,manolo
+J0020,2027-03-15,2027-03-31,D0004,could,7280,the price is not on the table yet,manolo
+J0021,2027-03-15,2027-03-31,D0023,could,7280,"it would have to be faster than the middle one, 43 days from Discovery; the price is not on the table yet",manolo
+J0022,2027-03-15,2027-03-31,D0012,could,5460,the price is not on the table yet,manolo
+J0023,2027-03-15,2027-03-31,D0022,could,5460,"it would have to be faster than the middle one, 43 days from Discovery; the price is not on the table yet",manolo
+J0024,2027-03-15,2027-03-31,D0021,could,3640,"it would have to be faster than the middle one, 43 days from Discovery; nobody knows who decides; the price is not on the table yet; no next step with a day that is still to come",manolo
+J0025,2027-03-15,2027-03-31,D0014,out,7280,their last word was 46 days ago,manolo
+J0026,2027-03-15,2027-03-31,D0019,out,5460,their last word was 45 days ago,manolo
+J0027,2027-03-15,2027-03-31,D0020,out,3640,their last word was 152 days ago,manolo
+J0028,2027-03-15,2027-03-31,D0024,out,3640,"no time. From Contacted to a yes, the fastest took 44 days, and this one would have 23",manolo

@@ -1,0 +1,48 @@
+{
+  "types": ["restaurant"],
+  "criteria": [
+    { "id": "team", "name": "Eight people or more", "about": "company", "kind": "must", "means": "Eight people or more work there, so somebody has the time to fill it in", "counts": "They told us how many they are", "not": "It looks big", "ask": "How many are you in a normal week?", "read": "size >= 8" }
+  ],
+  "tiers": [
+    { "id": "A", "effort": "one", "does": "Somebody works on this company by hand, this week. A deal is opened", "not": "Wait for them to ask" },
+    { "id": "B", "effort": "few", "does": "One question, the one that is pending. Then it is A or it is C", "not": "A long meeting to find out what a message answers" },
+    { "id": "C", "effort": "none", "does": "We keep it, with the date and what would change it", "not": "A deal, a message or a place in a campaign" }
+  ],
+  "roles": [
+    { "id": "decides", "name": "Decides", "words": ["owner", "director", "manager", "founder", "ceo", "head"], "need": "first", "why": "Without this person nobody can say yes" },
+    { "id": "uses", "name": "Uses it", "words": ["user", "technician", "operator", "assistant"], "need": "deal", "why": "If they do not like it, it stops after the trial" },
+    { "id": "pays", "name": "Pays", "words": ["accounts", "finance", "purchasing"], "need": "", "why": "The transfer waits for them" },
+    { "id": "stops", "name": "Can stop it", "words": ["partner", "legal", "security", "board"], "need": "", "why": "They are not in the conversation and they can say no at the end" }
+  ],
+  "facts": [
+    { "id": "size", "name": "People who work there", "of": "company", "for": ["A", "B"], "why": "It says how they buy, and how many people we should know there", "column": "companies.size", "from": ["crm", "website", "register", "ask"], "days": 730, "near": 20 },
+    { "id": "website", "name": "Website", "of": "company", "for": ["A", "B"], "why": "It says what they do, and it has the address they want to be written to", "from": ["search"], "days": 730 },
+    { "id": "role", "name": "What they do there", "of": "person", "for": ["A", "B"], "why": "It says who decides, who uses it and who pays", "column": "people.role", "from": ["crm", "website", "ask"], "days": 730 },
+    { "id": "email", "name": "Email", "of": "person", "for": ["A", "B"], "why": "A campaign cannot write without it", "column": "people.email", "stop": true, "from": ["crm", "website", "pattern", "hunter"], "days": 365 }
+  ],
+  "signals": [
+    { "id": "wrote", "name": "Wrote or called us", "days": 30, "why": "They already want something", "see": "The mailbox and the phone", "who": "", "within": 1, "say": "The answer to what they asked, and one question" },
+    { "id": "new-person", "name": "New person who decides", "days": 120, "why": "Whoever is new looks again at what is bought and from whom", "see": "Their website, and what our contacts say", "who": "", "within": 14, "say": "What do you want to keep of what was there?" },
+    { "id": "hiring", "name": "Looks for somebody", "days": 45, "why": "A job offer says what they lack. It is a clue and not a proof", "see": "The page of jobs of their website", "who": "", "within": 7, "say": "One question about the work that the offer describes" },
+    { "id": "went-wrong", "name": "Something went wrong for them", "days": 30, "why": "It is when they look for another way", "see": "Our own conversations", "who": "", "within": 2, "say": "We ask how it went. Nothing about us" }
+  ],
+  "divisions": [
+    { "id": "what", "name": "What they are", "main": true },
+    { "id": "need", "name": "What they need" },
+    { "id": "moment", "name": "What is happening to them" },
+    { "id": "value", "name": "How much they buy" },
+    { "id": "buys", "name": "How they buy" }
+  ],
+  "segments": [
+    { "id": "now", "name": "Something happened", "by": "moment", "rule": "signal != none", "say": "" }
+  ],
+  "contacts": [
+    { "upto": 20, "people": 1 },
+    { "upto": 200, "people": 2 },
+    { "people": 3 }
+  ],
+  "providers": [],
+  "history": [
+    { "version": 1, "date": "2026-11-05", "by": "ana", "changed": "First profile", "why": "The two that left, Lantern and Harbour Nine, are four people and two", "moved": "C0003 to C, C0005 to C", "criteria": { "team": "must size >= 8" } }
+  ]
+}

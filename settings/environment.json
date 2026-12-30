@@ -1,0 +1,95 @@
+{
+  "setup": "bash scripts/setup.sh",
+  "tools": [
+    "documents",
+    "scrapling"
+  ],
+  "hosts": [
+    {
+      "host": "github.com",
+      "for": "The repository"
+    },
+    {
+      "host": "pypi.org",
+      "for": "The optional tools, when they are installed"
+    },
+    {
+      "host": "files.pythonhosted.org",
+      "for": "The optional tools, when they are installed"
+    }
+  ],
+  "variables": [
+    {
+      "name": "BRAIN_CACHE",
+      "for": "Another folder for the optional tools. Without it they go to the cache of the user",
+      "needed": false
+    }
+  ],
+  "secrets": [
+    {
+      "name": "NORDA_SMS_KEY",
+      "for": "Sending the text messages of 18:00",
+      "used_in": "The orders server",
+      "owner": "bea",
+      "value_is_in": "Password manager, \"Norda\"",
+      "needed": false
+    },
+    {
+      "name": "TERMIA_KEY",
+      "for": "The temperature log of the ageing room. Without it nobody is told if the room gets warm at night",
+      "used_in": "The orders server",
+      "owner": "bea",
+      "value_is_in": "Password manager, \"Termia\"",
+      "needed": false
+    },
+    {
+      "name": "PUSHPORT_KEY",
+      "for": "Notifications of the old orders app",
+      "used_in": "Nothing since 21 December 2026",
+      "owner": "tom",
+      "value_is_in": "Password manager. Delete it when we cancel",
+      "needed": false
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Mailbox of Manolo",
+      "account": "manolo@example.com",
+      "owner": "manolo",
+      "for": "Reading answers and receipts",
+      "used_by": [
+        "mail-to-crm",
+        "replies",
+        "monthly-receipts"
+      ],
+      "check": "Ask who sent the last email of the Sent folder. It has to be Manolo",
+      "blocked": "Sending, deleting and moving",
+      "connected": true
+    },
+    {
+      "name": "Calendar of Manolo",
+      "account": "manolo@example.com",
+      "owner": "manolo",
+      "for": "The meetings of the day",
+      "used_by": [
+        "morning-page"
+      ],
+      "check": "Ask for the meetings of today. The personal ones stay out",
+      "blocked": "Creating and changing events",
+      "connected": true
+    },
+    {
+      "name": "Mailbox of Tom",
+      "account": "tom@example.com",
+      "owner": "tom",
+      "for": "His customers and the suppliers",
+      "used_by": [],
+      "check": "Ask who sent the last email of the Sent folder",
+      "blocked": "Sending, deleting and moving",
+      "connected": false
+    }
+  ],
+  "mcp": [],
+  "plugins": [],
+  "schedules": "routines/routines.json"
+}

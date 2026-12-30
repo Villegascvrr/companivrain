@@ -1,0 +1,102 @@
+/* The public pages. Same tokens as the app (styles.css), with more air and larger type. */
+.site { background: var(--bg); min-height: 100%; font-size: 16px; line-height: 1.6; }
+.site a { font-weight: var(--fw-m); }
+.site h1, .site h2, .site h3 { letter-spacing: -0.022em; margin: 0; text-wrap: balance; }
+.site h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.06; letter-spacing: -0.035em; max-width: 17ch; }
+.site h2 { font-size: clamp(25px, 3vw, 34px); line-height: 1.15; }
+.site h3 { font-size: 17px; line-height: 1.35; }
+.site p { margin: 0 0 14px; }
+.s-in { max-width: 1180px; margin: 0 auto; padding-left: 28px; padding-right: 28px; }
+.s-lead { font-size: 19px; line-height: 1.55; color: var(--ink-soft); max-width: 62ch; }
+.s-head { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid var(--line-soft); }
+.s-head .s-in { display: flex; align-items: center; gap: 22px; min-height: 60px; }
+.s-head nav { display: flex; gap: 20px; margin-left: auto; font-size: 14px; }
+.s-head nav a { color: var(--ink-soft); padding: 8px 0; }
+.s-head nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--primary); }
+.s-brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 600; font-size: 15px; }
+.s-brand svg { color: var(--primary); }
+.site .btn { min-height: 40px; font-size: 15px; padding: 0 16px; border-radius: var(--r-3); }
+.s-head .btn { min-height: 34px; font-size: 14px; padding: 0 13px; }
+.s-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.s-band { padding: 84px 0; }
+.s-band + .s-band { border-top: 1px solid var(--line-soft); }
+.s-band.soft { background: var(--bg-soft); }
+.s-band h2 { margin-bottom: 14px; }
+.s-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; }
+.s-two.even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.s-two > * { min-width: 0; }
+.s-two ol, .s-two ul { padding-left: 1.2em; margin: 0 0 14px; }
+.s-two li { margin-bottom: 8px; }
+.s-soft { color: var(--muted); }
+.s-path { font-family: var(--mono); font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.s-foot { border-top: 1px solid var(--line-soft); padding: 34px 0 48px; color: var(--muted); font-size: 14px; }
+.s-foot p { max-width: 80ch; margin: 0 0 6px; }
+
+/* the app, shown as it is */
+
+/* a session, step by step */
+
+/* every file of the example, as a sheet */
+.map { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: flex-end; padding: 18px 22px; }
+.map > div > div { display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-end; min-height: 40px; }
+.map > div > span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.site button.sheet { all: unset; box-sizing: border-box; cursor: pointer; width: 17px; border-radius: 2px; border: 1px solid var(--n-300); background: repeating-linear-gradient(transparent 0 3px, var(--n-200) 3px 4px) #fff; transition: transform 0.2s, background-color 0.2s, border-color 0.2s; }
+.site button.sheet.table { width: 34px; }
+.site button.sheet:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* ask */
+.ask input { width: 100%; min-height: 52px; font-size: 17px; border-radius: var(--r-3); padding: 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.site .chips button { border-radius: var(--r-pill); min-height: 34px; font-weight: 400; font-size: 14px; }
+.site .chips button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.ask mark { background: #ffe9b8; color: inherit; border-radius: 3px; padding: 0 3px; }
+
+/* lists of parts, rules, routines */
+.s-list { border-top: 1px solid var(--line); margin-top: 24px; }
+.s-rule { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 3fr); gap: 32px; padding: 24px 0; border-bottom: 1px solid var(--line-soft); }
+.s-rule p { margin: 0 0 8px; color: var(--ink-soft); font-size: 15px; }
+.s-rule .how { font-size: 14px; color: var(--muted); } .s-rule .how b { display: block; color: var(--ink); font-weight: 500; }
+.s-group { margin-top: 56px; }
+.site details.s-part { border-bottom: 1px solid var(--line-soft); }
+.site .s-part summary { display: grid; grid-template-columns: minmax(150px, 3fr) minmax(0, 8fr) minmax(0, 3fr); gap: 24px; padding: 15px 4px; cursor: pointer; list-style: none; }
+.s-part summary::-webkit-details-marker { display: none; }
+.s-part summary:hover { background: var(--hover); }
+.s-part summary span { color: var(--ink-soft); font-size: 15px; }
+.s-part pre { font: 12.5px/1.6 var(--mono); max-height: 460px; overflow: auto; background: var(--bg-soft); border: 1px solid var(--line-soft); border-radius: var(--r-3); padding: 16px 18px; margin: 2px 0 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.s-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; margin-top: 34px; }
+.s-steps > div { border-top: 3px solid var(--line); padding: 16px 22px 0 0; }
+.s-steps > .r { border-color: #d99a1c; } .s-steps > .w { border-color: var(--primary); }
+.s-steps p { font-size: 15px; color: var(--ink-soft); margin: 6px 0 8px; }
+.s-clock { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 26px 18px; margin: 38px 0 0; align-items: center; }
+.site .s-clock dt { align-self: end; line-height: 36px; } .s-clock dd { position: relative; margin: 0; height: 64px; }
+.s-clock i { position: absolute; left: 0; bottom: 0; height: 36px; border-radius: 6px 0 0 6px; background: var(--line-soft); font-style: normal; font-size: 14px; line-height: 36px; color: var(--ink-soft); }
+.s-clock i span { display: block; padding: 0 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-clock .now { background: var(--primary); color: #fff; }
+.s-clock .behind { right: 0; border-radius: 0; background: none; box-shadow: inset 0 -2px 0 var(--accent-line); }
+.s-clock b { position: absolute; top: 0; bottom: 0; padding-left: 8px; border-left: 2px solid var(--ink); font-weight: 500; line-height: 22px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.site p.s-clock-note { margin: 30px 0 0; font-size: 14.5px; max-width: 74ch; }
+.s-time { list-style: none; padding: 0; margin: 26px 0 0; }
+.s-time li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 22px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+.s-time time { color: var(--muted); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.s-time p { margin: 2px 0 0; color: var(--ink-soft); font-size: 15px; }
+.s-time .s-who { font-size: 13.5px; color: var(--primary); }
+
+/* make yours */
+.s-form { display: grid; gap: 18px; align-content: start; } .s-form label { display: grid; gap: 6px; font-weight: 500; font-size: 14.5px; }
+.s-form input { width: 100%; min-width: 0; min-height: 42px; font-size: 15px; } .s-form small { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+.s-person { display: grid; grid-template-columns: 1fr 1.3fr 1.2fr 34px; gap: 8px; margin-bottom: 8px; align-items: end; }
+.site pre.s-code { font: 13px/1.6 var(--mono); background: var(--n-900); color: #f4f4f5; border-radius: var(--r-3); padding: 13px 16px; margin: 8px 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .s-in { padding-left: 18px; padding-right: 18px; }
+  .s-head .s-in { flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; } .s-head nav { order: 3; width: 100%; margin: 0; gap: 18px; overflow-x: auto; white-space: nowrap; } .s-head .btn { margin-left: auto; } .s-band { padding: 54px 0; }
+.s-two, .s-two.even { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+
+  .map { gap: 8px 14px; padding: 12px 16px; } .site button.sheet { width: 11px; max-height: 26px; } .site button.sheet.table { width: 20px; } .map > div > div { min-height: 26px; gap: 3px; }
+  .s-rule { grid-template-columns: minmax(0, 1fr); gap: 8px; } .site .s-part summary { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .s-person { grid-template-columns: 1fr 1fr; padding-bottom: 10px; border-bottom: 1px solid var(--line-soft); }
+  .s-clock { grid-template-columns: minmax(0, 1fr); gap: 6px; } .site .s-clock dt { margin-top: 14px; line-height: 1.4; }
+  .s-clock .behind span { white-space: normal; line-height: 17px; padding-right: 0; }
+  .s-time li { grid-template-columns: 74px minmax(0, 1fr); gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .site button.sheet { transition: none; } }

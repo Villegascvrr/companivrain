@@ -1,0 +1,12 @@
+compani vrain
+Copyright (c) 2026 Cristian Villegas. The code and the texts are under the MIT licence, in LICENSE.
+
+What the licence does not give you:
+
+- The name and the logo of HeavyDeals. They are in web/src/site/heavydeals.svg and web/src/site/heavydeals-white.svg, and they belong to
+  HeavyDeals. You can keep them where they say who made this. Do not use them for a product, a company or a page of your own.
+
+What comes from others:
+
+- The public page and the app are built with libraries and with the font Geist, each one under its own licence. The build writes all the
+  licences in third-party.txt, from what really goes in, and the page links to it. The list is made by web/notices.ts.

@@ -1,0 +1,14 @@
+source_id,date,by,name,match,link,looked_for,found,kept,minutes,verdict,again_on,notes
+H0001,2026-10-07,tom,Drivers with a cold van,Orla Devane;Ronan Penhoat,,Restaurants that run out and pay on time,4,4,120,again,,The best we have. They know who runs out and who pays. Ask before using their name
+H0002,2026-10-15,manolo,Restaurant fair in Lorient,Restaurant fair in Lorient,,"Restaurants with a grill in Brittany, and somebody who can deliver there",6,6,960,again,2027-10-01,Five restaurants and coops and one driver. Only worth it if we write within two days (lesson 6)
+H0003,2026-11-19,manolo,"Business registers in Spain and France, by activity code",,,Restaurants with more than three people,0,0,120,never,,"Hundreds of names, bars and one person licences. No way to tell who has a grill"
+H0004,2026-11-20,manolo,Booking pages of the restaurants,,,Which ones are full and how often,0,0,60,never,,They show full nights and never what is on the menu. Good for the reason of a message once a driver has said who has a grill there
+H0005,2026-11-23,manolo,"Social networks, by ""chuletón"" and ""côte de bœuf""",,,Restaurants that show their grill,0,0,45,never,,"People who cook at home, and recipes"
+H0006,2026-11-23,manolo,"Regional press archive, food pages of last winter",,,Chefs named in an article about meat,2,0,90,never,,"14 articles and two chefs named, both retired"
+H0007,2026-12-02,manolo,Chefs' evening in Westport,Chefs' evening in Westport,,Restaurants in Mayo and Galway,3,3,180,again,2027-12-01,"Forty people, everybody talks. One quote out of it"
+H0008,2026-12-04,manolo,"Catalogue of the Lorient fair, restaurants we had not met",campaigns/2026-11-16-first-winter,,Restaurants to write to in winter,14,14,150,once,,"14 emails and no answer, in the worst weeks of the year"
+H0009,2027-02-19,manolo,Our own customers,Uxia Rande;Duarte Vilhena;Parrillada Soutelo,,Neighbours of a restaurant that is happy,5,5,30,again,,Ask every customer after the first big night that went well
+H0010,2027-02-26,manolo,Member list of the Portuguese grill houses' association,,,Grill houses in Minho,0,0,20,never,,Not public. We asked and nobody answered. Duarte says half of the forty are cousins
+H0011,2027-03-02,manolo,"A coast by phone, restaurant by restaurant, with a driver",campaigns/2027-03-08-spring-menus,,"Restaurants with a grill, a cook for it and an owner's name",22,22,120,again,,Two calls of an hour. They also tell you who is selling
+H0012,2027-03-05,manolo,Workshops that repair grills in Arousa,,,Who has a proper grill and lights it every weekend,8,8,150,once,,Two workshops in one morning. One answer so far and it was a no. Look again after 5 April
+H0013,2027-03-14,manolo,Charcoal suppliers,,,Who lights more and who lights less,,,,not-tried,,Idea. Ask Duarte who sells him the charcoal

@@ -1,0 +1,1 @@
+She told you who decides and it is her brother, while the CRM says Marta. Shall I change it? The planner came before any figure of theirs. The question for tomorrow is what the order that went twice cost them.

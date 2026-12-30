@@ -1,0 +1,7 @@
+followup_id,due,owner,company_id,what,kind,status,source
+F0001,2027-01-15,ana,C0001,Send the quote,email,open,
+F0002,2027-01-20,ben,C0002,Call Tomás,call,open,
+F0003,2027-01-22,ana,,Renew the domain,admin,open,
+F0004,2027-02-20,ana,,Far away,admin,open,
+F0005,2027-01-18,ben,C0002,The signed copy,email,waiting,
+F0006,2027-01-21,ana,C0001,"Ring Marta and ask what the order that went twice cost, with her brother there",call,open,notes/2027-01-20-discovery-northwind.md

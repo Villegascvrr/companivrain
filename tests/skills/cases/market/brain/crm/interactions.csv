@@ -1,0 +1,7 @@
+interaction_id,date,company_id,person_id,channel,direction,summary,by
+I0001,2026-06-01,C0001,P0001,call,in,Signs for one year,ana
+I0002,2026-07-06,C0002,P0002,email,in,Signs for one year,ana
+I0003,2026-10-12,C0003,P0003,call,in,"Leaves after two months. They are four, and nobody had time to fill it in",ben
+I0004,2026-11-02,C0005,P0005,call,in,"Leaves after six weeks. They are two and they tell each other",ben
+I0005,2026-12-01,C0004,P0004,call,in,Signs for one year. They are three,ana
+I0006,2027-01-14,C0004,P0004,call,both,"She fills it in every night, and she is happy",ana

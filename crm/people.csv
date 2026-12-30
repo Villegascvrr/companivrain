@@ -1,0 +1,50 @@
+person_id,name,aliases,company_id,role,email,phone,prefers,notes
+P0001,Maeve Tierney,,C0001,Owner,maeve@example.com,,"phone, after 11:00 and never during service",Straight. If she buys she buys six.
+P0002,Yann Kerbrat,,C0002,Owner,yann.kerbrat@example.com,,"email, in French","Slow to decide. Answers in two or three days, always answers."
+P0003,Marie Le Goff,Marie Penfoul,C0003,Buying manager,marie.legoff@example.com,,"phone, mornings, in French",One of two Maries in Brittany. This one is the coop.
+P0004,Marie Daniel,Marie Ster,C0004,Owner,marie.daniel@example.com,,"whatsapp, in French",One of two Maries in Brittany. This one has the auberge.
+P0005,Uxia Rande,Uxía Rande,C0005,Owner,uxia@example.com,,"whatsapp, or a call after 17:00",Our first customer. Says little when she is annoyed.
+P0006,Brais Soutelo,,C0006,Owner,brais@example.com,,phone,Talks to everybody in town.
+P0007,Donal Feerick,,C0007,Manager,donal@example.com,,whatsapp,Happy to be quoted. Ask before using a photo.
+P0008,Duarte Vilhena,,C0008,Owner,duarte@example.com,,"email, in English",Has sent us two names.
+P0009,Anxo Loureda,,C0009,Owner,anxo@example.com,,phone,Asked not to be called before the autumn.
+P0010,Sabela Counago,Sabela Couñago,C0010,Owner,sabela@example.com,,whatsapp,Two streets from Brais Soutelo.
+P0011,Gwenn Rozec,,C0011,Restaurant manager,gwenn@example.com,,"email, in French",Keeps her own notebook of deliveries since 2019.
+P0012,Cathal Mulkerrin,,C0012,Owner,cathal@example.com,,"phone, evenings",Cooks alone in winter.
+P0013,Filipa Ruivo,,C0013,Owner,filipa@example.com,,"email, in English",Wants to see it at the grill fair before anything else.
+P0014,Siobhan Gallen,,C0014,Owner,siobhan@example.com,,whatsapp,At the market most mornings.
+P0015,Xoel Marbal,,C0015,Quality manager,xoel@example.com,,email,"Decides nothing alone, reports to purchasing."
+P0016,Carme Vidueira,,C0016,President,carme@example.com,,"phone, in Galician",
+P0017,Herve Kergoz,Hervé Kergoz,C0017,Former owner,herve@example.com,,,Retired in January 2027.
+P0018,Iago Trabazo,,C0018,Operations director,iago@example.com,,email,
+P0019,Niamh Hession,,C0019,Manager,niamh@example.com,,whatsapp,Knows exactly when each van gets there.
+P0020,Loic Lanvern,Loïc Lanvern,C0020,Owner,loic@example.com,,"unknown, ask Ronan Penhoat",
+P0021,Pedro Outeiral,,C0021,Owner,pedro@example.com,,email,
+P0022,Antia Fontaina,Antía Fontaíña,C0022,Owner,antia@example.com,,"phone, after 16:00",
+P0023,Eoin Glasheen,,C0023,Owner,eoin@example.com,,phone,
+P0024,Solenn Vern,,C0024,Owner,solenn@example.com,,"email, in French",
+P0025,Rosalia Meilan,Rosalía Meilán,C0025,Inspection coordinator,rosalia@example.com,,"phone, not on Mondays",Explained how a rib is checked while it ages. Patient.
+P0026,Aoife Brannock,,C0026,Information officer,aoife@example.com,,email,
+P0027,Ramiro Carballal,,C0027,Owner,ramiro@example.com,,phone,
+P0028,Alda Valmedo,,C0028,Sales,alda@example.com,,"email, in English",
+P0029,Ronan Penhoat,,C0029,Owner and driver,ronan@example.com,,"whatsapp, in French",
+P0030,Orla Devane,,C0030,Owner and driver,orla@example.com,,whatsapp,"Introduce her by name, restaurants trust her."
+P0031,Paula Seijas,,C0031,Lab technician,paula@example.com,,email,
+P0032,Ricardo Xisto,,C0032,Head of fresh food,ricardo@example.com,,email,
+P0033,Elodie Kerbrat,Élodie Kerbrat,C0002,Accounts,elodie.kerbrat@example.com,,"email, in French",Pays the invoices. Yann decides.
+P0034,Tanguy Bihannic,,C0003,"Member, offered his kitchen for the tasting",tanguy@example.com,,"phone, in French",
+P0035,Noa Rande,,C0005,Head of the grill,noa@example.com,,whatsapp,Reads the message at 18:00 and writes the board for the next day.
+P0036,Helena Vilhena,,C0008,Accounts,helena@example.com,,"email, in English",
+P0037,Fergal Moyne,,C0007,Kitchen porter,fergal@example.com,,phone,Found the lost box by the beach road.
+P0038,Malo Prigent,,C0011,Grill cook,malo@example.com,,,
+P0039,Berta Casal,,C0016,Secretary,berta@example.com,,email,Sends the minutes. Faster than Carme for papers.
+P0040,Leonor Baião,,C0013,Partner,leonor@example.com,,email,
+P0041,Diego Rial,,C0015,Purchasing manager,diego@example.com,,"unknown, ask Xoel",The one who decides at Marbal (inferred).
+P0042,Grainne Doody,Gráinne Doody,C0014,Office,grainne@example.com,,"phone, mornings",In the office when Siobhan is at the market.
+P0043,Nuala Keaveney,,C0033,Owner,nuala.keaveney@example.com,,"email, in English",
+P0044,Martin Gilvarry,,C0034,Owner,martin.gilvarry@example.com,,,Said no. Do not write.
+P0045,Breixo Verdía,Breixo Verdia,C0035,Former president,breixo.verdia@example.com,,"email, in Galician",
+P0046,Erwan Quillien,,C0036,Owner (inferred),erwan.quillien@example.com,,"email, in French",
+P0047,Peadar Lydon,,C0037,Owner,peadar.lydon@example.com,,"email, in English",
+P0048,Suso Loureiro,,C0038,Owner,suso.loureiro@example.com,,,Said no. Do not write.
+P0049,Iria Castro,,C0015,Buyer,,,LinkedIn,"Has known Manolo since before Carnicerías Manolo. Asked him to lunch in November and he had not answered (network, 2027-03-16)"

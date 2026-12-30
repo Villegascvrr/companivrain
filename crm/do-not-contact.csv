@@ -1,0 +1,9 @@
+address,date,reason,source,until
+caboxisto.example,2026-11-09,Ready meals for supermarkets. We said no to them and they need nothing else from us,I0024,
+aine.kilcoyne@example.com,2026-11-24,The address does not exist,"campaigns/2026-11-16-first-winter, Q0017",
+martin.gilvarry@example.com,2026-11-26,"Said no. ""Please do not write again""",I0144,
+yves.morvan@example.com,2026-11-27,The address does not work,"campaigns/2026-11-16-first-winter, Q0035",
+herve@example.com,2027-01-08,Retired and sold the restaurant,I0066,
+anxo@example.com,2027-02-12,"Asked not to be called before the autumn. Manolo writes in October, nobody else does",I0095,2027-10-01
+thierry.lucas@example.com,2027-03-09,The address does not exist,"campaigns/2027-03-08-spring-menus, Q0053",
+suso.loureiro@example.com,2027-03-11,Said no. Only at the price of his neighbour,I0148,

@@ -1,0 +1,10 @@
+{
+  "brain": {
+    "SessionStart": [{ "type": "command", "command": "python3 ../.claude/hooks/elsewhere.py antigravity", "timeout": 30 }],
+    "PreInvocation": [{ "type": "command", "command": "python3 ../.claude/hooks/elsewhere.py antigravity", "timeout": 20 }],
+    "PreToolUse": [{ "matcher": "*", "hooks": [{ "type": "command", "command": "python3 ../.claude/hooks/elsewhere.py antigravity", "timeout": 20 }] },
+                   { "matcher": "call_mcp_tool|mcp_.*", "hooks": [{ "type": "command", "command": "python3 ../.claude/hooks/elsewhere.py antigravity connected || echo '{\"decision\":\"deny\",\"reason\":\"The check of the tools that send could not run, so no connected tool goes on.\"}'", "timeout": 20 }] }],
+    "PostToolUse": [{ "matcher": "call_mcp_tool|mcp_.*", "hooks": [{ "type": "command", "command": "python3 ../.claude/hooks/elsewhere.py antigravity", "timeout": 20 }] }],
+    "Stop": [{ "type": "command", "command": "python3 ../.claude/hooks/elsewhere.py antigravity", "timeout": 25 }]
+  }
+}

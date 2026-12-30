@@ -1,0 +1,271 @@
+/* What the sales screens need and no other one has. */
+.tl.both .tl-dot { border-color: var(--ok); background: var(--ok); }
+.fun-lost { padding: 3px 0; }
+/* A cell of these tables is one line, and what does not fit ends in dots. */
+.crm-page td .cell-long, .crm-page td .next-step-what { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crm-page td .cell-long, .crm-page td .next-step { max-width: 276px; }
+.crm-page td .next-step-what { min-width: 0; }
+.crm-contacts td .cell-long { max-width: min(46vw, 640px); }
+@media (max-width: 1200px) { .crm-contacts td .cell-long { max-width: 360px; } }
+.kcard > .muted.small { margin-top: 6px; }
+.funnel-view > p { margin: 0; }
+.queue-card.empty-bar .actions { justify-content: center; }
+.queue-card.empty-bar .actions { justify-content: center; }
+/* In an empty table there is nothing to search or filter, only the way to add the first row. */
+.crm-none .csv-bar > :not(.primary), .crm-none .filters, .crm-none .table-wrap, .crm-none .cards { display: none; }
+
+/* The board: one line of counts that are filters, the open stages in columns wide enough to read a card, and the ends folded. What does not fit is to the right, inside the board. */
+main:has(> .pipe-page) { display: flex; flex-direction: column; }
+.page.pipe-page { flex: 1; width: 100%; min-height: 0; display: flex; flex-direction: column; padding-bottom: var(--s-4); }
+.pipe-page > .ph, .deal-bar { flex: none; }
+/* When the counts do not fit next to the tabs they go under them. Cut, the ones that are late were out of sight. */
+.deal-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-3); }
+.deal-bar .seg { flex: none; }
+.deal-bar .deal-stats { flex: 1 1 auto; min-width: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.deal-bar .deal-stats .stat { flex: none; border: 0; background: none; padding: 0 4px; min-height: 28px; align-items: center; gap: 4px; border-radius: var(--r-2); white-space: nowrap; font-size: var(--fs-sm); }
+.deal-bar .deal-stats button.stat:hover { background: var(--hover); }
+.deal-bar .deal-stats button.stat.on { background: var(--accent); color: var(--brand); }
+select.pick { height: 30px; max-width: 160px; padding: 0 var(--s-2); border: 1px solid var(--line); border-radius: var(--r-2); background: var(--bg); color: var(--ink-soft); font-size: var(--fs-sm); }
+select.pick.on { border-color: var(--accent-line); background: var(--accent); color: var(--brand); }
+@media (max-width: 1340px) { .deal-bar > .pick { margin-left: auto; } .deal-bar > .deal-stats { order: 1; flex-basis: 100%; } }
+.board-wrap { position: relative; flex: 1; min-height: 0; display: flex; }
+.board-next { display: none; position: absolute; right: 0; top: 50%; width: 32px; min-height: 32px; margin-top: -16px; padding: 0; justify-content: center; border-radius: 50%; box-shadow: var(--sh-2); z-index: 3; }
+.deal-board[data-more="1"] + .board-next { display: inline-flex; }
+.kcard .k-foot > .advance { margin-left: auto; }
+.deal-bar .deal-stats .stat svg { align-self: center; }
+.board.deal-board { flex: 1; min-width: 0; gap: var(--s-2); height: auto; }
+.pipe-page > .board-wrap { min-height: 360px; }
+.deal-board.low { height: auto; max-height: calc(100vh - 260px); min-height: 0; align-items: stretch; margin-bottom: var(--s-5); }
+.deal-board .column { flex: 1 0 200px; max-width: 340px; }
+/* In a column there is room for the day and for "waiting". A deal that says nothing is our move, which is nearly all of them. */
+.deal-board .kcard.deal { padding: 10px; }
+.deal-board .k-move.us .k-who { display: none; }
+.pipe-switch { max-width: 100%; width: fit-content; }
+.pipe-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); margin: 0 0 var(--s-2); }
+.pipe-name h2 { margin: 0; font-size: var(--fs-base); font-weight: var(--fw-b); }
+/* What a stage means, in two lines so that the cards of every column begin at the same height. A click opens what it takes, in all of them. */
+.deal-board .col-hint > .col-line { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.deal-board .col-hint { display: block; flex: none; min-height: 2.8em; line-height: 1.4; overflow: visible; }
+.col-about { display: flex; align-items: flex-start; gap: 4px; width: 100%; min-height: 0; height: auto; padding: 0; border: 0; border-radius: var(--r-2); background: none; box-shadow: none; color: inherit; font: inherit; font-size: var(--fs-xs); text-align: left; white-space: normal; }
+.col-about:hover { color: var(--ink); background: none; }
+.col-about > span { flex: 1; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.col-about[aria-expanded="true"] > span { -webkit-line-clamp: unset; }
+.col-about > svg { flex: none; margin-top: 2px; }
+.stage-takes { display: flex; flex-direction: column; gap: 2px; line-height: 1.4; }
+.col-hint .stage-takes { margin-top: var(--s-1); padding-top: var(--s-1); border-top: 1px solid var(--line-soft); color: var(--ink-soft); }
+/* What is over, won or lost, is a small box at the end, and a click opens its column. */
+.ends { flex: 0 0 96px; display: flex; flex-direction: column; gap: var(--s-2); }
+.end { width: 100%; min-height: 36px; padding: 0 var(--s-3); justify-content: space-between; border: 0; box-shadow: none; background: var(--n-50); border-radius: var(--r-3); color: var(--ink-soft); font-size: var(--fs-sm); }
+.end:hover { background: var(--n-100); }
+.end.drop { box-shadow: inset 0 0 0 1px var(--primary); background: var(--accent); }
+.deal-board .column.won-col, .deal-board .column.lost-col { flex: 0 0 240px; opacity: 1; }
+.deal-board .column > .link.small { align-self: flex-start; padding: 0 var(--s-1); }
+.col-head .col-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.col-head .col-edit { color: var(--faint); align-self: center; display: inline-flex; padding: 4px; margin: -4px; border-radius: var(--r-2); }
+.col-head .count + .col-edit { margin-left: auto; }
+.col-head .col-edit:hover, .col-head .col-edit:focus-visible { color: var(--ink); background: var(--n-100); }
+@media (hover: hover) and (min-width: 821px) {
+  .deal-board .col-head .col-edit { opacity: 0; position: absolute; right: 2px; bottom: 4px; margin: 0; background: var(--n-100); }
+  .deal-board .column.won-col .col-edit, .deal-board .column.lost-col .col-edit { bottom: -22px; }
+  .deal-board .column:hover .col-edit, .deal-board .col-head .col-edit:focus-visible { opacity: 1; }
+}
+/* The edge fades while there is more to the right. */
+.deal-board[data-more="1"], .deal-table[data-more="1"] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
+
+/* A card */
+.kcard button.k-name { display: block; min-height: 0; height: auto; padding: 0; border: 0; background: none; box-shadow: none; color: inherit; text-align: left; font-family: inherit; }
+.kcard button.k-name:focus-visible { outline: none; }
+.kcard:has(button.k-name:focus-visible) { outline: 2px solid var(--primary); outline-offset: 1px; }
+.k-deal { display: flex; gap: var(--s-2); align-items: baseline; font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; margin-top: -4px; }
+.k-deal .k-days { margin-left: auto; }
+.k-deal .k-days + .k-value { margin-left: 0; }
+.k-deal > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+.kcard .k-foot > .k-move { display: flex; flex: 1; gap: 4px; }
+.k-move .rel-date { flex: none; }
+.k-who { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.k-who::before { content: "· "; }
+.kcard .k-next { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* What does not fit on the board while a card is dragged */
+.drop-strip { position: fixed; left: 50%; transform: translateX(-50%); bottom: var(--s-4); z-index: 40; display: flex; gap: var(--s-2); max-width: calc(100vw - 32px); padding: var(--s-2); border: 1px solid var(--line); border-radius: var(--r-4); background: var(--bg); box-shadow: var(--sh-3); }
+.drop-end { min-width: 110px; padding: var(--s-4) var(--s-4); border: 1px dashed var(--n-300); border-radius: var(--r-3); text-align: center; font-size: var(--fs-sm); font-weight: var(--fw-m); color: var(--ink-soft); }
+.drop-end.won { color: var(--ok); }
+.drop-end.drop { border-color: var(--primary); background: var(--accent); }
+
+/* The list */
+.deal-table tbody tr { cursor: pointer; }
+.deal-table button.k-name { display: block; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; color: inherit; font: inherit; font-weight: var(--fw-m); text-align: left; white-space: nowrap; }
+.deal-table .td-name { max-width: 240px; }
+.deal-table .td-name .k-deal, .deal-table .td-name .k-name { display: block; margin: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.deal-table table.grid tbody td { padding-top: 6px; padding-bottom: 6px; }
+.deal-table th:first-child, .deal-table .td-name { position: sticky; left: 0; background: var(--bg); z-index: 1; }
+.deal-table thead th:first-child { z-index: 3; background: var(--n-50); }
+.deal-table tr:hover .td-name { background: var(--n-50); }
+.deal-table .td-step { min-width: 240px; }
+.deal-table .td-step > div { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
+.deal-table td.late { color: var(--red); }
+@media (max-width: 1100px) { .deal-table .td-extra { display: none; } .deal-table .td-step { min-width: 150px; } .deal-table .td-name { max-width: 140px; } .deal-table table.grid :is(th, td) { padding-left: var(--s-2); padding-right: var(--s-2); } .deal-table .owner-n { display: none; } }
+
+/* The form of a deal */
+.deal-editor .field .late { color: var(--red); }
+.deal-id { font-weight: var(--fw-n); font-size: var(--fs-sm); }
+.deal-needs { display: flex; flex-direction: column; gap: 2px; margin: var(--s-1) 0 var(--s-3); padding: var(--s-2) var(--s-3); border-radius: var(--r-3); background: var(--n-50); line-height: 1.45; }
+.deal-recent { display: flex; flex-direction: column; gap: var(--s-1); border-top: 1px solid var(--line-soft); padding-top: var(--s-3); margin-top: var(--s-3); }
+.deal-own { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin: var(--s-2) 0; }
+
+@media (max-width: 820px) {
+  main:has(> .pipe-page) { display: block; }
+  .page.pipe-page { display: block; }
+  .pipe-tabs { display: flex; margin-bottom: 2px; }
+  .pipe-tabs button { flex: 1 1 auto; justify-content: center; padding: 0 var(--s-2); }
+  .deal-filters.open { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-2); margin: var(--s-2) 0; }
+  .deal-filters.open .deal-stats { display: flex; flex-wrap: wrap; margin: 0; }
+  .deal-filters.open select.pick { max-width: none; width: 100%; }
+  .stage-bar { position: sticky; top: 0; z-index: 3; display: flex; gap: var(--s-2); overflow-x: auto; margin: 0 calc(-1 * var(--s-4)) var(--s-2); padding: var(--s-2) var(--s-4); background: var(--bg); border-bottom: 1px solid var(--line-soft); }
+  .pipe-switch { width: 100%; }
+  .drawer.deal-editor :is(input:not([type="checkbox"]), select, textarea) { min-height: 40px; font-size: 16px; }
+  .drawer.deal-editor button { min-height: 40px; }
+  .seg.small-seg.pipe-switch button { min-height: 40px; padding: 0 var(--s-3); }
+  .deal-list .pipe-name { margin: var(--s-4) 0 0; }
+  .deal-list .col-hint { font-size: var(--fs-sm); color: var(--muted); display: block; padding: 0; margin: 0; -webkit-line-clamp: unset; }
+  .deal-list .col-about { min-height: 40px; align-items: center; font-size: var(--fs-sm); }
+  .stage-bar button { flex: none; min-height: 40px; border-radius: var(--r-pill); }
+  .deal-list .deal-group { scroll-margin-top: 60px; }
+  .deal-list .deal-group .col-head { position: static; }
+  .col-head .col-edit { padding: 14px; margin: -14px -7px -14px auto; }
+  .col-head .col-value + .col-edit { margin-left: 0; }
+  .kcard .advance { width: 40px; min-height: 40px; }
+  .deal-list .kcard .k-actions { display: none; }
+  .drop-strip { display: none; }
+}
+/* What is late with somebody, and who has bought. */
+.rel-late { color: var(--red); font-weight: var(--fw-m); }
+.tag.rel.rel-customer { background: var(--accent); color: var(--brand); }
+/* The head of a company, in two rows: who they are, and what comes next. */
+.p-acts, .tl-foot, .side-acts, .deal-hero-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s-3); }
+.p-acts { margin-top: 2px; }
+.side-acts { margin-top: var(--s-2); }
+.deal-hero-name { flex: 1; min-width: 220px; }
+.deal-hero-next { align-items: center; }
+.deal-hero-step { flex: 1; min-width: 180px; }
+.deal-hero-foot { margin-top: var(--s-2); }
+.lose-deal { display: flex; flex-direction: column; gap: var(--s-3); margin-top: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--line-soft); }
+.lose-deal .field { margin: 0; }
+.deals-line { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: baseline; margin: 0 0 var(--s-3); }
+.deals-closed { border: 1px solid var(--line); border-radius: var(--r-4); padding: var(--s-2) var(--s-4); margin: 0 0 var(--s-4); }
+.deal-closed { display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-2) 0; font-size: var(--fs-sm); }
+.deal-closed + .deal-closed { border-top: 1px solid var(--line-soft); }
+.deal-closed-t { flex: 1; min-width: 0; }
+/* The forms at the side. */
+.field-warn { color: var(--amber); }
+.row-form-day { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.row-form-day input[type="date"] { width: auto; }
+.drawer-foot-left { margin-right: auto; }
+.link.danger { color: var(--red); }
+.merge-pick { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+.merge-pick button { height: auto; min-height: 32px; white-space: normal; text-align: left; justify-content: flex-start; padding: 6px 10px; }
+.merge-pick button.on { border-color: var(--primary); background: var(--accent); }
+.agreed { display: flex; gap: var(--s-2); align-items: flex-start; padding: var(--s-2) 0; border-top: 1px solid var(--line-soft); }
+.agreed.off .agreed-body { opacity: 0.6; }
+.agreed > input { margin-top: 9px; }
+.agreed-body { flex: 1; min-width: 0; }
+.agreed-body > input { width: 100%; }
+.agreed-who { display: flex; flex-wrap: wrap; gap: 2px var(--s-3); align-items: center; margin-top: 4px; }
+.wm-theirs { margin-bottom: var(--s-3); }
+.wm-last { margin: var(--s-3) 0; display: grid; gap: 4px; }
+.remind { flex-wrap: wrap; align-items: center; margin-top: var(--s-2); }
+.shortcuts { width: 860px; }
+.shortcuts-cols { columns: 2; column-gap: var(--s-6); }
+.shortcuts-part { break-inside: avoid; }
+/* Tables: the first column stays in sight, and on a narrow screen the least useful ones go. */
+.crm-page table.grid :is(th, td).td-name, .crm-page table.grid tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); }
+.crm-page table.grid.with-sel tr > :nth-child(2) { position: sticky; left: 34px; z-index: 1; background: var(--bg); }
+.crm-page table.grid tr > .td-sel { width: 34px; min-width: 34px; max-width: 34px; }
+.crm-page table.grid thead tr > * { z-index: 2; }
+.crm-page table.grid tbody tr:hover > * { background: var(--n-50); }
+.crm-page table.grid tbody tr:is(.sel, .peek-on, .focus) > * { background: var(--accent); }
+@media (max-width: 1200px) { .crm-page table.grid .td-least { display: none; } }
+@media (max-width: 820px) {
+  .shortcuts-cols { columns: 1; }
+  .merge-pick { grid-template-columns: 1fr; }
+  .deal-hero-top .actions { flex-wrap: wrap; }
+}
+/* The buttons of a form are always in sight, and nothing shows below them. */
+.drawer:has(.drawer-foot) { padding-bottom: 0; }
+.drawer .drawer-foot { position: sticky; bottom: 0; background: var(--bg); padding-bottom: var(--s-3); z-index: 2; }
+.move-head { display: flex; gap: var(--s-2); align-items: center; flex-wrap: wrap; margin-bottom: var(--s-3); }
+.move-head > .muted { flex: 1; min-width: 240px; }
+.move-group { margin-bottom: var(--s-5); }
+.move-group h3 { font-size: var(--fs-sm); margin: 0 0 var(--s-2); }
+.move-group h3 .small { font-weight: 400; margin-left: var(--s-2); }
+.move-scroll { overflow-x: auto; }
+.move-table { width: 100%; table-layout: fixed; min-width: 640px; }
+.move-table th:nth-child(1) { width: 30%; }
+.move-table th:nth-child(3), .move-table th:nth-child(4) { width: 112px; }
+.move-table th:nth-child(5) { width: 104px; }
+.move-table td { white-space: normal; vertical-align: top; }
+.move-name a { font-weight: 600; margin-right: 6px; }
+.move-when { white-space: nowrap; }
+.move-when .late { color: var(--red); font-weight: var(--fw-m); }
+.move-when .today { color: var(--amber); font-weight: var(--fw-m); }
+@media (max-width: 820px) {
+  table.grid.move-table { min-width: 0; display: block; border: 0; }
+  .move-table thead { display: none; }
+  .move-table tbody { display: block; }
+  .move-table tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--s-3); border-bottom: 1px solid var(--line-soft); padding: var(--s-2) 0; }
+  table.grid.move-table tbody td { display: block; border: 0; padding: 0; height: auto; max-width: 100%; font-size: var(--fs-sm); }
+  table.grid.move-table tbody td:is(.move-name, .move-why) { flex: 1 1 100%; white-space: normal; }
+  .move-table .move-when + .move-when::before { content: "last contact "; }
+}
+/* A question with more than two answers. */
+.dlg-foot { flex-wrap: wrap; }
+.dlg-foot button { white-space: nowrap; }
+[role="dialog"]:focus { outline: none; }
+@media (max-width: 1200px) {
+  table.grid.move-table td:is(.move-name, .move-why) { white-space: normal; }
+  .move-name a { display: inline-block; }
+}
+@media (max-width: 820px) {
+  /* The circle and the text on the same line, and the day under the text. */
+  .record .next-row { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .record .next-row > .next-right { grid-column: 2; padding-left: 0; }
+}
+.ms-actions { display: flex; flex-wrap: wrap; }
+.ms-actions :is(button, .btn) { white-space: nowrap; }
+@media (max-width: 1200px) { .crm-people td .cell-long { max-width: 170px; } .crm-people table.grid td { max-width: 190px; } }
+
+/* The head of a company: its name, one line of what it is, and two buttons. */
+.ph-record { padding-bottom: var(--s-4); }
+.ph-record .ph-ctx { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--s-4); max-width: none; margin-top: var(--s-1); }
+.rec-tags { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.tl-foot { transition: opacity 0.12s; }
+.tl-body { position: relative; }
+@media (hover: hover) { .tl .tl-foot { position: absolute; top: 0; right: 0; opacity: 0; } .tl:hover .tl-foot, .tl-foot:focus-within { opacity: 1; } }
+.deal-hero-foot .comment-btn { opacity: 1; }
+@media (max-width: 820px) {
+  .ph-record .ph-actions { flex: 1 1 100%; justify-content: stretch; order: 4; margin-top: var(--s-1); }
+  .ph-record .ph-actions .primary { flex: 1; justify-content: center; order: -1; }
+  .ph-record .ph-actions .page-more { order: 2; flex: none; }
+  .deal-hero { padding: var(--s-4); }
+  .deal-hero-top .actions { width: 100%; }
+  .deal-hero-top .actions > button:first-child:not(.page-more, :only-child) { flex: 1; justify-content: center; }
+  /* The people come before what happened, which is long. */
+  .rec-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .rec-main, .rec-side { display: contents; }
+  .rec-main > .tabs { order: 2; margin-top: var(--s-4); }
+  .rec-main > .tabs ~ * { order: 2; }
+  .rec-side > * { order: 3; margin-top: var(--s-3); }
+  .rec-side > .side-people { order: 1; margin-top: 0; }
+}
+.crm-page .tabs, .market-page .tabs { overflow-x: auto; }
+.crm-page .tabs button, .market-page .tabs button { flex: none; }
+.rel-4:not(.rel-customer) { background: var(--accent); color: var(--brand); }
+
+/* Between a phone and a wide screen: the counts go below the controls, and the way of a deal only names the stage where it is. */
+@media (min-width: 821px) and (max-width: 1240px) {
+  .deal-bar { flex-wrap: wrap; }
+  .deal-bar .deal-stats { order: 5; flex: 1 0 100%; margin-left: calc(-1 * var(--s-2)); }
+  .rec-main .stepper li:not(.now) :is(.lbl, .step-date) { display: none; }
+  .rec-main .stepper li.now .lbl { white-space: nowrap; }
+}

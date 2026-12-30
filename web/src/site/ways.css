@@ -1,0 +1,25 @@
+/* One sentence, seven lines and the next day. On the left who speaks, on the right what is written. */
+.wy { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 56px; }
+.wy-who { grid-column: 1; } .wy-who b, .wy-answer b { font-weight: 500; font-size: 15.5px; color: var(--mid); }
+.wy blockquote { margin: 8px 0 0; font-size: clamp(30px, 3.5vw, 56px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 400; text-wrap: pretty; }
+.wy-lines { grid-column: 2; grid-row: 1 / span 2; list-style: none; margin: 0; padding: 0; }
+.wy-lines li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 2px 28px; padding: 13px 0; border-top: 1px solid var(--line); line-height: 1.4; }
+.wy-lines li:last-child { border-bottom: 1px solid var(--line); }
+.wy-lines span { color: var(--muted); font-size: 15.5px; } .site .wy-lines p { margin: 0; }
+/* a pen goes down the page: it crosses out, and then it writes */
+.wy del { color: var(--muted); text-decoration: line-through; text-decoration-color: transparent; text-decoration-thickness: 2px; transition: text-decoration-color 0.25s calc(0.5s + var(--i) * 0.28s); white-space: nowrap; }
+.wy ins { text-decoration: none; background: var(--mark-soft); padding: 0 5px; border-radius: 3px; white-space: nowrap; opacity: 0; transition: opacity 0.3s calc(0.68s + var(--i) * 0.28s); }
+.wy[data-on] del { text-decoration-color: var(--ink); } .wy[data-on] ins { opacity: 1; }
+.site .wy-sent { grid-column: 1; align-self: end; margin: 24px 0 0; padding-bottom: 14px; color: var(--ink-soft); max-width: 40ch; }
+.wy-next { margin-top: clamp(30px, 5svh, 56px); } .wy-next blockquote { font-size: clamp(22px, 2vw, 32px); line-height: 1.2; letter-spacing: -0.02em; }
+.wy-answer { grid-column: 2; margin-top: clamp(30px, 5svh, 56px); border-left: 2px solid var(--mid); padding: 2px 0 4px 24px; align-self: start; opacity: 0; transition: opacity 0.5s 2.9s; }
+.wy[data-on] .wy-answer { opacity: 1; }
+.site .wy-answer p { margin: 8px 0 0; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.35; letter-spacing: -0.015em; max-width: 34ch; }
+.wy-more { max-width: 74ch; line-height: 1.6; } .wy-more a { white-space: nowrap; }
+@media (max-width: 900px) {
+  .wy { display: block; } .wy-lines { margin-top: 24px; } .wy-sent { max-width: none; }
+  .wy-answer { padding-left: 18px; margin-top: 22px; }
+  .wy-more a { display: inline-flex; align-items: center; min-height: 40px; }
+}
+@media (max-width: 560px) { .wy-lines li { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .wy del { transition: none; text-decoration-color: var(--ink); } .wy ins, .wy-answer { transition: none; opacity: 1; } }

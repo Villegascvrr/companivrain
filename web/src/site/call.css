@@ -1,0 +1,35 @@
+/* A call in another language and what it leaves, on the dark band. */
+.site .s-call { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; margin-top: 34px; align-items: stretch; }
+.site .s-call-said, .site .s-call-left { border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; background: rgba(255, 255, 255, 0.04); padding: 22px 24px; min-width: 0; }
+.site .s-call-said { height: 0; min-height: 100%; overflow-y: auto; scrollbar-color: rgba(255, 255, 255, 0.25) transparent; }
+.site .s-call-said > div { padding: 10px 12px; margin: 0 -12px; border-radius: 10px; }
+.site .s-call-said > div.on { background: rgba(95, 183, 198, 0.16); }
+.site .s-call-said span { font-size: 13px; color: #9fd0d9; }
+.site .s-call-said .us span { color: #a9b4c0; }
+.site .s-call-said time { opacity: 0.7; margin-left: 6px; font-variant-numeric: tabular-nums; }
+.site .s-call-said p { margin: 3px 0 0; color: #fff; line-height: 1.5; }
+.site .s-call-said .s-call-en { color: #a9b4c0; font-size: 14.5px; }
+.site .s-call-left h3 { font-size: 14px; font-weight: 600; color: #9fd0d9; margin: 22px 0 8px; }
+.site .s-call-left h3:first-child { margin-top: 0; }
+.site .s-call-left ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+.site .s-call-left li, .site .s-call-left p { color: #e6ebf0; line-height: 1.5; margin: 0; }
+.site .s-call-left .s-call-move { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.site .s-call-move span, .site .s-call-move b { padding: 4px 12px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.2); font-weight: 500; }
+.site .s-call-move b { background: #2f8a9b; border-color: #2f8a9b; color: #fff; }
+.site .s-call-move i { font-style: normal; color: #a9b4c0; }
+.site .call-proof { font: inherit; font-size: 12.5px; font-variant-numeric: tabular-nums; min-height: 24px; padding: 1px 8px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.25); background: none; color: #c9d3dc; cursor: pointer; box-shadow: none; }
+.site .call-proof:hover, .site .call-proof[aria-pressed="true"] { background: rgba(95, 183, 198, 0.22); color: #fff; }
+.site .s-call-left .s-call-note { margin-top: 20px; font-size: 13.5px; color: #a9b4c0; }
+.site .s-round-t { margin: 44px 0 14px; font-size: 21px; font-weight: 500; color: #fff; }
+.site .s-round { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.site .s-round li { border-top: 1px solid rgba(255, 255, 255, 0.25); padding-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.site .s-round b { color: #9fd0d9; font-weight: 600; font-size: 15px; }
+.site .s-round p { margin: 0; color: #d5dce3; font-size: 15px; line-height: 1.5; flex: 1; }
+.site .s-round a { color: #fff; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.35); }
+@media (max-width: 1080px) { .site .s-round { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .site .s-round { grid-template-columns: 1fr; gap: 18px; } }
+@media (max-width: 900px) {
+  .site .s-call { grid-template-columns: 1fr; gap: 16px; }
+  .site .s-call-said { height: auto; min-height: 0; max-height: 420px; }
+  .site .s-call-said, .site .s-call-left { padding: 16px 18px; }
+}

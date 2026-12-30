@@ -1,0 +1,4 @@
+comment_id,date,by,where,quote,comment,status,answer,answered_by,answered_on
+N0001,2027-03-12,tom,notes/2027-03-10-stock-and-lead-times.md,Both take five weeks,It said four. I looked at the dates of the last two orders and it is five.,done,You are right. The note and the pricing say five weeks now.,agent,2027-03-13
+N0002,2027-03-15,bea,C0011,"Gwenn Rozec, restaurant manager","She signs the orders too, she told me when I rang about the van.",open,,,
+N0003,2027-03-15,manolo,playbooks/objections.md,What did Brais pay?,"Add that Suso asked the same on the 11th, and what I answered.",open,,,

@@ -1,0 +1,3 @@
+followup_id,due,owner,company_id,what,kind,status,source
+F0001,2027-01-15,ana,C0001,Send the quote,email,open,
+F0006,2027-03-01,ana,,Count the free hours of Leo and see which adviser was right,admin,open,notes/2027-01-20-board-technician.md

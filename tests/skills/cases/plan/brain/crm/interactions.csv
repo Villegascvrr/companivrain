@@ -1,0 +1,4 @@
+interaction_id,date,company_id,person_id,channel,direction,summary,by
+I0001,2026-12-01,C0001,,call,both,They said yes,ana
+I0002,2027-01-12,C0004,,call,both,Talked about the kitchen,ben
+I0003,2027-01-14,C0005,,email,in,They have the quote,ana

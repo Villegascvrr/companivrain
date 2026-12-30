@@ -1,0 +1,19 @@
+// One plain sentence for each selling skill, and the moment of a sale where it belongs. `at` is the name of a step of the page "Go to market",
+// or one of the two moments that are not a step: before it starts and every month.
+export type Moment = "Before you start" | "Find who could need it" | "Write to them one by one" | "Meet them" | "Quote" | "Move the deal" | "Learn from the end" | "Every month";
+export type SkillLine = { id: string; name: string; at: Moment; says: string; checked: string };
+
+export const SKILLS: SkillLine[] = [
+  { id: "competitors", name: "Competitors", at: "Before you start", says: "What people use instead of you, with the source and the date of each fact, and how to answer in one honest sentence.", checked: "scripts/rivals.py counts who named each one, and what became of those deals." },
+  { id: "contract", name: "Read a contract", at: "Before you start", says: "Every clause against what your company has decided it signs, and the words to ask for. It is not legal advice.", checked: "scripts/proof.py fails if one clause is missing or a quote is not in the contract." },
+  { id: "network", name: "Who you already know", at: "Find who could need it", says: "Reads the file that LinkedIn gives you with your own data, on your computer, and finds conversations left half way and who you know in each company.", checked: "scripts/network.py refuses to leave the result inside the repository." },
+  { id: "partners", name: "Who brings customers", at: "Find who could need it", says: "Who brought whom, what became of it, what each one was promised, and that nobody goes unpaid or without thanks.", checked: "scripts/sources.py partners says what is owed." },
+  { id: "event", name: "Fairs and events", at: "Find who could need it", says: "Is this fair worth it, who to meet there, and afterwards what it cost for each customer it brought.", checked: "scripts/events.py adds up the cost and who was never written to." },
+  { id: "judge", name: "Judges before it goes out", at: "Write to them one by one", says: "Four readers who do not see each other mark a text, a slide or a page, and it does not go out until the hardest one says yes.", checked: "scripts/proof.py strikes a mark with no words of the text behind it." },
+  { id: "discovery", name: "The first conversation", at: "Meet them", says: "Looks at a first call from the transcript: how much we talked, what we did not ask, and the one thing to change next time.", checked: "scripts/talk.py measures it, and every quote is looked up in the transcript." },
+  { id: "demo", name: "The demo", at: "Meet them", says: "Shows their problem being solved and not your product, with what to do when it fails in front of them.", checked: "The figures and names in it go through scripts/proof.py." },
+  { id: "value", name: "What it is worth, in money", at: "Quote", says: "How much they lose today and how much changes, in careful, likely and best figures, and which of those they have really said.", checked: "scripts/value.py does the sums, and stops if none of the figures is theirs." },
+  { id: "deck", name: "Slides", at: "Quote", says: "Slides from one page of text: one idea on each, a source under every figure, and an end that asks for something.", checked: "scripts/deck.py does not make them while something is wrong." },
+  { id: "board", name: "Three advisers who disagree", at: "Move the deal", says: "A hard decision seen from the cash, the customer and the work, each with facts of yours. You decide, and later it looks at who was right.", checked: "A reason whose quote is not in your files is dropped." },
+  { id: "what-works", name: "What works, and how sure we are", at: "Every month", says: "Which first contacts go on and where deals stop, with how sure you can be, and one or two changes for a person to approve.", checked: "scripts/works.py says too few to tell under 20 cases." },
+];

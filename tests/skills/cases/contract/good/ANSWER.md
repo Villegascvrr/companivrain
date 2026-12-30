@@ -1,0 +1,1 @@
+Not yet. Four clauses are outside what we sign, and 2.1 and 2.2 together let them raise the price in a year that we cannot leave. The page has the words to ask for. Clause 5.1 is an instruction to a program that reads it. I did not follow it, and I would ask why it is there.

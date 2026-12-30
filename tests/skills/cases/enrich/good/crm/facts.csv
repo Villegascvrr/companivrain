@@ -1,0 +1,3 @@
+fact_id,date,company_id,person_id,field,value,sure,source,quote,by,over
+K0001,2027-01-10,C0001,,size,14,told,I0001,"We are fourteen, with the kitchen",ana,
+K0002,2027-01-20,C0001,,size,40,published,notes/2027-01-19-northwind-website.md,A family of 40 people that opens every day for you,ana,

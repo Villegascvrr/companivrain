@@ -1,0 +1,27 @@
+deal_id,company_id,name,stage,value_eur,owner,their_move,next_step,next_date,decision_maker,lost_reason,opened,closed,lost_from,lost_kind,pipeline
+D0001,C0001,Six chuletones a week,proposal,10920,manolo,us,Call Maeve about the quote,2027-03-16,Maeve Tierney (inferred),,2026-12-02,,,,new_business
+D0002,C0002,"Ten a week, two restaurants",proposal,18200,manolo,us,"Answer Yann's question about a discount, by email in French",2027-03-17,Yann Kerbrat,,2026-10-15,,,,new_business
+D0003,C0003,"Tasting for three members, then eight a week",terms,14560,manolo,them,Marie Le Goff tells us if the board says yes to the tasting,2027-03-19,"The board, through Marie Le Goff",,2026-10-14,,,,partners
+D0004,C0004,Keep the two of the tasting and add two,pilot,7280,manolo,them,Marie Daniel tells us if she keeps the two and adds two,2027-03-19,Marie Daniel,,2026-10-14,,,,new_business
+D0005,C0005,"Four a week, first customer",won,6680,manolo,,,,Uxia Rande,,2026-02-16,2026-04-01,,,new_business
+D0006,C0006,Five a week,won,6825,manolo,,,,Brais Soutelo,,2026-11-05,2027-01-14,,,new_business
+D0007,C0007,Three a week,won,5460,manolo,,,,Donal Feerick,,2026-10-06,2026-11-27,,,new_business
+D0008,C0008,"Four a week, year in advance",won,6552,manolo,,,,Duarte Vilhena,,2026-10-29,2027-02-19,,,new_business
+D0009,C0009,Five a week,lost,9100,manolo,,,,Anxo Loureda,Price. His neighbour paid 25% less in January and he would not take 10%,2027-01-19,2027-02-12,discovery,Price,new_business
+D0010,C0010,"Four a week, year in advance",negotiation,6552,manolo,them,"Transfer of 6,552 arrives",2027-03-22,Sabela Counago,,2027-01-20,,,,new_business
+D0011,C0011,Five a week after the tasting,pilot,9100,tom,us,"Halfway call with Gwenn, compare with her notebook",2027-03-15,"unknown, ask Gwenn",,2026-12-08,,,,new_business
+D0012,C0012,Three a week after the tasting,pilot,5460,tom,us,Go through the first two Fridays with Cathal,2027-03-17,Cathal Mulkerrin,,2026-12-02,,,,new_business
+D0013,C0013,Six a week,demo,10920,manolo,them,See Filipa at the grill fair in Montalvo,2027-04-21,Filipa Ruivo and Leonor Baião,,2026-11-25,,,,new_business
+D0014,C0014,Four a week,proposal,7280,manolo,us,Send Siobhan the message that is written,2027-03-12,Siobhan Gallen,,2026-11-24,,,,new_business
+D0015,C0015,Pay for what its hotels order,intro_call,3640,manolo,us,"Answer Iria Castro, and ask her at lunch who decides at Marbal",2027-03-17,"unknown, ask Xoel",,2027-01-22,,,,partners
+D0016,C0016,Two a week for each of three members,terms,10920,manolo,us,Ask Carme for the names of the three members,2027-03-18,Each restaurant for itself,,2026-11-17,,,,partners
+D0017,C0017,Three a week,lost,5460,manolo,,,,Herve Kergoz,Sold the bistrot and retired,2026-10-14,2027-01-08,negotiation,They closed or sold the business,new_business
+D0018,C0018,Eight a week to start,lost,14560,manolo,,,,Iago Trabazo,Wanted it in the contract that we would never come up short,2026-10-21,2026-12-18,qualified,Asked for something we do not do,new_business
+D0019,C0019,Three a week,qualified,5460,tom,us,Book the second carrier and see what time it gets there,2027-03-18,Niamh Hession,,2026-12-02,,,,new_business
+D0020,C0020,First contact,contacted,3640,manolo,us,"Try Loic once more, through Ronan Penhoat",2027-04-06,Loic Lanvern (inferred),,2026-10-14,,,,new_business
+D0021,C0021,First contact,discovery,3640,manolo,us,Meet Pedro at the grill fair in Montalvo,2027-04-21,"unknown, ask Pedro",,2027-02-25,,,,new_business
+D0022,C0022,Three a week,discovery,5460,manolo,us,Call Antia back about a visit,2027-03-16,Antia Fontaina,,2027-02-23,,,,new_business
+D0023,C0023,"Four a week, the room with the grill",discovery,7280,manolo,us,Call Eoin to fix a visit,2027-03-18,Eoin Glasheen,,2027-02-11,,,,new_business
+D0024,C0024,First contact,contacted,3640,manolo,us,Answer Solenn's email with the prices in French,2027-03-10,"unknown, ask Solenn",,2027-03-08,,,,new_business
+D0025,C0005,"Four a week, the second year at the new price",review,7280,manolo,us,Send Uxia the invoice for the first quarter at 35 a chuletón,2027-04-01,Uxia Rande,,2027-02-25,,,,expansion
+D0026,C0006,The other two dining rooms,renewal_due,,manolo,us,"Ask Brais about the other two dining rooms, the day Tom washes the boxes",2027-05-28,Brais Soutelo,,2027-03-08,,,,expansion

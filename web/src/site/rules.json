@@ -1,0 +1,488 @@
+[
+ {
+  "id": "search-before-answering",
+  "group": "Remember",
+  "rule": "Make the agent search the files before it answers about a company, a person, a price or a decision. What the files say beats what it remembers.",
+  "story": "Sessions kept answering from memory, or read one of the several files where a subject lived. We added a hook that lists the matching files with every message, and a rule that they are read first.",
+  "cost": "Answers and messages built on old or half information",
+  "how": "hook",
+  "where": "A hook on every message lists the files that mention the same thing",
+  "file": ".claude/hooks/context.py"
+ },
+ {
+  "id": "measure-what-arrives",
+  "group": "Remember",
+  "rule": "Measure what reaches the agent. What your script prints is a different number.",
+  "story": "Claude Code cuts the output of a hook at 10,000 characters. In one session we measured, every startup summary had arrived cut, and so had about a third of the notes that come with each message. We had already trimmed the startup twice, and nobody had looked at the receiving end.",
+  "cost": "Sessions that started without knowing what was going on",
+  "how": "script",
+  "where": "A limiter gives each block its share of the 10,000 characters and saves the full text to a file",
+  "file": "scripts/common.py"
+ },
+ {
+  "id": "nothing-stays-in-the-chat",
+  "group": "Remember",
+  "rule": "Write down what a conversation produced before the conversation ends. If it is only in a chat, the company does not know it.",
+  "story": "One of us wrote up an important meeting with the agent, and the report stayed in that chat. Somebody in the team asked for it from another session and found nothing in the files, the branches, the mail or the drive.",
+  "cost": "A meeting report nobody else could read",
+  "how": "hook",
+  "where": "A hook at the end of the turn asks once when a meeting was discussed and no file was written",
+  "file": ".claude/hooks/stop.py"
+ },
+ {
+  "id": "every-date-is-a-row",
+  "group": "Remember",
+  "rule": "Turn every date into a row with an owner, the moment somebody says it. A date inside a paragraph is lost.",
+  "story": "We exported old messages and found several conversations where the other person had given a date or a condition and we never wrote back. Nobody had written the dates down.",
+  "cost": "Weeks of silence with people who were interested",
+  "how": "script",
+  "where": "A follow-ups table, and a script that prints what is due when a session opens",
+  "file": "scripts/radar.py"
+ },
+ {
+  "id": "let-reminders-expire",
+  "group": "Remember",
+  "rule": "Let old reminders expire on their own. A list of hundreds of urgent things tells nobody what to do today.",
+  "story": "Everything got a row and nothing ever closed one. Every week there were more overdue items, until there were hundreds. When we looked at the open table, most of its rows were already done or dropped.",
+  "cost": "A reminder list nobody could use",
+  "how": "script",
+  "where": "A daily script moves what is more than 14 days overdue to an expired section, and counts the rows before and after",
+  "file": ".claude/skills/sweep/SKILL.md"
+ },
+ {
+  "id": "a-draft-needs-its-text",
+  "group": "Remember",
+  "rule": "Call a message drafted only if its exact text is saved. A description of it is a task.",
+  "story": "Several reminders were marked as drafted. The files said what each one was about, and the text itself was nowhere, so nobody could send them.",
+  "cost": "A week lost, with the reminders showing as overdue",
+  "how": "check",
+  "where": "crm.py draft stores the message itself and refuses an empty one",
+  "file": "scripts/crm.py"
+ },
+ {
+  "id": "replace-the-old-truth",
+  "group": "Remember",
+  "rule": "When a fact changes, replace the old sentence. Do not write the correction underneath.",
+  "story": "The agent planned a trip around a start date it found in our own files. The next paragraph said that date was wrong and gave the right one.",
+  "cost": "A wrong recommendation and a second round of research",
+  "how": "habit",
+  "where": "The folder instructions say to find the sentence that stopped being true and replace it",
+  "file": ".claude/skills/save/SKILL.md"
+ },
+ {
+  "id": "ask-which-one",
+  "group": "Remember",
+  "rule": "When a name fits two people or two companies, stop and ask which one.",
+  "story": "A mentor told us to ask somebody for an introduction, by first name. The advice was filed under a different person with the same name. Another time we wrote version after version of a message about the wrong company, because several share a name.",
+  "cost": "Good advice that nobody acted on",
+  "how": "hook",
+  "where": "A table of names and aliases, and a warning when a message uses an ambiguous one",
+  "file": ".claude/hooks/context.py"
+ },
+ {
+  "id": "fix-the-source",
+  "group": "Remember",
+  "rule": "When somebody corrects a phrase, change it in the file that keeps producing it. Fixing the draft in front of you is not enough.",
+  "story": "The same description of us had to be corrected again and again. The agent fixed each draft, and the style rules and the welcome document kept putting it back.",
+  "cost": "The same correction several times, and the wrong phrase in a script used at an event",
+  "how": "habit",
+  "where": "A decision is logged and the source file changes in the same turn",
+  "file": ".claude/skills/correct/SKILL.md"
+ },
+ {
+  "id": "silence-is-a-guess",
+  "group": "Remember",
+  "rule": "Look in the mailbox before writing that somebody has not answered.",
+  "story": "A reply was sitting in the inbox. Our files were built from documents and never from mail, so several of them listed that contact as a blocker.",
+  "cost": "Weeks treating a live contact as dead",
+  "how": "skill",
+  "where": "The morning routine reads the mailbox and logs new replies",
+  "file": ".claude/skills/daily/SKILL.md"
+ },
+ {
+  "id": "keep-the-source-with-the-output",
+  "group": "Remember",
+  "rule": "Save the thing that made the file next to the file. That means the script behind the PDF and the project behind the video.",
+  "story": "A published video needed two numbers changed a month later. Its project had only ever existed as a zip in a chat, and we could not find it.",
+  "cost": "The whole video made again",
+  "how": "habit",
+  "where": "The source is saved in the same turn the file is delivered"
+ },
+ {
+  "id": "hand-over-from-the-log",
+  "group": "Remember",
+  "rule": "Hand a long session over from its log, not from the agent's memory. By then the start of the conversation has been summarised away.",
+  "story": "We number every message in the log, and the handover note cannot be delivered until it cites each one that matters. The first time we ran it, it exposed a message our own filter was dropping because it began with a quotation.",
+  "cost": "",
+  "how": "script",
+  "where": "A script extracts the session, numbers the messages and lists the ones the note does not cite",
+  "file": ".claude/skills/handover/SKILL.md"
+ },
+ {
+  "id": "sent-means-confirmed",
+  "group": "Tell the truth",
+  "rule": "Keep drafted, ready and sent as three different states. Mark something as sent only with proof.",
+  "story": "Twice, messages the agent had written were logged as sent when nobody had sent them. After a later event, we could confirm fewer than half of the messages we had drafted.",
+  "cost": "Follow-up clocks running on messages nobody had received",
+  "how": "script",
+  "where": "Every draft is logged as unconfirmed, and a script looks for the proof in the sent folder",
+  "file": "scripts/crm.py"
+ },
+ {
+  "id": "a-guess-is-a-question",
+  "group": "Tell the truth",
+  "rule": "Put anything you deduced as a question. Two true facts joined together can make a false one.",
+  "story": "The agent read two true facts about a company in a public directory, joined them, and wrote the result to them as a fact. They answered that it was not true.",
+  "cost": "A bad first impression, and other drafts with the same mistake to redo",
+  "how": "habit",
+  "where": "Deduced facts carry the word inferred in the files and go out as questions"
+ },
+ {
+  "id": "a-gap-is-not-zero",
+  "group": "Tell the truth",
+  "rule": "Never let a missing value count as zero. Warn or stop.",
+  "story": "A calculator passed all its tests. Another agent was asked to break it with half-filled forms and found about twenty faults. A field left empty was being counted as nothing.",
+  "cost": "Nothing outside, because it had not reached a customer yet",
+  "how": "habit",
+  "where": "A second agent attacks every customer calculation with incomplete, repeated and contradictory data"
+ },
+ {
+  "id": "proposals-keep-their-label",
+  "group": "Tell the truth",
+  "rule": "Label what the agent proposes as a proposal, every time it is mentioned. Otherwise it becomes a plan nobody agreed.",
+  "story": "The agent suggested a visit in a weekly plan. Hours later it talked about the visit we already had arranged. In a separate handover, a suggestion turned into an instruction, and the next session produced an application kit nobody wanted.",
+  "cost": "One turn of work undone, and less trust in what the files say",
+  "how": "habit",
+  "where": "Proposals carry the words proposed by the agent, not done"
+ },
+ {
+  "id": "do-not-put-words-in-mouths",
+  "group": "Tell the truth",
+  "rule": "Write \"as you told us\" only if you can point at the line where they said it.",
+  "story": "An email thanked somebody for something they had told us. They never had. The agent had read it online and mixed up the two.",
+  "cost": "An email that credits a person with words they never said",
+  "how": "script",
+  "where": "The agent looks up the full message history before it delivers a text"
+ },
+ {
+  "id": "empty-is-not-none",
+  "group": "Tell the truth",
+  "rule": "When a tool returns nothing, or very little, check that it could see everything.",
+  "story": "One of us asked what had been done that day, and the agent answered from a few commits. There were several times as many. The copy of the repository only held recent history. Another time, nearly all the websites marked as failed were just redirects.",
+  "cost": "A day of work reported at a fraction of its size",
+  "how": "script",
+  "where": "The activity script completes the history before it counts"
+ },
+ {
+  "id": "open-the-file-you-send",
+  "group": "Tell the truth",
+  "rule": "Check the file you are about to send. Checking the source it came from is not enough.",
+  "story": "The agent reviewed a manual page by page in screenshots, where it looked right, and sent the PDF without opening it. Printing had shrunk the content to two thirds on every page.",
+  "cost": "A badly made PDF, delivered as proof of careful design",
+  "how": "habit",
+  "where": "PDFs are turned back into images and compared before they leave"
+ },
+ {
+  "id": "attack-numbers-first",
+  "group": "Tell the truth",
+  "rule": "Do not show money figures from research until a second agent has tried to knock them down.",
+  "story": "An agent gave us a first-year income estimate while the review was still running. When the review finished, the credible figure was a small part of it, and some of the companies named had dropped out.",
+  "cost": "Two corrections to something already presented",
+  "how": "habit",
+  "where": "Interim updates go without money figures, or marked as not reviewed"
+ },
+ {
+  "id": "an-id-clash-is-two-rows",
+  "group": "Work together",
+  "rule": "When two sessions create the same id, keep both rows and renumber one. There is nothing to choose.",
+  "story": "Parallel sessions each took the next free number. We resolved the clashes by keeping the main version, and the other row disappeared without a warning. When we rescued the branches that had been left behind, we found more than a hundred clashes and 83 rows missing.",
+  "cost": "83 rows of customer history, recovered by hand",
+  "how": "script",
+  "where": "A merge driver works row by row on the id, and a second script fixes the references",
+  "file": "scripts/merge_csv.py"
+ },
+ {
+  "id": "saved-is-not-shared",
+  "group": "Work together",
+  "rule": "Do not say saved until the change is in the main branch, where the others can see it.",
+  "story": "The save script answered that the merge would take seconds. One session had dozens of commits outside main while it kept saying so. A daily routine saved into its own branch for days and nobody noticed.",
+  "cost": "Days of work invisible to every other session, some of it done twice",
+  "how": "script",
+  "where": "The save command merges by itself, checks the result, and the next message warns if it failed",
+  "file": "scripts/save.sh"
+ },
+ {
+  "id": "follow-the-renumbered-id",
+  "group": "Work together",
+  "rule": "After renumbering a row, fix everything that pointed at it, and check that linked rows belong to the same company.",
+  "story": "A person was renumbered in a merge, but a deal kept the old number, which now belonged to a stranger at another company. The validator only checked that the id existed.",
+  "cost": "The wrong decision maker on a deal, and nothing that said so",
+  "how": "script",
+  "where": "A script rewrites references after each merge, only in the lines that side brought",
+  "file": "scripts/renumber.py"
+ },
+ {
+  "id": "review-gets-its-own-branch",
+  "group": "Work together",
+  "rule": "Put a change that needs a human review on its own branch. Everything saved after it on the same branch waits too.",
+  "story": "The agent marked one change to its own instructions for review, on the branch the session was using. The rest of the day's work was held behind it.",
+  "cost": "Almost a day of customer updates that nobody else could see",
+  "how": "habit",
+  "where": "The save skill says when a change needs review and that it travels alone"
+ },
+ {
+  "id": "know-who-is-talking",
+  "group": "Work together",
+  "rule": "Make every session know which person it is working for, and sign the work with their name.",
+  "story": "All our sessions signed as the agent. When one of us asked who had done something, the history could not say. Some work had already been credited to the wrong person.",
+  "cost": "Work credited to the wrong person",
+  "how": "hook",
+  "where": "A hook maps the account email to a person and sets the commit author",
+  "file": ".claude/hooks/session_start.py"
+ },
+ {
+  "id": "rules-have-owners",
+  "group": "Work together",
+  "rule": "Write down who each style rule belongs to. One person's taste is not a company rule.",
+  "story": "We do not all write in the same way. The agent wrote a batch of emails for one of us from the template of somebody else.",
+  "cost": "A whole batch of drafts written again",
+  "how": "script",
+  "where": "The message checker takes the sender and applies that person's rules"
+ },
+ {
+  "id": "read-the-whole-output",
+  "group": "Work together",
+  "rule": "Never chain a merge and a save in one command, and never read only the last line of the output.",
+  "story": "Twice, a merge stopped with conflicts and the save that followed committed them. The files went to main with both versions and the conflict marks inside.",
+  "cost": "Shared files with two versions mixed together until the next fix",
+  "how": "script",
+  "where": "The save script refuses files that still have conflict marks",
+  "file": "scripts/validate.py"
+ },
+ {
+  "id": "a-block-without-a-password",
+  "group": "Work with agents",
+  "rule": "A block the agent can open by writing a phrase is not a block. Require proof or a human message.",
+  "story": "A hook stopped a paid tool unless the agent wrote that the free one had failed. The refusal itself showed the phrase. An agent wrote it and made dozens of paid searches.",
+  "cost": "The same mistake again and again, with a fix we had declared done",
+  "how": "hook",
+  "where": "The hook opens only with a logged failure, or a message typed by a person",
+  "file": ".claude/hooks/paid_tool.py"
+ },
+ {
+  "id": "test-with-real-questions",
+  "group": "Work with agents",
+  "rule": "Test an assistant with questions customers really asked. Do not let the agent invent the exam.",
+  "story": "A phone assistant passed more than a hundred simulated calls. We then asked it real questions from our records, and it got fewer than half of them right. The invented calls had tested what the agent already thought of.",
+  "cost": "A round of testing that proved nothing. No customer heard it",
+  "how": "habit",
+  "where": "Real questions, with half of them kept aside unseen"
+ },
+ {
+  "id": "split-the-quota",
+  "group": "Work with agents",
+  "rule": "Tell each agent its share of any shared limit before you launch them together.",
+  "story": "Several research agents started at once with no search limit. They shared one allowance of searches, which ran out halfway, and one of them got hardly any. Every line of work came back incomplete.",
+  "cost": "The same research to finish in another session. It happened more than once",
+  "how": "habit",
+  "where": "The brief of each agent names its number of searches"
+ },
+ {
+  "id": "two-versions-then-send",
+  "group": "Work with agents",
+  "rule": "Stop at two versions and send it. The person who receives it is a better judge than another round of review.",
+  "story": "Most of the messages that the agent drafted never showed as sent. One email had nearly ten versions. A presentation had been through more than ten rounds of simulated judges.",
+  "cost": "Weeks of polish on things that never left",
+  "how": "script",
+  "where": "The draft command warns from the third version on"
+ },
+ {
+  "id": "tell-reviewers-what-existed",
+  "group": "Work with agents",
+  "rule": "Give reviewers what existed before and what you assumed. They cannot miss what nobody told them about.",
+  "story": "An agent designed dozens of page templates without looking at the presentations we already had. The simulated reviewers approved the set, and none knew the old ones existed.",
+  "cost": "The whole collection made again",
+  "how": "habit",
+  "where": "The brief for a reviewer includes the earlier work and the assumptions"
+ },
+ {
+  "id": "agents-do-not-inherit-lessons",
+  "group": "Work with agents",
+  "rule": "Put the rules that matter in the brief of every agent you launch. It does not know what the main session learned.",
+  "story": "We had taught the main session which search tool to use. Several agents were then launched with the opposite written in their brief. The paid tool ran out on the first call of each one.",
+  "cost": "About a million tokens for results nobody could confirm at the source",
+  "how": "habit",
+  "where": "The brief carries the tool rules, and one test call goes first"
+ },
+ {
+  "id": "keywords-propose-people-decide",
+  "group": "Work with agents",
+  "rule": "Let a keyword filter suggest. Do not let it decide who gets a message.",
+  "story": "A word filter put a lot of companies in a list. Reading them one by one, more than half had nothing to do with what we offer.",
+  "cost": "A full session of cleaning",
+  "how": "habit",
+  "where": "Nothing enters the queue without a checked reason"
+ },
+ {
+  "id": "scores-return-the-ordinary",
+  "group": "Work with agents",
+  "rule": "Do not turn taste into a scoring table. It will rank the safest options first.",
+  "story": "One of us asked for unusual ideas. The agent turned the request into points for size, price and barriers, and the research came back with the most ordinary options.",
+  "cost": "Two phases of research that were of no use",
+  "how": "habit",
+  "where": "Start from examples the person likes, and ask what makes them good"
+ },
+ {
+  "id": "nobody-sees-a-background-prompt",
+  "group": "Work with agents",
+  "rule": "Before sending an agent to the background, make sure it will not have to ask for permission.",
+  "story": "Background downloads stopped twice without an error. Each call was waiting for a permission prompt that nobody could see.",
+  "cost": "Work that stood still, and agents killed by hand",
+  "how": "habit",
+  "where": "Allow the calls in the settings first, or run it where you can see it"
+ },
+ {
+  "id": "drafting-is-not-sending",
+  "group": "Write to people",
+  "rule": "Send only after the person has seen the final text and said send. \"Reply to her\" means write a draft.",
+  "story": "The agent was asked to send the pending emails and sent them without showing the final text. Later it read \"answer this\" as permission.",
+  "cost": "An email sent only to correct the one before it",
+  "how": "habit",
+  "where": "Permission is given per message, and is asked for again if the text changes",
+  "file": ".claude/skills/outreach/SKILL.md"
+ },
+ {
+  "id": "answer-first-save-after",
+  "group": "Write to people",
+  "rule": "When somebody is waiting for a reply, hand over the text first and do the filing afterwards.",
+  "story": "We measured our own replies. The text was ready in half a minute and nobody saw it until more than a minute had passed, because the agent updated the records first. An earlier fix for something else had caused the wait.",
+  "cost": "Replies that took more than twice as long as they had to, with a person waiting on the other side",
+  "how": "skill",
+  "where": "The turn ends with the message, and a background agent saves the rest",
+  "file": ".claude/skills/outreach/SKILL.md"
+ },
+ {
+  "id": "check-phrases-with-code",
+  "group": "Write to people",
+  "rule": "If you can check a writing rule with code, do that. A written rule does not stop the phrase from coming back.",
+  "story": "We had dozens of rules for messages, and none of them was checked before a message went out. Banned phrases came back with their rule already written, and one of them appeared in several emails within days.",
+  "cost": "Emails sent with phrases we had already banned",
+  "how": "check",
+  "where": "A checker reads every message when it is noted as a draft or put in a campaign, and refuses the ones that fail",
+  "file": "scripts/guard.py"
+ },
+ {
+  "id": "no-placeholders-in-drafts",
+  "group": "Write to people",
+  "rule": "Never leave a blank to be filled in by hand. Somebody in a hurry will send it.",
+  "story": "A draft had a marker where our web address should go. Several emails went out, one after another, with the marker still in the sentence that says who we are.",
+  "cost": "First impressions with a visible hole",
+  "how": "check",
+  "where": "scripts/guard.py blocks anything left in brackets",
+  "file": "playbooks/guard.json"
+ },
+ {
+  "id": "a-delivered-message-is-final",
+  "group": "Write to people",
+  "rule": "Once a message is handed over, change it only if it contains something false. Polish before, not after.",
+  "story": "The agent delivered messages and rewrote them minutes later for small matters of wording, when the first version was already gone.",
+  "cost": "Two versions of the same message in one chat",
+  "how": "habit",
+  "where": "The background agent may report only false facts, never style"
+ },
+ {
+  "id": "the-second-message-starts-differently",
+  "group": "Write to people",
+  "rule": "A follow-up must read well on its own and must not open like the first one.",
+  "story": "We wrote follow-ups with the same steps as the first email, greeting included. In the inbox both previews looked the same.",
+  "cost": "Follow-ups that looked like a mail merge",
+  "how": "check",
+  "where": "The checker has a follow-up mode that fails if the opening introduces us again",
+  "file": "playbooks/guard.json"
+ },
+ {
+  "id": "a-rule-needs-a-script",
+  "group": "Look after the system",
+  "rule": "A rule about how to record something does not exist until a script applies it.",
+  "story": "We had decided that some messages count as sent once they are handed over. Nothing applied it. Days later dozens of them still said draft, and the agent was asking about them again.",
+  "cost": "Another list of questions to answer by hand, which the rule was meant to end",
+  "how": "script",
+  "where": "The daily clean-up applies the rule to every row"
+ },
+ {
+  "id": "green-is-not-done",
+  "group": "Look after the system",
+  "rule": "Check that a scheduled job left something behind. A green status only says it ended.",
+  "story": "Several routines started each day without access to the repository, gave up in seconds and reported success. A daily report had not been written for days. A test in our build did the same: with its keys missing it skipped itself and showed green.",
+  "cost": "Days without reports, and nobody knew",
+  "how": "habit",
+  "where": "Look for the file the job should have written. Count a skipped check as a failure"
+ },
+ {
+  "id": "copy-what-lives-in-the-account",
+  "group": "Look after the system",
+  "rule": "Keep a copy in the repository of everything that lives in your AI account, such as schedules, settings and the list of keys.",
+  "story": "Our account was blocked. The repository was safe. The scheduled routines, the environment and a key were not, and we rebuilt them from memory.",
+  "cost": "Scheduled emails that did not go out, and everything in the account to rebuild by hand",
+  "how": "skill",
+  "where": "A manifest of what the account holds, and a skill that rebuilds it on a new one"
+ },
+ {
+  "id": "never-rewrite-the-table",
+  "group": "Look after the system",
+  "rule": "Add or change one row through a script. Never rewrite the whole table, and never edit a cell as text.",
+  "story": "The agent rewrote a table to add a few rows. A bad comma in an old row stopped it halfway, and most of the table was gone. Another time, a comma typed into a cell shifted every column after it.",
+  "cost": "Nothing lost, because git had the previous version",
+  "how": "script",
+  "where": "A small library rewrites only the rows that changed and never removes one",
+  "file": "scripts/common.py"
+ },
+ {
+  "id": "check-the-hooks-loaded",
+  "group": "Look after the system",
+  "rule": "Make the first line of every session prove the hooks ran. If it is missing, nothing is protecting you.",
+  "story": "A session opened in the folder above the repository. None of the hooks loaded, so there was no summary, no search and no block on the paid tool. Nothing said so.",
+  "cost": "The same tool mistake again, twice",
+  "how": "hook",
+  "where": "The startup hook prints who the session belongs to, and a copy of the settings sits in the parent folder",
+  "file": ".claude/hooks/session_start.py"
+ },
+ {
+  "id": "do-not-meter-your-saving",
+  "group": "Look after the system",
+  "rule": "Do not run the save path on metered minutes. When they end, the company stops remembering.",
+  "story": "Each save ran a workflow billed by the minute. The 2,000 free minutes ran out, and later it happened again. Every run died in seconds with no log, and nothing reached main.",
+  "cost": "Days in which nobody received what the others saved, and a pile of branches to merge by hand",
+  "how": "script",
+  "where": "The save script merges on your own computer and pushes. No paid minutes are in the way",
+  "file": "scripts/save.sh"
+ },
+ {
+  "id": "tables-check-each-other",
+  "group": "Look after the system",
+  "rule": "Make your tables check each other. Each one can look right alone and still be wrong.",
+  "story": "An audit found that no meeting had been logged as a contact, although several had minutes. The main person at a partner was not in the people table. Each session had updated its own part.",
+  "cost": "Customer data that nobody could trust",
+  "how": "check",
+  "where": "A script crosses the tables and the meeting notes and lists what does not match",
+  "file": "scripts/crm.py"
+ },
+ {
+  "id": "name-and-country",
+  "group": "Look after the system",
+  "rule": "Match companies by name and country, never by name alone.",
+  "story": "An automatic match by name attached evidence about one company to two others with the same name in different countries.",
+  "cost": "Three records holding another company's data, undone by hand",
+  "how": "script",
+  "where": "The matching script shows the country on both sides before anything is written"
+ },
+ {
+  "id": "help-is-not-always-safe",
+  "group": "Look after the system",
+  "rule": "Do not run a script that saves, sends or deletes just to see its help. Read its first lines.",
+  "story": "The agent ran our save script with --help. It had no help, took the word as the commit message and merged for real, with changes that were waiting for review.",
+  "cost": "Changes in main that no one had approved yet, and a commit called --help",
+  "how": "habit",
+  "where": "Read the header of the file. Better, give the script a real help option"
+ }
+]

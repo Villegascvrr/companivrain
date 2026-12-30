@@ -1,0 +1,37 @@
+{
+  "company": "Brain",
+  "what": "",
+  "currency": "EUR",
+  "quiet_days": 14,
+  "people": [],
+  "stages": [],
+  "pipelines": [],
+  "channels": [
+    { "id": "call", "name": "Call" },
+    { "id": "email", "name": "Email", "written": true },
+    { "id": "whatsapp", "name": "WhatsApp", "written": true },
+    { "id": "linkedin", "name": "LinkedIn", "written": true },
+    { "id": "meeting", "name": "Meeting", "met": true },
+    { "id": "visit", "name": "Visit", "met": true },
+    { "id": "event", "name": "Event" }
+  ],
+  "kinds": [
+    { "id": "call", "name": "Calls", "about": "Ring somebody or call back" },
+    { "id": "email", "name": "Emails and messages", "about": "Write, answer or send something" },
+    { "id": "meeting", "name": "Meetings and visits", "about": "Meet, visit, prepare it or write down what was said" },
+    { "id": "deal", "name": "Deals", "about": "Quotes, prices, invoices and payments" },
+    { "id": "product", "name": "Product", "about": "What we make and what is installed" },
+    { "id": "admin", "name": "Admin", "about": "Papers, money and everything else in the company" }
+  ],
+  "fits": [
+    { "id": "A", "name": "A", "about": "The best ones. Write to them first" },
+    { "id": "B", "name": "B", "about": "Could be good. Something is missing or not known yet" },
+    { "id": "C", "name": "C", "about": "Not for us, or not now" }
+  ],
+  "lost_reasons": ["Price", "Chose somebody else", "Bad timing", "They do not need it", "Asked for something we do not do", "They closed or sold the business", "They stopped answering", "Other"],
+  "expense_categories": ["travel", "software", "office", "events", "professional", "shipping", "hardware"],
+  "mail": { "send": "by_hand", "morning": false },
+  "saving": { "how": "direct", "review": [] },
+  "gtm": { "answer_days": 1, "answered_by": "", "cost_categories": ["travel", "events"], "margin": 0 },
+  "campaigns": { "channel": "email", "daily_limit": 8, "hours": "09:00-17:00", "second_after": 7, "stop_if": "bounced = 3; no = 4", "spoken_days": 60, "silence_days": 14, "later_days": 90 }
+}

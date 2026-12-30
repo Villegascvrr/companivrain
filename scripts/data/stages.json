@@ -1,0 +1,212 @@
+[
+  {
+    "id": "software",
+    "name": "B2B software",
+    "about": "Sales calls, a demo, sometimes a pilot, and a proposal",
+    "pipelines": [
+      {
+        "id": "new_business",
+        "name": "New business",
+        "about": "Companies that have never bought from us",
+        "stages": [
+          { "id": "contacted", "name": "Contacted", "about": "We wrote or met them. No conversation yet", "needs": [] },
+          { "id": "discovery", "name": "Discovery", "about": "We find out what they do today and what it costs them", "proof": "They answered and agreed to talk", "needs": ["next_step", "next_date"] },
+          { "id": "qualified", "name": "Qualified", "about": "A problem they would pay to solve, and we know who decides", "proof": "They told us the problem, by when they want it solved and who decides", "needs": ["decision_maker", "next_step"] },
+          { "id": "demo", "name": "Demo", "about": "They see it work on their own case", "proof": "They gave us a day, and somebody who decides comes", "needs": ["decision_maker", "next_step", "next_date"] },
+          { "id": "pilot", "name": "Pilot", "about": "They use it for a while, with a last day", "proof": "They agreed what has to happen to go on, and by when", "needs": ["decision_maker", "next_step", "next_date"] },
+          { "id": "proposal", "name": "Proposal", "about": "They have our quote in writing, with price and terms", "proof": "They asked for the price and said when they will answer", "needs": ["value_eur", "decision_maker", "next_step", "next_date"], "then": { "what": "Ask if they have read the proposal and what is missing", "days": 3, "kind": "call" } },
+          { "id": "negotiation", "name": "Negotiation", "about": "They want it, and we settle price, terms or papers", "proof": "They said yes in words and told us what is left to agree", "needs": ["value_eur", "decision_maker", "next_step", "next_date"] },
+          { "id": "won", "name": "Closed won", "about": "They are a customer", "proof": "They signed or paid", "needs": ["value_eur"], "closed": true, "result": "won" },
+          { "id": "lost", "name": "Closed lost", "about": "It ended without a sale, and the reason is written", "proof": "They said no, or stopped answering", "needs": ["lost_reason"], "closed": true, "result": "lost" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "self_serve",
+    "name": "Self-serve",
+    "about": "They sign up without talking to you, and you help the ones that could be big",
+    "pipelines": [
+      {
+        "id": "new_business",
+        "name": "New business",
+        "about": "Accounts that signed up by themselves",
+        "stages": [
+          { "id": "signed_up", "name": "Signed up", "about": "They have an account and nothing done in it", "proof": "They made an account", "needs": [] },
+          { "id": "activated", "name": "Activated", "about": "They got something useful out of it for the first time", "proof": "They did the thing that the product is for", "needs": [] },
+          { "id": "product_qualified", "name": "Product qualified", "about": "They use it enough for a person to help them", "proof": "They reached a limit, invited their team or asked about a bigger plan", "needs": ["next_step"] },
+          { "id": "sales_call", "name": "Sales call", "about": "We talk about more people, more use or security", "proof": "They agreed to talk to a person", "needs": ["next_step", "next_date"] },
+          { "id": "proposal", "name": "Proposal", "about": "They have our quote in writing, with price and terms", "proof": "They asked for the price and said when they will answer", "needs": ["value_eur", "decision_maker", "next_step", "next_date"], "then": { "what": "Ask if they have read the proposal and what is missing", "days": 3, "kind": "call" } },
+          { "id": "won", "name": "Paying", "about": "They pay for a plan", "proof": "They put in a card or signed", "needs": ["value_eur"], "closed": true, "result": "won" },
+          { "id": "lost", "name": "Closed lost", "about": "They left, or they stay on the free plan", "proof": "They said no, or stopped using it", "needs": ["lost_reason"], "closed": true, "result": "lost" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "services",
+    "name": "Services",
+    "about": "An agency, a studio, a law firm or consulting: somebody asks, you talk, you propose",
+    "pipelines": [
+      {
+        "id": "new_business",
+        "name": "New business",
+        "about": "Work that somebody asks us for",
+        "stages": [
+          { "id": "enquiry", "name": "Enquiry", "about": "Somebody asked, and we have not talked yet", "proof": "They wrote or called", "needs": [] },
+          { "id": "discovery", "name": "Discovery call", "about": "We learn what they need, by when and with what money", "proof": "They gave us an hour", "needs": ["next_step", "next_date"] },
+          { "id": "scoped", "name": "Scoped", "about": "What is in the work and what is not is agreed", "proof": "They said yes to a list of what we would do", "needs": ["decision_maker", "next_step"] },
+          { "id": "proposal", "name": "Proposal", "about": "They have our quote in writing, with price and terms", "proof": "They asked for the price and said when they will answer", "needs": ["value_eur", "decision_maker", "next_step", "next_date"], "then": { "what": "Ask if they have read the proposal and what is missing", "days": 3, "kind": "call" } },
+          { "id": "negotiation", "name": "Negotiation", "about": "They want it, and we settle price, terms or papers", "proof": "They said yes in words and told us what is left to agree", "needs": ["value_eur", "decision_maker", "next_step", "next_date"] },
+          { "id": "won", "name": "Closed won", "about": "The work is ours", "proof": "They signed or paid the first part", "needs": ["value_eur"], "closed": true, "result": "won" },
+          { "id": "lost", "name": "Closed lost", "about": "They chose another, or did nothing", "proof": "They said no, or stopped answering", "needs": ["lost_reason"], "closed": true, "result": "lost" },
+          { "id": "declined", "name": "Declined by us", "about": "We said no to the work", "needs": ["lost_reason"], "closed": true, "result": "lost" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marketplace",
+    "name": "Marketplace",
+    "about": "Two sides: the ones who offer and the ones who buy, each with its own steps",
+    "pipelines": [
+      {
+        "id": "supply",
+        "name": "Supply",
+        "about": "The ones who offer something on it",
+        "customers": false,
+        "stages": [
+          { "id": "contacted", "name": "Contacted", "about": "We wrote or met them. No conversation yet", "needs": [] },
+          { "id": "interested", "name": "Interested", "about": "They want to know how it works and what they earn", "proof": "They asked how it works or what it costs", "needs": ["next_step", "next_date"] },
+          { "id": "signed_up", "name": "Signed up", "about": "They have an account and nothing on offer", "proof": "They accepted the terms", "needs": ["next_step"] },
+          { "id": "first_listing", "name": "First listing", "about": "What they offer can be bought", "proof": "They published something with a price", "needs": ["next_step"] },
+          { "id": "active", "name": "Active", "about": "They have sold through us", "proof": "They took and delivered a first order", "needs": [], "closed": true, "result": "won" },
+          { "id": "supply_lost", "name": "Closed lost", "about": "They do not offer anything with us", "proof": "They said no, or stopped answering", "needs": ["lost_reason"], "closed": true, "result": "lost" }
+        ]
+      },
+      {
+        "id": "demand",
+        "name": "Demand",
+        "about": "The ones who buy on it",
+        "stages": [
+          { "id": "demand_contacted", "name": "Contacted", "about": "We wrote or met them. No conversation yet", "needs": [] },
+          { "id": "need_known", "name": "Need known", "about": "We know what they look for, how often and at what price", "proof": "They told us what they buy today and from whom", "needs": ["next_step", "next_date"] },
+          { "id": "matched", "name": "Matched", "about": "We have shown them somebody who can supply it", "proof": "They looked at an offer and said what they think", "needs": ["next_step", "next_date"] },
+          { "id": "first_order", "name": "First order", "about": "An order is placed and not delivered", "proof": "They placed an order", "needs": ["value_eur", "next_date"] },
+          { "id": "won", "name": "Closed won", "about": "They buy on it", "proof": "They received the first order and paid", "needs": ["value_eur"], "closed": true, "result": "won" },
+          { "id": "lost", "name": "Closed lost", "about": "They buy somewhere else", "proof": "They said no, or stopped answering", "needs": ["lost_reason"], "closed": true, "result": "lost" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hardware",
+    "name": "Physical goods",
+    "about": "Machines, devices or anything they hold, try and then order",
+    "pipelines": [
+      {
+        "id": "new_business",
+        "name": "New business",
+        "about": "Companies that have never bought from us",
+        "stages": [
+          { "id": "contacted", "name": "Contacted", "about": "We wrote or met them. No conversation yet", "needs": [] },
+          { "id": "discovery", "name": "Discovery", "about": "We find out what they do today and what it costs them", "proof": "They answered and agreed to talk", "needs": ["next_step", "next_date"] },
+          { "id": "qualified", "name": "Qualified", "about": "We know where it would go, how many and who decides", "proof": "They showed us where it would be used, or sent the measures", "needs": ["decision_maker", "next_step"] },
+          { "id": "demo", "name": "Demo", "about": "They see it and hold it, at their place or ours", "proof": "They gave us a day, and somebody who decides comes", "needs": ["decision_maker", "next_step", "next_date"] },
+          { "id": "pilot", "name": "Pilot", "about": "A small order that they use for real, with a last day", "proof": "They ordered a few and agreed what has to happen to order more", "needs": ["decision_maker", "next_step", "next_date"] },
+          { "id": "proposal", "name": "Quote", "about": "They have a price for a number of units, and a delivery day", "proof": "They told us how many and asked for the price", "needs": ["value_eur", "decision_maker", "next_step", "next_date"], "then": { "what": "Ask if they have read the quote and what is missing", "days": 3, "kind": "call" } },
+          { "id": "negotiation", "name": "Negotiation", "about": "They want it, and we settle price, terms or papers", "proof": "They said yes in words and told us what is left to agree", "needs": ["value_eur", "decision_maker", "next_step", "next_date"] },
+          { "id": "won", "name": "Closed won", "about": "The order is in", "proof": "They sent the purchase order or paid", "needs": ["value_eur"], "closed": true, "result": "won" },
+          { "id": "lost", "name": "Closed lost", "about": "It ended without a sale, and the reason is written", "proof": "They said no, or stopped answering", "needs": ["lost_reason"], "closed": true, "result": "lost" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "distributors",
+    "name": "Through distributors",
+    "about": "Others sell what you make in their area",
+    "pipelines": [
+      {
+        "id": "distributors",
+        "name": "Distributors",
+        "about": "Companies that buy from us to sell to others",
+        "stages": [
+          { "id": "identified", "name": "Identified", "about": "They reach the people we want, and we have not talked", "needs": [] },
+          { "id": "intro_call", "name": "Intro call", "about": "We learn what they sell, where and to whom", "proof": "They agreed to talk", "needs": ["next_step", "next_date"] },
+          { "id": "samples", "name": "Samples", "about": "They have it in their hands and show it to their customers", "proof": "They asked for samples and said who will see them", "needs": ["next_step", "next_date"], "then": { "what": "Ask if the samples arrived and what they think", "days": 10, "kind": "call" } },
+          { "id": "terms", "name": "Terms", "about": "We settle price, area and smallest order", "proof": "They asked for their price and told us how many they expect to sell", "needs": ["value_eur", "decision_maker", "next_step", "next_date"] },
+          { "id": "won", "name": "First order", "about": "They sell it", "proof": "They paid the first order", "needs": ["value_eur"], "closed": true, "result": "won" },
+          { "id": "lost", "name": "Not a fit", "about": "They will not sell it, and the reason is written", "proof": "They said no, or stopped answering", "needs": ["lost_reason"], "closed": true, "result": "lost" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "expansion",
+    "name": "Expansion",
+    "about": "Customers who can renew or buy more",
+    "also": true,
+    "pipelines": [
+      {
+        "id": "expansion",
+        "name": "Expansion",
+        "about": "Customers who can renew or buy more",
+        "stages": [
+          { "id": "renewal_due", "name": "Renewal due", "about": "It ends soon or they could use more. Nobody has raised it", "needs": ["next_date"], "quiet_days": 60 },
+          { "id": "review", "name": "Review", "about": "We go through how it went and what they need next", "proof": "They gave us a day to go through it", "needs": ["next_step", "next_date"] },
+          { "id": "proposal", "name": "Proposal", "about": "They have the terms of the next period in writing", "proof": "They told us what they want to keep, add or drop", "needs": ["value_eur", "decision_maker", "next_step", "next_date"], "then": { "what": "Ask if they have read the proposal and what is missing", "days": 3, "kind": "call" } },
+          { "id": "negotiation", "name": "Negotiation", "about": "They want it, and we settle price, terms or papers", "proof": "They said yes in words and told us what is left to agree", "needs": ["value_eur", "decision_maker", "next_step", "next_date"] },
+          { "id": "renewed", "name": "Renewed or expanded", "about": "They stay, or they buy more", "proof": "They signed or paid the next period", "needs": ["value_eur"], "closed": true, "result": "won" },
+          { "id": "churned", "name": "Churned", "about": "They stop, and the reason is written", "proof": "They told us they stop, or let it end", "needs": ["lost_reason"], "closed": true, "result": "lost" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "partners",
+    "name": "Partners",
+    "about": "People who sell for you or bring you customers",
+    "also": true,
+    "pipelines": [
+      {
+        "id": "partners",
+        "name": "Partners",
+        "about": "People who sell for us or bring us customers",
+        "customers": false,
+        "stages": [
+          { "id": "identified", "name": "Identified", "about": "They know the people we want. We have not asked yet", "needs": [] },
+          { "id": "intro_call", "name": "Intro call", "about": "We see if it is good for both", "proof": "They agreed to talk about it", "needs": ["next_step", "next_date"] },
+          { "id": "terms", "name": "Terms", "about": "What each one does and what they get is being written", "proof": "They said what they would do and what they want for it", "needs": ["decision_maker", "next_step", "next_date"] },
+          { "id": "onboarding", "name": "Onboarding", "about": "They learn what to say, and we prepare the first names", "proof": "They accepted the terms and named a first customer", "needs": ["next_step", "next_date"] },
+          { "id": "active", "name": "Active", "about": "They bring customers", "proof": "The first customer who came through them paid", "needs": [], "closed": true, "result": "won" },
+          { "id": "not_a_fit", "name": "Not a fit", "about": "It does not work for one of us, and the reason is written", "proof": "They said no, or never brought anybody", "needs": ["lost_reason"], "closed": true, "result": "lost" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fundraising",
+    "name": "Fundraising",
+    "about": "Investors, from the list to the money in the bank",
+    "also": true,
+    "pipelines": [
+      {
+        "id": "fundraising",
+        "name": "Fundraising",
+        "about": "Investors for this round",
+        "customers": false,
+        "stages": [
+          { "id": "researched", "name": "Researched", "about": "They invest in companies like ours, at our size", "needs": [] },
+          { "id": "contacted", "name": "Contacted", "about": "Somebody they trust introduced us, or we wrote", "needs": ["next_step"] },
+          { "id": "first_meeting", "name": "First meeting", "about": "They hear the company for the first time", "proof": "They gave us a day", "needs": ["next_step", "next_date"] },
+          { "id": "partner_meeting", "name": "Partner meeting", "about": "The people who decide hear it", "proof": "They asked us to present to the partners", "needs": ["decision_maker", "next_step", "next_date"] },
+          { "id": "due_diligence", "name": "Due diligence", "about": "They check numbers, papers and customers", "proof": "They asked for the data room or for customers to call", "needs": ["decision_maker", "next_step", "next_date"] },
+          { "id": "term_sheet", "name": "Term sheet", "about": "The terms are on paper and the lawyers read them", "proof": "They sent a term sheet", "needs": ["value_eur", "decision_maker", "next_step", "next_date"] },
+          { "id": "closed", "name": "Closed", "about": "The money is in the bank", "proof": "They signed and sent the money", "needs": ["value_eur"], "closed": true, "result": "won" },
+          { "id": "passed", "name": "Passed", "about": "They do not invest in this round, and the reason is written", "proof": "They said no, or stopped answering", "needs": ["lost_reason"], "closed": true, "result": "lost" }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,65 @@
+run_id,date,time,routine,result,left,notes
+R0001,2027-03-02,10:31,monthly-receipts,ok,money/expenses.csv; money/subscriptions.csv,"February. Four receipts still missing, asked for"
+R0002,2027-03-05,07:42,mail-to-crm,ok,I0124,Paula confirms the samples. Forwarded by Bea
+R0003,2027-03-05,08:08,morning-page,ok,notes/morning.md,
+R0004,2027-03-05,12:18,sweep,nothing,,
+R0005,2027-03-05,19:18,sweep,ok,I0125,"The call to Drumlahan had no result written. Asked Manolo, nobody answered it"
+R0006,2027-03-06,08:08,morning-page,ok,notes/morning.md,
+R0007,2027-03-06,12:18,sweep,nothing,,
+R0008,2027-03-06,19:18,sweep,nothing,,
+R0009,2027-03-07,08:09,morning-page,ok,notes/morning.md,
+R0010,2027-03-07,12:18,sweep,nothing,,
+R0011,2027-03-07,19:18,sweep,nothing,,
+R0012,2027-03-08,07:42,mail-to-crm,nothing,,Newsletters only
+R0013,2027-03-08,08:09,morning-page,ok,notes/morning.md,
+R0014,2027-03-08,08:55,expire-reminders,nothing,,Nothing older than 14 days
+R0015,2027-03-08,12:18,sweep,nothing,,
+R0016,2027-03-08,19:18,sweep,ok,F0006,"The invoice went out today (I0126), so the reminder is closed"
+R0017,2027-03-09,07:42,mail-to-crm,ok,I0127; F0010,"Solenn Vern wrote, she is new. Added after Manolo said yes"
+R0018,2027-03-09,07:53,campaign-queue,ok,campaigns/2027-03-08-spring-menus/queue.csv,Seven ready. Two bad addresses found before sending
+R0019,2027-03-09,08:08,morning-page,ok,notes/morning.md,
+R0020,2027-03-09,12:18,sweep,nothing,,
+R0021,2027-03-09,19:18,sweep,ok,D0010,"The date of the installation was the old one. Now 14 April, by I0130"
+R0022,2027-03-10,07:42,mail-to-crm,nothing,,Two newsletters
+R0023,2027-03-10,07:53,campaign-queue,ok,campaigns/2027-03-08-spring-menus/queue.csv,"Eight ready, Manolo read six"
+R0024,2027-03-10,08:08,morning-page,ok,notes/morning.md,
+R0025,2027-03-10,09:48,stock,ok,notes/2027-03-10-stock-and-lead-times.md,Ten ribs short if both big quotes close
+R0026,2027-03-10,10:24,replies,ok,crm/do-not-contact.csv; campaigns/2027-03-08-spring-menus/queue.csv,"One bounced, one automatic reply"
+R0027,2027-03-10,11:35,signals,ok,notes/2027-03-10-signals.md,"Three signals, seven companies with nothing"
+R0028,2027-03-10,12:18,sweep,nothing,,
+R0029,2027-03-10,17:24,replies,nothing,,
+R0030,2027-03-10,19:18,sweep,nothing,,
+R0031,2027-03-11,07:42,mail-to-crm,ok,I0133,"Alda on the ribs, forwarded by Tom"
+R0032,2027-03-11,07:53,campaign-queue,nothing,,"Nobody approved anything, so nothing can go out"
+R0033,2027-03-11,08:09,morning-page,ok,notes/morning.md,
+R0034,2027-03-11,09:39,renewals,ok,F0051; F0052,Two restaurants had a date to wash the boxes in a note and no row
+R0035,2027-03-11,10:24,replies,nothing,,
+R0036,2027-03-11,12:18,sweep,nothing,,
+R0037,2027-03-11,17:24,replies,ok,,"All read, everything in order"
+R0038,2027-03-11,19:18,sweep,ok,F0018,Antia asked for Tuesday after four and nobody had a row for it
+R0039,2027-03-12,07:42,mail-to-crm,ok,I0134,Yann on the price. Manolo has a row for the 17th
+R0040,2027-03-12,07:53,campaign-queue,nothing,,The same. Manolo is at Ster
+R0041,2027-03-12,08:08,morning-page,ok,notes/morning.md,
+R0042,2027-03-12,10:25,replies,ok,I0148; crm/do-not-contact.csv,Suso Loureiro said no on the 11th at 16:10. The run of yesterday read it and did not write it down
+R0043,2027-03-12,12:18,sweep,nothing,,
+R0044,2027-03-12,16:44,friday-review,failed,,"save.sh refused it, because STATE.md was over 6,000 characters, and the session ended there. Manolo and Tom did the numbers on Monday"
+R0045,2027-03-12,17:24,replies,ok,I0149; F0046,"Peadar Lydon, not before September"
+R0046,2027-03-12,19:18,sweep,ok,meetings/2027-03-12-auberge-du-ster-tasting-end.md,The visit had no row in the log. Added I0137
+R0047,2027-03-13,10:52,morning-page,ok,notes/morning.md,The machine was off until 10:50
+R0048,2027-03-13,12:18,sweep,nothing,,
+R0049,2027-03-13,19:18,sweep,nothing,,
+R0050,2027-03-14,08:08,morning-page,ok,notes/morning.md,
+R0051,2027-03-14,12:18,sweep,nothing,,
+R0052,2027-03-14,21:27,auditor,ok,notes/2026-11-23-where-to-find-restaurants.md,"It said that nobody had tried the workshops that repair grills, and the spring campaign has eight names from them"
+R0053,2027-03-15,07:42,mail-to-crm,ok,I0140; F0014,Gwenn asks for a call. Forwarded by Tom
+R0054,2027-03-15,07:53,campaign-queue,ok,campaigns/2027-03-08-spring-menus/queue.csv,"Three ready. One row skipped, the restaurant was sold"
+R0055,2027-03-15,08:09,morning-page,ok,notes/morning.md,
+R0056,2027-03-15,08:13,pipeline-review,ok,notes/2027-03-15-pipeline-review.md,"19 open deals, 6 with something to do this week"
+R0057,2027-03-15,08:54,expire-reminders,nothing,,Nothing older than 14 days
+R0058,2027-03-15,10:24,replies,nothing,,
+R0059,2027-03-15,12:18,sweep,ok,meetings/2027-03-15-carnicerias-manolo-weekly.md; F0017,The six commitments of the weekly have a row now
+R0060,2027-03-15,17:24,replies,ok,I0150; F0047; F0049,Erwan Quillien says yes to the visit
+R0061,2027-03-15,19:18,sweep,nothing,,
+R0062,2027-03-16,07:42,mail-to-crm,nothing,,Nothing since the last round of replies
+R0063,2027-03-16,07:53,campaign-queue,ok,campaigns/2027-03-08-spring-menus/queue.csv; F0048,"Three second messages due, nine new ones to read. One greeting was wrong and lost its yes"
+R0064,2027-03-16,08:08,morning-page,ok,notes/morning.md,Three things first for Manolo. One of them has been late since the 10th

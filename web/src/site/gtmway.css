@@ -1,0 +1,22 @@
+/* Go to market, the whole way and what the scripts answer. The grey boxes are the ones of writing.css. */
+.m-way ol, .m-said ol { list-style: none; margin: 0; padding: 0; }
+.m-way ol { counter-reset: way; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 48px; }
+.m-way li { counter-increment: way; border-top: 2px solid var(--navy); padding: 16px 0 34px; }
+.site .m-way h3 { font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; }
+.site .m-way h3::before { content: counter(way) " "; color: var(--mid); font-variant-numeric: tabular-nums; }
+.m-way p { margin: 6px 0 10px; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
+.m-way q { color: var(--mid); font-weight: 500; font-size: 16px; }
+.m-said li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 64px; padding: 30px 0 40px; border-top: 1px solid var(--line); align-items: start; }
+.site .m-said h3 { font-size: clamp(22px, 1.9vw, 28px); letter-spacing: -0.025em; line-height: 1.2; margin: 0 0 8px; }
+.m-said li p { margin: 0; color: var(--ink-soft); max-width: 46ch; }
+@media (max-width: 1080px) { .m-way ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; } .m-said li { gap: 20px 36px; } }
+@media (max-width: 860px) { .m-way ol, .m-said li { grid-template-columns: minmax(0, 1fr); } .m-way li { padding: 14px 0 24px; } .m-said li { padding: 24px 0 32px; } }
+.m-way .s-who { display: block; margin-top: 2px; font-size: 14.5px; }
+.m-way .s-path { display: block; }
+.m-way li > a { display: block; width: fit-content; margin-top: 12px; font-size: 16px; }
+
+/* the skills that end in a script: what it does, and what checks it */
+.site .m-checked { display: block; margin: 0; border-top: 2px solid var(--ink); }
+.m-checked > div { display: grid; grid-template-columns: 230px minmax(0, 1.25fr) minmax(0, 1fr); gap: 6px 40px; padding: 15px 0 16px; border-bottom: 1px solid var(--line); }
+.site .m-checked dt { color: var(--ink); font-size: 17px; font-weight: 500; } .site .m-checked dd { margin: 0; font-size: 16px; line-height: 1.45; } .site .m-checked dd + dd { color: var(--soft, #5d6167); }
+@media (max-width: 860px) { .m-checked > div { grid-template-columns: minmax(0, 1fr); } }

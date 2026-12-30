@@ -1,0 +1,28 @@
+__pycache__/
+dist/
+.claude/settings.local.json
+CLAUDE.local.md
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Recordings stay on the computer of whoever made them. Only their text is kept, in archive/.
+*.m4a
+*.mp3
+*.wav
+*.ogg
+*.oga
+*.opus
+*.webm
+*.mp4
+*.mov
+*.mkv
+*.aac
+*.flac
+*.amr
+*.transcript.json
+# The app may show a film of its own. Only those kinds: a line that takes everything back would take back the keys and the rubbish too.
+!web/public/**/*.mp4
+!web/public/**/*.webm
+!web/public/**/*.mp3

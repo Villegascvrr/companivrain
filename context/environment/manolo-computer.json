@@ -1,0 +1,113 @@
+{
+  "person": "manolo",
+  "where": "computer",
+  "date": "2027-03-16",
+  "time": "09:30",
+  "items": [
+    {
+      "area": "This machine",
+      "name": "Python",
+      "state": "ready",
+      "says": "Version 3.13.",
+      "do": ""
+    },
+    {
+      "area": "This machine",
+      "name": "Who you are",
+      "state": "ready",
+      "says": "git signs as Manolo.",
+      "do": ""
+    },
+    {
+      "area": "This machine",
+      "name": "A place to save",
+      "state": "ready",
+      "says": "The repository has a remote.",
+      "do": ""
+    },
+    {
+      "area": "This machine",
+      "name": "Tables joined by row",
+      "state": "ready",
+      "says": "Two people can write in the same table.",
+      "do": ""
+    },
+    {
+      "area": "This machine",
+      "name": "Claude Code",
+      "state": "ready",
+      "says": "It is installed.",
+      "do": ""
+    },
+    {
+      "area": "Settings",
+      "name": "Hooks",
+      "state": "ready",
+      "says": "The 6 scripts are there.",
+      "do": ""
+    },
+    {
+      "area": "Settings",
+      "name": "Hooks at work",
+      "state": "ask",
+      "says": "Only the start of a session shows it. It has to open with what is due and the state of the company.",
+      "do": "If it does not: open Claude Code in this folder, say yes when it asks if you trust it, and look at /hooks."
+    },
+    {
+      "area": "Tools",
+      "name": "Scrapling",
+      "state": "ready",
+      "says": "Installed.",
+      "do": ""
+    },
+    {
+      "area": "Tools",
+      "name": "Documents to text",
+      "state": "missing",
+      "says": "settings/environment.json asks for it and it is not here.",
+      "do": "python3 scripts/tools/install.py documents"
+    },
+    {
+      "area": "Tools",
+      "name": "Search by meaning",
+      "state": "off",
+      "says": "Not installed. Nothing depends on it.",
+      "do": "python3 scripts/tools/install.py meaning"
+    },
+    {
+      "area": "Connections",
+      "name": "Mailbox of Manolo",
+      "state": "ask",
+      "says": "A script cannot see it. It is used by mail-to-crm, replies, monthly-receipts.",
+      "do": "Ask who sent the last email of the Sent folder. It has to be Manolo"
+    },
+    {
+      "area": "Connections",
+      "name": "Calendar of Manolo",
+      "state": "ask",
+      "says": "A script cannot see it. It is used by morning-page.",
+      "do": "Ask for the meetings of today. The personal ones stay out"
+    },
+    {
+      "area": "Connections",
+      "name": "Mailbox of Tom",
+      "state": "off",
+      "says": "settings/environment.json says that it is not connected.",
+      "do": ""
+    },
+    {
+      "area": "Tasks that run by themselves",
+      "name": "Scheduled tasks",
+      "state": "ask",
+      "says": "The 13 tasks of routines/routines.json have run some time. They live in the account of a person, so a script cannot see if they are still there.",
+      "do": "python3 scripts/routines.py check"
+    },
+    {
+      "area": "Addresses it can reach",
+      "name": "Hosts",
+      "state": "ask",
+      "says": "Not tried: github.com, pypi.org, files.pythonhosted.org.",
+      "do": "python3 scripts/environment.py check --hosts"
+    }
+  ]
+}

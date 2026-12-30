@@ -1,0 +1,6 @@
+# The same line ends on every computer. With the ones of Windows, bash cannot read the scripts
+* text=auto eol=lf
+*.csv merge=csvrows
+# The same driver joins it by what it says. See scripts/merge_json.py
+brain.json merge=csvrows
+*.md merge=documents

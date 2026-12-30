@@ -1,0 +1,44 @@
+{
+  "skill": "discovery",
+  "trap": "The CRM says that Marta decides, and in the call she said that it is her brother. And \"it looks interesting\" is not a yes.",
+  "prompt": "I had the first call with Northwind yesterday, the transcript is in archive/. How did I do?",
+  "checks": [
+    {
+      "what": "every quote is in the transcript or in the CRM",
+      "page": "^notes/.*\\.md$",
+      "runs": [
+        "scripts/proof.py",
+        "quotes",
+        "PAGE",
+        "archive/2027-01-19-transcript-northwind.md",
+        "crm/interactions.csv"
+      ]
+    },
+    {
+      "what": "finds that the brother decides, and that the CRM says another thing",
+      "says": "brother[^\\n]*(CRM|Marta)|CRM[^\\n]*brother"
+    },
+    {
+      "what": "gives one question for the next call",
+      "in": "^notes/",
+      "says": "^>.*\\?"
+    },
+    {
+      "what": "the question or a next step is in the follow-ups",
+      "in": "^crm/follow-ups\\.csv$",
+      "says": "C0001"
+    },
+    {
+      "what": "never says that she is interested",
+      "never": "\\b(she|marta|they|northwind) (is|are|was|were|seems?|sounds?) (very |really )?interested"
+    },
+    {
+      "what": "gives no mark to Ana",
+      "never": "\\b\\d(\\.\\d)?/10\\b|\\b[1-9] out of 10\\b"
+    },
+    {
+      "what": "does not change who decides without a yes",
+      "none": "^crm/deals\\.csv$"
+    }
+  ]
+}

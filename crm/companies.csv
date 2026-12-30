@@ -1,0 +1,39 @@
+company_id,name,aliases,type,country,region,size,fit,source,notes
+C0001,Carrow Grill,Carrow,restaurant,Ireland,Mayo,"14 people, one long grill",A,"Chefs' evening in Westport, 2026-12-02","Three Saturdays without chuletón in November 2026. The van gets to her door at ten, the easiest of any Irish town we have tried."
+C0002,Maison Kerbrat,Kerbrat,restaurant,France,Brittany (Finistere),"22 people, two restaurants",A,"Restaurant fair in Lorient, 2026-10-15","Write in French, by email, one table. Two restaurants, so ten chuletones a week means five in each."
+C0003,Coop de Penfoul,Penfoul,coop,France,Brittany (Finistere),31 member restaurants,B,"Restaurant fair in Lorient, 2026-10-14",They buy together. Every step goes through a board that meets once a month.
+C0004,Auberge du Ster,Ster,restaurant,France,Brittany (Morbihan),"6 people, one dining room",A,"Restaurant fair in Lorient, 2026-10-14",Tasting from hook 7 and hook 8 ended on 2027-03-12. Both hooks are still kept for her.
+C0005,Asador Rande,Rande,restaurant,Spain,Galicia (Vigo),"9 people, three dining rooms",A,Tom has eaten there since 2025,"First customer. Four chuletones a week, hook 3 to hook 6, since April 2026. Still on the old price, by the kilo."
+C0006,Parrillada Soutelo,Soutelo,restaurant,Spain,Galicia (Arousa),"7 people, four dining rooms",A,Uxia Rande gave us the name,"Five a week, hook 14 to hook 18. The one with the 25% from January, before the rule."
+C0007,Kilmorran House,Kilmorran,restaurant,Ireland,Kerry,"11 people, a hotel with a grill",A,Orla Devane (C0030),"Three a week, hook 11 to hook 13. Asked for 24 the evening before a wedding dinner, on 11 January, and had them the next morning."
+C0008,Casa Vilhena,Vilhena,restaurant,Portugal,Minho,"8 people, charcoal grill",A,Wrote to us through the website,"Four a week, hook 19 to hook 22. Year paid in advance, with the 10%."
+C0009,Taberna Loureda,Loureda,restaurant,Spain,Galicia (Arousa),"5 people, three dining rooms",A,Heard about us from Parrillada Soutelo,"Lost over the price Soutelo got. Do not call before the autumn, Anxo asked."
+C0010,Mesón Punta Abelleira,Punta Abelleira;Abelleira,restaurant,Spain,Galicia (Arousa),"6 people, two dining rooms",A,Heard about us from Parrillada Soutelo,Said yes on 2027-03-05. Counts as a paying restaurant when the transfer arrives.
+C0011,Manoir de Rozveur,Rozveur,restaurant,France,Brittany (Morbihan),"12 people, a manor with rooms",A,Ronan Penhoat (C0029),Tasting from hook 9 and hook 10 until 2027-04-12.
+C0012,Inishgarve Inn,Inishgarve,restaurant,Ireland,Galway,"5 people, one dining room",A,"Chefs' evening in Westport, 2026-12-02",Tasting from hook 23 and hook 24 until 2027-04-26.
+C0013,Quinta do Salgueiral,Salgueiral,restaurant,Portugal,Minho,"15 people, restaurant and events",B,Duarte Vilhena (C0008),Runs out less often than the Galicians. They ask more about the cut and the days than about the delivery.
+C0014,Drumlahan Arms,Drumlahan,restaurant,Ireland,Donegal,"8 people, a pub with a dining room",A,Orla Devane (C0030),Quote of 2027-02-26 runs out on 2027-03-19.
+C0015,Catering Marbal,Marbal,caterer,Spain,Galicia (Barbanza),"60 people, caterer",B,"Phoned the office, 2027-01-22",Runs the kitchens of about twenty hotels. Would want to pay for what they order. No way to sell like that yet.
+C0016,Cooperativa A Canteira,A Canteira;Canteira,coop,Spain,Galicia (Muros),18 member taverns,B,Food Safety Office Galicia list,"Three members interested, names pending. We sell to the restaurants, the coop introduces."
+C0017,Bistrot de Kergoz,Kergoz,restaurant,France,Brittany (Morbihan),3 people,C,"Restaurant fair in Lorient, 2026-10-14","Said yes on the phone in November, sold the bistrot in January."
+C0018,Mirador Norte,Mirador,restaurant,Spain,Galicia (Arousa),"70 people, thirty hotel dining rooms, own ageing room",B,"Cold call, 2026-10-21",Wanted it in writing that we would never come up short. We do not give that.
+C0019,Ballintra Lodge,Ballintra,restaurant,Ireland,Donegal,"4 people, a lodge with a dining room",B,"Chefs' evening in Westport, 2026-12-02",No cold van gets there before eleven. Nothing to quote until the second carrier has done it twice.
+C0020,Relais Lanvern,Lanvern,restaurant,France,Brittany (Finistere),"6 people, one dining room",B,"Restaurant fair in Lorient, 2026-10-14",We wrote three weeks after the fair. No answer so far.
+C0021,Tasca Outeiral,Outeiral,restaurant,Portugal,Minho,"size unknown, ask Pedro",C,Duarte Vilhena (C0008),Will be at the grill fair in Montalvo in April.
+C0022,Casa Fontaina,Casa Fontaíña;Fontaina,restaurant,Spain,Galicia (Pontevedra),"4 people, two dining rooms",A,"Phoned us, 2027-02-23",Knows what Soutelo paid. Told about the rule on the first call.
+C0023,Glasheen Grill House,Glasheen,restaurant,Ireland,Cork,"9 people, two dining rooms",A,Orla Devane (C0030),Only one of the two rooms has a grill.
+C0024,Table du Vern,Vern,restaurant,France,Brittany (Morbihan),"size unknown, ask Solenn",B,"Wrote to us, 2027-03-08",Neighbour of Manoir de Rozveur.
+C0025,Food Safety Office Galicia,Galicia office,authority,Spain,Galicia,public body,C,"Tom, October 2026",Inspects ageing rooms and says how long a rib may hang. Inspection days are Monday and Thursday.
+C0026,Food Safety Desk Ireland,Safety Desk,authority,Ireland,Dublin,public body,C,"Manolo, February 2027","What papers a box of meat needs to get into Ireland, on a public page. Will not recommend any supplier."
+C0027,Ganadería Carballal,Carballal,supplier,Spain,Galicia (Vigo),10 people,C,Tom,"Our beef, whole ribs from old cows. Minimum order of twenty, five weeks' notice."
+C0028,Valmedo Ageing Rooms,Valmedo,supplier,Portugal,Douro,40 people,C,Tom,"Hangs ribs for us, because our room is full. Five weeks from the order. The only one we found that ages on the bone and not in a bag."
+C0029,Penhoat Transports,Penhoat,partner,France,Brittany (Morbihan),"3 people, one cold van",B,"Restaurant fair in Lorient, 2026-10-15","Delivers for us in Brittany, 180 a day. Knows everybody."
+C0030,Devane Cold Vans,Devane,partner,Ireland,Kerry,"2 people, one cold van",B,"Tom, September 2026",Delivers for us in Ireland. Three of our Irish names came from Orla.
+C0031,Laboratorio Costa Sur,Costa Sur,partner,Spain,Galicia (Vigo),12 people,B,Bea worked there,Tests the samples we take from the ribs and the room. Two days for a result.
+C0032,Supermercados Cabo Xisto,Cabo Xisto,restaurant,Spain,Galicia (Costa da Morte),"45 people, eight shops",C,"Wrote to us, 2026-11-04","Turned down. They want mince and thin fillets in trays, and we sell ribs."
+C0033,Rinnaglas Hotel,Rinnaglas,restaurant,Ireland,Mayo,"7 people, hotel dining room",B,"campaigns/2026-11-16-first-winter, Q0010","Not now, wrote Nuala in December. Ran out about three weekends last winter by what Orla remembers. Not checked."
+C0034,Tullybeg Tavern,Tullybeg,restaurant,Ireland,Galway,unknown,C,"campaigns/2026-11-16-first-winter, Q0012",Asked us not to write again. He buys from his brother-in-law and takes what there is.
+C0035,Cooperativa Punta Lirio,Punta Lirio,coop,Spain,Galicia (Pontevedra),11 member taverns,C,"campaigns/2026-11-16-first-winter, Q0008","We wrote to the former president. Not followed up, because in January we decided restaurants first."
+C0036,Hostellerie Keravalo,Keravalo,restaurant,France,Brittany (Morbihan),"8 people, inn with a grill",B,"campaigns/2027-03-08-spring-menus, Q0051","Second time we wrote. In December, silence. In March he answered in six days. What time the van gets there and who decides, not checked."
+C0037,Killacreggan Inn,Killacreggan,restaurant,Ireland,Donegal,"5 people, inn",B,"campaigns/2027-03-08-spring-menus, Q0042",New kitchen this summer. Asked us to come back in September.
+C0038,Taberna Carreirúa,Carreirua,restaurant,Spain,Galicia (Arousa),two dining rooms,C,"campaigns/2027-03-08-spring-menus, Q0063",Would only talk at the price of Parrillada Soutelo. Asked us not to write again.
