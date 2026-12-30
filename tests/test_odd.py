@@ -127,7 +127,7 @@ class OneFile(Odd):
 
     def test_it_never_ends_without_a_word(self):
         self.note()
-        with open(os.path.join(self.ana, ".git/hooks/pre-commit"), "w", encoding="utf-8") as f:
+        with open(os.path.join(self.ana, ".git/hooks/pre-commit"), "w", encoding="utf-8", newline="\n") as f:
             f.write("#!/bin/sh\nexit 1\n")
         os.chmod(os.path.join(self.ana, ".git/hooks/pre-commit"), 0o755)
         self.assertIn("NOT SAVED. Git did not take the commit. It did not say why", self.save(self.ana, code=1))
@@ -138,7 +138,7 @@ class OneFile(Odd):
     def test_when_theirs_cannot_come_in_it_does_not_say_that_two_people_changed_a_line(self):
         self.by_force("notes/theirs.md", HEAD + "\nTheirs.\n")
         self.note()
-        with open(os.path.join(self.ana, ".git/hooks/pre-merge-commit"), "w", encoding="utf-8") as f:
+        with open(os.path.join(self.ana, ".git/hooks/pre-merge-commit"), "w", encoding="utf-8", newline="\n") as f:
             f.write("#!/bin/sh\necho no room on the disk\nexit 1\n")
         os.chmod(os.path.join(self.ana, ".git/hooks/pre-merge-commit"), 0o755)
         said = self.save(self.ana, code=None)

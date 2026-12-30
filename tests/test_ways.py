@@ -23,7 +23,7 @@ LAST = "from now on quotes last 15 days, not 30"
 class Ways(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, self.tmp)
+        self.addCleanup(shutil.rmtree, self.tmp, True)
         remote = os.path.join(self.tmp, "remote.git")
         run(self.tmp, "git", "init", "-q", "--bare", "-b", "main", remote)
         self.ana, self.ben = os.path.join(self.tmp, "ana"), os.path.join(self.tmp, "ben")

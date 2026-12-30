@@ -131,7 +131,7 @@ def load():
 
 def store(d):
     try:
-        with open("%s.%d" % (place(), os.getpid()), "w", encoding="utf-8") as f:
+        with open("%s.%d" % (place(), os.getpid()), "w", encoding="utf-8", newline="\n") as f:
             json.dump(d, f)
         os.replace("%s.%d" % (place(), os.getpid()), place())
     except OSError:

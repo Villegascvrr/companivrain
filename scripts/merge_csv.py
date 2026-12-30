@@ -108,7 +108,7 @@ def main(base, ours, theirs, path=""):
         log = os.path.join(git("rev-parse", "--absolute-git-dir").strip(), "brain-renumbered.json")
         old = json.load(open(log, encoding="utf-8")) if os.path.exists(log) else {}
         old[path] = renumbered
-        with open(log, "w", encoding="utf-8") as f:
+        with open(log, "w", encoding="utf-8", newline="\n") as f:
             json.dump(old, f)
     for i, why in conflicts:
         print("CONFLICT %s %s, %s (ours was kept in the file)" % (path, i, why), file=sys.stderr)

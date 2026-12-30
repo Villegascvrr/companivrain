@@ -125,7 +125,7 @@ def save_anyway():
     if os.environ.get("BRAIN_WATCH") == "off" or not (changed or waits) or not git("remote").strip() or not all(f.startswith(PLAIN) and f != DO_NOT_CONTACT for f in changed):
         return
     names = ", ".join(sorted({f.split("/")[-1] for f in changed})[:4]) or "what was left"
-    with open(os.path.join(kept.folder(), "brain-save.log"), "w", encoding="utf-8") as log:
+    with open(os.path.join(kept.folder(), "brain-save.log"), "w", encoding="utf-8", newline="\n") as log:
         subprocess.Popen([bash(), os.path.join(ROOT, "scripts", "save.sh"), "Saved by itself at the end of a turn: " + names], cwd=ROOT,
                          stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
 

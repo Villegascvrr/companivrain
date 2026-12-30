@@ -10,7 +10,7 @@ import unittest
 
 import test_brain
 import test_team
-from test_brain import ENV, ROOT, agrees, run, types
+from test_brain import ENV, ROOT, agrees, bash, run, types
 
 SKILL = "---\nname: hello\ndescription: Says hello. Use it to say hello.\n---\n\nSay hello.\n"
 NOTE = "I0003,2027-01-19,C0001,P0001,email,in,Marta wrote,ana"
@@ -357,7 +357,7 @@ class Yes(Two):
 
     def test_a_yes_of_another_session_is_no_yes(self):
         self.write(self.ana, "scripts/new.py", "print(1)\n")
-        said = subprocess.run(["bash", "scripts/save.sh", "x"], cwd=self.ana, env={**ENV, "CLAUDE_CODE_SESSION_ID": "s1"}, capture_output=True, text=True).stdout
+        said = subprocess.run([bash(), "scripts/save.sh", "x"], cwd=self.ana, env={**ENV, "CLAUDE_CODE_SESSION_ID": "s1"}, capture_output=True, text=True).stdout
         self.assertIn("ANOTHER SESSION", types(self.ana, re.search(r"share \d{4}", said)[0], "s2"))
         agrees(self.ana, said, "s1")
 

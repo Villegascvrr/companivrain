@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import common  # noqa: E402
 import import_chats  # noqa: E402
 
+NAMES = ("contraseña.md", "with space.md", "密码.md", "plain.md") + (() if os.name == "nt" else ('the "big" one.md',))  # Windows has no quotes in a name
 HEAD = "---\ntitle: N\nupdated: 2027-01-19\nsource: t\nstatus: live\n---\n"
 
 
@@ -66,14 +67,14 @@ class Edges(unittest.TestCase):
     # ---- names of files ----
 
     def test_a_key_is_found_whatever_the_name_of_the_file(self):
-        for name in ("contraseña.md", "with space.md", 'with "quotes".md', "密码.md"):
+        for name in NAMES:
             self.put("notes/" + name, HEAD + "ghp_" + "a1" * 20)
         out = self.validate()
-        for name in ("contraseña.md", "with space.md", 'with "quotes".md', "密码.md"):
+        for name in NAMES:
             self.assertIn("notes/%s contains something that looks like a key of GitHub" % name, out)
 
     def test_references_follow_in_documents_with_any_name(self):
-        names = ("visita señal.md", "con espacio.md", 'the "big" one.md', "plain.md")
+        names = NAMES
         self.add(self.ana, "crm/companies.csv", "C0003,Ana Grill,,restaurant,Spain,,,,,")
         self.add(self.ben, "crm/companies.csv", "C0003,Ben Grill,,restaurant,Spain,,,,,")
         for name in names:

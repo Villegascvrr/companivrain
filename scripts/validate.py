@@ -731,7 +731,7 @@ def left_aside():
         return
     for name, lines in (("brain-aside", list(ASIDE)), ("brain-aside.txt", [ASIDE[p] for p in ASIDE])):
         if ASIDE:
-            with open(os.path.join(where, name), "w", encoding="utf-8", errors="surrogateescape") as f:
+            with open(os.path.join(where, name), "w", encoding="utf-8", newline="\n", errors="surrogateescape") as f:
                 f.write("".join(l + "\n" for l in lines))
         elif os.path.exists(os.path.join(where, name)):
             os.remove(os.path.join(where, name))

@@ -69,6 +69,8 @@ class Letters(unittest.TestCase):
                 opens = isinstance(c.func, ast.Name) and c.func.id == "open" and "b" not in str(mode)
                 if opens or said.get("text") is True:
                     self.assertIn("encoding", said, "%s, line %d" % (os.path.relpath(path, ROOT), c.lineno))
+                if opens and any(m in str(mode) for m in "wax+"):  # or Windows ends each line with one letter more, and Git and bash read it as part of a name
+                    self.assertIn("newline", {k.arg for k in c.keywords}, "%s, line %d" % (os.path.relpath(path, ROOT), c.lineno))
 
     def test_a_document_with_the_line_ends_of_windows(self):
         with open(os.path.join(self.ana, "notes.tmp"), "wb") as f:

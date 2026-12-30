@@ -65,6 +65,7 @@ class Deny(unittest.TestCase):
         self.assertIn("python3 scripts/radar.py", {c.strip() for _, c in found})
         self.assertEqual([], [(path, c, caught(c, self.rules)) for path, c in found if caught(c, self.rules)])
         for path, c in found:  # nor by the hook, in what an agent reads. The scripts run git by themselves, and the hook does not see that
+            path = path.replace(os.sep, "/")
             if not path.startswith(("scripts", ".claude/hooks", ".github", "web")):
                 self.assertIsNone(reason(c), (path, c))
 

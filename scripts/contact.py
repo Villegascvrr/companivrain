@@ -47,6 +47,15 @@ GOALS = [
 
 # ---- reading a profile ----
 
+def by_columns():
+    """If this computer has the pdftotext of Poppler. The one that comes with Git in Windows has the same name and does not read a part of a page."""
+    program = shutil.which("pdftotext")
+    if not program:
+        return False
+    r = subprocess.run([program, "-h"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return "-W <int>" in r.stdout + r.stderr
+
+
 def text_of(path):
     if not path or path == "-":
         return sys.stdin.read()
@@ -55,8 +64,8 @@ def text_of(path):
     if not path.lower().endswith(".pdf"):
         with open(path, encoding="utf-8", errors="replace") as f:
             return f.read()
-    if not shutil.which("pdftotext"):
-        sys.exit("This computer has no pdftotext. Open the PDF, copy all of its text and give it like this: contact.py read < text.txt")
+    if not by_columns():
+        sys.exit("This computer has no pdftotext that reads a page by columns. Open the PDF, copy all of its text and give it like this: contact.py read < text.txt")
     def take(*area):
         r = subprocess.run(["pdftotext", "-enc", "UTF-8", *area, path, "-"], capture_output=True, text=True, encoding="utf-8", errors="replace")
         return r.stdout if r.returncode == 0 else sys.exit("The PDF cannot be read. %s" % r.stderr.strip()[:200])

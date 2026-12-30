@@ -35,7 +35,7 @@ def by_file(name, paths, make, *also):
         now[path] = had[path]
     if file and (new or len(now) != len(had)):
         try:  # whole or not at all: two messages at once do not leave half of one
-            with open("%s.%d" % (file, os.getpid()), "w", encoding="utf-8") as f:
+            with open("%s.%d" % (file, os.getpid()), "w", encoding="utf-8", newline="\n") as f:
                 f.write(json.dumps({"code": code, "files": now}, ensure_ascii=False))
             os.replace("%s.%d" % (file, os.getpid()), file)
         except OSError:
@@ -67,7 +67,7 @@ def looked_at(mark=None):
     file = folder() and os.path.join(folder(), "brain-checked")
     try:
         if mark is not None:
-            with open(file, "w", encoding="utf-8") as f:
+            with open(file, "w", encoding="utf-8", newline="\n") as f:
                 f.write(mark)
         with open(file, encoding="utf-8") as f:
             return f.read()

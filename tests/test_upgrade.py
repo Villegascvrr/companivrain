@@ -357,7 +357,7 @@ class Upgrade(unittest.TestCase):
         write(brain, "VERSION", "10.0.0\n")
         self.commit(brain)
         self.assertIn("newer than", self.up(brain, ROOT, code=1))
-        shutil.rmtree(os.path.join(brain, ".git"))
+        os.rename(os.path.join(brain, ".git"), os.path.join(self.tmp, "its git"))
         self.assertIn("never been saved", self.up(brain, ROOT, code=1))
 
     def test_what_the_paid_services_may_spend_gets_its_own_file(self):

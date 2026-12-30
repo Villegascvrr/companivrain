@@ -150,7 +150,7 @@ class Kept:
             row["origin"] = {"kind": "human"}
             for old in sorted(glob.glob(os.path.join(self.folder, "brain-heard-*")), key=os.path.getmtime)[:-2 * KEEP]:
                 os.remove(old)
-        with open(self.record, "a", encoding="utf-8") as f:
+        with open(self.record, "a", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     def load(self):
@@ -162,7 +162,7 @@ class Kept:
 
     def store(self, **what):
         if self.state:
-            with open("%s.%d" % (self.state, os.getpid()), "w", encoding="utf-8") as f:
+            with open("%s.%d" % (self.state, os.getpid()), "w", encoding="utf-8", newline="\n") as f:
                 json.dump({**self.load(), **what}, f, ensure_ascii=False)
             os.replace("%s.%d" % (self.state, os.getpid()), self.state)
 

@@ -67,7 +67,7 @@ def load():
 
 
 def store(v):
-    with open("%s.%d" % (place(), os.getpid()), "w", encoding="utf-8") as f:
+    with open("%s.%d" % (place(), os.getpid()), "w", encoding="utf-8", newline="\n") as f:
         json.dump(v, f, ensure_ascii=False)
     os.replace("%s.%d" % (place(), os.getpid()), place())
 
@@ -192,11 +192,11 @@ def hide(state):
     new = text.split(MARK)[0].rstrip("\n") + ("\n" if text.split(MARK)[0].strip() else "") + ("%s\n%s\n" % (MARK, own) if own else "")
     if new != text:
         os.makedirs(os.path.dirname(file), exist_ok=True)
-        with open(file, "w", encoding="utf-8", errors="surrogateescape") as f:
+        with open(file, "w", encoding="utf-8", newline="\n", errors="surrogateescape") as f:
             f.write(new)
     # An exception in a .gitignore is stronger than that list, so what git still sees is told to it by name in each command.
     done = set(run("check-ignore", "-z", "--stdin", stdin="\0".join(new_ones), check=False).split("\0")) if new_ones else set()
-    with open(os.path.join(kept.folder(), "brain-hidden"), "w", encoding="utf-8", errors="surrogateescape") as f:
+    with open(os.path.join(kept.folder(), "brain-hidden"), "w", encoding="utf-8", newline="\n", errors="surrogateescape") as f:
         f.write("".join(p + "\n" for p in new_ones if p not in done))
 
 
@@ -469,7 +469,7 @@ def put_in(new, how):
         file = os.path.join(ROOT, run("rev-parse", "--git-path", "MERGE_HEAD").strip())
         if not os.path.exists(file):
             return False
-        with open(file, "w", encoding="utf-8") as f:
+        with open(file, "w", encoding="utf-8", newline="\n") as f:
             f.write(new + "\n")
     write_index({p: there.get(p, NONE) for p in apart})
     for p in sorted(apart):

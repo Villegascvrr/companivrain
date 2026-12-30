@@ -54,7 +54,7 @@ def load():
 
 def store(v):
     if place():
-        with open("%s.%d" % (place(), os.getpid()), "w", encoding="utf-8") as f:
+        with open("%s.%d" % (place(), os.getpid()), "w", encoding="utf-8", newline="\n") as f:
             json.dump({"asked": v["asked"][-50:], "given": v["given"][-KEEP:]}, f, ensure_ascii=False)
         os.replace("%s.%d" % (place(), os.getpid()), place())
 

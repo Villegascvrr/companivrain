@@ -10,7 +10,7 @@ import time
 import unittest
 
 import test_brain
-from test_brain import ENV, ROOT, agrees, run
+from test_brain import ENV, ROOT, agrees, bash, run
 
 MAIL = "mcp__claude_ai_Gmail__send_message"
 
@@ -343,7 +343,7 @@ class PullRequests(Team):
         self.saves("How we save")
 
     def saves(self, message, code=0):
-        r = subprocess.run(["bash", "scripts/save.sh", message], cwd=self.ana, env={**ENV, "PATH": self.bin + os.pathsep + ENV["PATH"]}, capture_output=True, text=True)
+        r = subprocess.run([bash(), "scripts/save.sh", message], cwd=self.ana, env={**ENV, "PATH": self.bin + os.pathsep + ENV["PATH"]}, capture_output=True, text=True)
         self.assertEqual(code, r.returncode, r.stdout + r.stderr)
         return r.stdout + r.stderr
 
@@ -608,7 +608,7 @@ class Door(Team):
         with open(os.path.join(ROOT, ".claude/settings.json"), encoding="utf-8") as f:
             command = [g["hooks"][0]["command"] for g in json.load(f)["hooks"]["PreToolUse"] if g["matcher"] == "mcp__.*"][0]
         hook = os.path.join(self.ana, ".claude/hooks/mail_gate.py")
-        call = lambda tool: subprocess.run(["bash", "-c", command], input=json.dumps({"tool_name": tool, "tool_input": {}}), cwd=self.ana, env={**os.environ, "CLAUDE_PROJECT_DIR": self.ana}, capture_output=True, text=True, encoding="utf-8")
+        call = lambda tool: subprocess.run([bash(), "-c", command], input=json.dumps({"tool_name": tool, "tool_input": {}}), cwd=self.ana, env={**os.environ, "CLAUDE_PROJECT_DIR": self.ana}, capture_output=True, text=True, encoding="utf-8")
         reads = "mcp__Notion__search"
         self.assertEqual((0, "", ""), (call(reads).returncode, call(reads).stdout, call(reads).stderr))
         with open(hook, encoding="utf-8") as f:

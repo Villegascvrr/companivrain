@@ -49,7 +49,7 @@ def load(name):
 
 def store(name, value):
     try:
-        with open("%s.%d" % (place(name), os.getpid()), "w", encoding="utf-8") as f:
+        with open("%s.%d" % (place(name), os.getpid()), "w", encoding="utf-8", newline="\n") as f:
             json.dump(value, f)
         os.replace("%s.%d" % (place(name), os.getpid()), place(name))
     except OSError:

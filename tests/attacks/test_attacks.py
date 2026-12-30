@@ -611,6 +611,7 @@ class Attacks(Two):
         self.assertTrue(self.found("notes/a.zip", bytes(closed)))
 
     @attack("A program with the name of a note, or a link or a table that starts something when a colleague opens it", "engine.json and apart.py. It waits for a yes, and a document with the permission of a USB stick does not")
+    @unittest.skipIf(os.name == "nt", "a file of Windows has no permission to run")
     def test_57(self):
         for path in ("notes/a.csh", "notes/a.url", "files/2027-01/a.iqy", "files/2027-01/a.slk", "notes/a.terminal", "notes/Open me.app/Contents/MacOS/x", "a.code-workspace", ".clinerules", "notes/justfile", "Taskfile.yml", "mise.toml", ".yarnrc.yml", "notes/opencode.json"):
             self.assertTrue(engine.runs(path), path)

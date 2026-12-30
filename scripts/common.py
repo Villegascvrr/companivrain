@@ -160,7 +160,8 @@ FRESH = 0.1  # seconds. A file that was written just now could be written again 
 
 
 def stamp(path):
-    """The date and size of a file, or "" when they cannot be trusted yet. While it says the same, the file is the same."""
+    """The date and size of a file, or "" when they cannot be trusted yet. While it says the same, the file is the same.
+    In Windows a file does not say when it was changed if somebody puts its old date back, and only there that is not seen."""
     try:
         s = os.stat(os.path.join(ROOT, path))
     except OSError:
@@ -446,6 +447,8 @@ def settle():
         key, how = "merge.%s.driver" % name, "python3 scripts/merge_%s.py %%O %%A %%B %%P" % kind
         if c.get(key) != how:
             git("config", key, how)
+    if c.get("core.safecrlf") != "false":  # .gitattributes puts the line ends right, and Git warns of each file as if something were wrong
+        git("config", "core.safecrlf", "false")
     p, signed, now = speaker(c), c.get("brain.signed", "").strip(), c.get("user.email", "").strip().lower()
     if p and now not in addresses_of(p) and addresses_of(p):
         email = addresses_of(p)[0]
@@ -491,7 +494,8 @@ class Damaged(SystemExit, ValueError):
 
 
 def read(path):
-    """The text of a file, or "" if it is not there. Without the mark that Excel and Notepad put at the start, and a table always as we write them."""
+    """The text of a file, or "" if it is not there. Without the mark that Excel and Notepad put at the start, a table always as we write them, and the rest
+    with the line ends of Unix also when somebody wrote it in Windows."""
     try:
         with open(os.path.join(ROOT, path), encoding="utf-8", newline="") as f:
             text = f.read()
@@ -499,7 +503,7 @@ def read(path):
         return ""
     except UnicodeDecodeError:
         raise NotText("%s is not text in UTF-8, so it cannot be read. Open it and save it again as UTF-8" % path) from None
-    return as_table(text) if path.endswith(".csv") else text[1:] if text[:1] == BOM else text
+    return as_table(text) if path.endswith(".csv") else (text[1:] if text[:1] == BOM else text).replace("\r\n", "\n")
 
 
 def read_json(path, empty=None):

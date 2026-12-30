@@ -147,7 +147,7 @@ def make(target, scale):
 def transcript(folder, last):
     """What a long conversation leaves on the disk. The hook of the end reads it."""
     path, stamp = os.path.join(folder, "transcript.jsonl"), "2027-03-16T09:%02d:00.000Z"
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         for n in range(1500):
             f.write(json.dumps({"type": "assistant", "timestamp": stamp % (n % 60), "message": {"content": [{"type": "text", "text": "word " * 400}]}}) + "\n")
         f.write(json.dumps({"type": "user", "timestamp": "2027-03-16T10:00:00.000Z", "message": {"content": last}}) + "\n")
@@ -205,7 +205,7 @@ def measure(target, source, runs, keep):
 
 
 def add(brain, path, line):
-    with open(os.path.join(brain, path), "a", encoding="utf-8") as f:
+    with open(os.path.join(brain, path), "a", encoding="utf-8", newline="\n") as f:
         f.write(line)
 
 

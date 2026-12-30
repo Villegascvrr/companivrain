@@ -8,7 +8,7 @@ import sys
 import time
 import unittest
 
-from test_brain import ENV, ROOT, run
+from test_brain import ENV, ROOT, bash, run
 from test_team import Team
 
 TOOLS = ("codex", "cursor", "antigravity")
@@ -229,7 +229,7 @@ class Elsewhere(Team):
         with open(os.path.join(self.ana, ".claude/hooks/elsewhere.py"), "w", encoding="utf-8") as f:
             f.write("<<<<<<< ours\n")
         read = lambda p: json.load(open(os.path.join(self.ana, p), encoding="utf-8"))
-        shell = lambda line, where=".": subprocess.run(["bash", "-c", line], cwd=os.path.join(self.ana, where), input="{}", capture_output=True, text=True)
+        shell = lambda line, where=".": subprocess.run([bash(), "-c", line], cwd=os.path.join(self.ana, where), input="{}", capture_output=True, text=True)
         self.assertEqual(2, shell(read(".codex/hooks.json")["hooks"]["PreToolUse"][1]["hooks"][0]["command"]).returncode)
         self.assertEqual("deny", json.loads(shell(read(".agents/hooks.json")["brain"]["PreToolUse"][1]["hooks"][0]["command"], ".agents").stdout)["decision"])
         for h in (read(".cursor/hooks.json")["hooks"]["beforeMCPExecution"][0], read(".cursor/hooks.json")["hooks"]["preToolUse"][1]):

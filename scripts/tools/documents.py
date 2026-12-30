@@ -65,7 +65,7 @@ def convert(path):
             sys.exit("%s could not be converted: %s" % (os.path.basename(path), (r.stderr.decode("utf-8", "replace").strip().splitlines() or ["no reason given"])[-1]))
         text = r.stdout.decode("utf-8", "replace").strip()
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "w", encoding="utf-8") as f:
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write(outside.page(text, os.path.basename(path)))
     return out, text
 
@@ -87,7 +87,7 @@ def main():
     for path in a.files:
         where, text = convert(path)
         if a.out:
-            with open(engine.for_text(a.out), "w", encoding="utf-8") as f:
+            with open(engine.for_text(a.out), "w", encoding="utf-8", newline="\n") as f:
                 f.write(outside.page(text, os.path.basename(path)))
             where = a.out
         size = len(re.sub(r"\s", "", re.sub(r"<!--.*?-->", "", text)))

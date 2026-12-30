@@ -17,6 +17,7 @@ The first version with a number. A brain made before it upgrades to it too.
 - **More ways to send are asked about.** A message in a chat, an event with guests from outside, and any tool that looks like sending, whatever its name.
 - **A damaged Word or zip file does not stop a save any more.** It says that nobody could look inside for keys, and saves the rest.
 - **The yes of a person is typed by a person.** An approval counts for that exact text, and an agent cannot write it down for you by mistake.
+- **Windows works as the others.** A file that has to stay on your computer stays there, also with the line ends of Windows, and joining the work of two people no longer stops halfway.
 - **Codex, Cursor and Antigravity.** The rules, the skills and the hooks are there for them too, and an email leaves when you type a yes to that exact text.
 - **The conversations of the website play by themselves**, and the app has a way back to it at the top of the menu.
 - **The front page shows it working**: the same question with memory and without it, a call that changes the page of a customer and the pipeline, and the rules with what went wrong before each one.

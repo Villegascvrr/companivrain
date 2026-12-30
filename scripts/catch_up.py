@@ -226,7 +226,7 @@ def text(who, since="", about=(), remember=False, skip=()):
     base = head if not since and load().get(who["id"]) == head else start_of(who, since)
     found = parts(who, base, about, skip) if base and base != head else []
     if remember and head:
-        with open(place(), "w", encoding="utf-8") as f:
+        with open(place(), "w", encoding="utf-8", newline="\n") as f:
             json.dump({**load(), who["id"]: head}, f)
     if not found:
         return ""

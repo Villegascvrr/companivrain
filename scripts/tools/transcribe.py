@@ -129,7 +129,7 @@ def main():
     if not said["words"]:
         sys.exit("Nobody was heard in it. Listen to it before you try again.")
     out = os.path.splitext(path)[0] + ".transcript.json"
-    with open(out, "w", encoding="utf-8") as f:
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
         json.dump(said, f, ensure_ascii=False)
     turns = recordings.turns_of(said["words"])
     n = len({t["voice"] for t in turns})

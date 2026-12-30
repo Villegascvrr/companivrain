@@ -60,6 +60,7 @@ class Kept(Two):
             self.assertIn(yes, said, prompt)
             self.assertNotIn(no, said, prompt)
 
+    @unittest.skipIf(os.name == "nt", "Windows does not say that a file changed when its old date is put back")
     def test_a_change_is_seen_at_once(self):
         time.sleep(0.15)
         self.assertNotIn("Zephyr", self.ask("Zephyr called"))
@@ -278,6 +279,7 @@ class Again(Two):
         run(self.ana, "git", "update-ref", "refs/remotes/origin/main", "HEAD")
         self.assertFalse(self.skips())
 
+    @unittest.skipIf(os.name == "nt", "Windows does not say that a file changed when its old date is put back")
     def test_the_same_size_and_date_is_not_the_same_file(self):
         self.looked()
         path = os.path.join(self.ana, "crm/interactions.csv")

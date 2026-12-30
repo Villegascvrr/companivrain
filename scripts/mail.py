@@ -200,7 +200,7 @@ def remember(call):
         said = [a for k, v in inside(answer) if re.match(r"to(_?recipients|_?addresses)?$", k, re.I) for a in addresses(v)]
         says["to"] = list(dict.fromkeys(said))
     if ids:
-        with open(memory(), "w", encoding="utf-8") as f:
+        with open(memory(), "w", encoding="utf-8", newline="\n") as f:
             json.dump(dict([*((k, v) for k, v in known.items() if k not in ids), *((i, says) for i in ids)][-100:]), f, ensure_ascii=False)
 
 

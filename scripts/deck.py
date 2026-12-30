@@ -239,7 +239,7 @@ def main():
     os.makedirs(os.path.dirname(out), exist_ok=True)
     if light(colour(meta)):
         sys.exit("%s is too light for white letters. Write a darker one in the header, colour: #123456" % colour(meta))
-    with open(out, "w", encoding="utf-8") as f:
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write(build(meta, slides, os.path.dirname(a.page)))
     print("Written in %s. Look at every slide before you give it to anybody." % out)
 

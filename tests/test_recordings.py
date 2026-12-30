@@ -19,7 +19,7 @@ SPANISH = HEAD % ("Transcript, Northwind", "archived", "company: C0001\nlanguage
 class Recordings(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, self.dir)
+        self.addCleanup(shutil.rmtree, self.dir, True)
         engine(self.dir)
         run(self.dir, "git", "init", "-q", "-b", "main")
         self.write(CALL, SPANISH)

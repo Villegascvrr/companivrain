@@ -85,7 +85,7 @@ def in_background(*args):
     command = [sys.executable, *args]
     if shutil.which("nice"):
         command = ["nice", "-n", "15", *command]
-    with open(cache("background.log"), "a", encoding="utf-8") as log:
+    with open(cache("background.log"), "a", encoding="utf-8", newline="\n") as log:
         subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
 
 
@@ -99,7 +99,7 @@ def load(path, empty):
 
 def store(path, value):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path + ".new", "w", encoding="utf-8") as f:
+    with open(path + ".new", "w", encoding="utf-8", newline="\n") as f:
         json.dump(value, f, ensure_ascii=False)
     os.replace(path + ".new", path)
 

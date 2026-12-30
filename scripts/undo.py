@@ -40,7 +40,7 @@ def journal():
 
 def keep(entries):
     try:
-        with open(os.path.join(kept.folder(), "brain-undo.json"), "w", encoding="utf-8") as f:
+        with open(os.path.join(kept.folder(), "brain-undo.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(entries[-KEEP:], f, ensure_ascii=False)
     except (OSError, TypeError):
         pass

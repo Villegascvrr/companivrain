@@ -231,7 +231,8 @@ class Brain(unittest.TestCase):
     def test_save_in_a_folder_that_is_not_a_repository(self):
         new = os.path.join(self.tmp, "a folder")
         engine(new)
-        self.assertIn('cd "%s" && git init -b main' % os.path.realpath(new), self.save(new, code=1))
+        said = self.save(new, code=1)
+        self.assertRegex(said, r'cd "[^"\n]*/a folder" && git init -b main')  # bash writes C:\\ as /c/
         run(self.tmp, "git", "init", "-q")  # and neither when it is inside another one
         self.assertIn("not a git repository yet", self.save(new, code=1))
         run(new, "git", "init", "-q", "-b", "main")
@@ -352,7 +353,7 @@ class Brain(unittest.TestCase):
 
     def test_one_row_changes_and_the_rest_keeps_its_bytes(self):
         self.crm("sent", "I0002")
-        diff = run(self.ana, "git", "diff", "--numstat").split()
+        diff = run(self.ana, "git", "-c", "core.safecrlf=false", "diff", "--numstat").split()
         self.assertEqual(["1", "1", "crm/interactions.csv"], diff)
         self.assertIn("I0002,2027-01-20,C0002,P0002,email,out", self.text(self.ana, "crm/interactions.csv"))
 

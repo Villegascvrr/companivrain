@@ -7,7 +7,7 @@ import unittest
 
 from test_brain import engine, run
 
-from contact import profile
+from contact import by_columns, profile
 
 # A profile as LinkedIn writes it in a PDF: a narrow column on the left and the rest on the right.
 LEFT = """Contact
@@ -115,7 +115,7 @@ class Contact(unittest.TestCase):
 
     def source(self):
         """The PDF where it can be read, and its text where there is no program for it."""
-        return ([self.file], "") if shutil.which("pdftotext") else ([], LEFT + "\n\n" + RIGHT)
+        return ([self.file], "") if by_columns() else ([], LEFT + "\n\n" + RIGHT)
 
     def test_it_says_what_helps_and_what_stays_out(self):
         args, text = self.source()

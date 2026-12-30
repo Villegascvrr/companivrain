@@ -191,7 +191,7 @@ def host_of(url):
 def note(url, kind, why):
     """The gate in front of a paid tool reads this file. Only a failure of the tool opens it, never a no of the site."""
     os.makedirs(cache(), exist_ok=True)
-    with open(cache("reads.jsonl"), "a", encoding="utf-8") as f:
+    with open(cache("reads.jsonl"), "a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps({"date": datetime.date.today().isoformat(), "site": host_of(url), "url": url, "result": kind, "why": why}, ensure_ascii=False) + "\n")
 
 

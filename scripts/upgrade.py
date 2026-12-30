@@ -470,13 +470,13 @@ def unhide(brain):
     subprocess.run(["git", "update-index", "-z", "--no-skip-worktree", "--stdin"], cwd=brain, input="\0".join(p for p, sha in waits.items() if sha).encode("utf-8", "surrogateescape"))
     with open(os.path.join(folder, "brain-apart.json"), encoding="utf-8") as f:
         state = json.load(f)
-    with open(os.path.join(folder, "brain-apart.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(folder, "brain-apart.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({**state, "mine": {}}, f, ensure_ascii=False)
     hidden = os.path.join(folder, "info", "exclude")
     if os.path.isfile(hidden):
         with open(hidden, encoding="utf-8", errors="surrogateescape") as f:
             text = f.read()
-        with open(hidden, "w", encoding="utf-8", errors="surrogateescape") as f:
+        with open(hidden, "w", encoding="utf-8", newline="\n", errors="surrogateescape") as f:
             f.write(text.split("# compani vrain: these wait for a yes")[0])
     return len(waits)
 

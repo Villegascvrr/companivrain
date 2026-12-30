@@ -73,7 +73,7 @@ def page(a):
         title, text = markdown(html, url)
     out = outside.page("# %s\n\nRead on %s from %s\n\n%s" % (title or url, common.today(), url, text), url)
     if a.out:
-        with open(engine.for_text(a.out), "w", encoding="utf-8") as f:
+        with open(engine.for_text(a.out), "w", encoding="utf-8", newline="\n") as f:
             f.write(out)
         print("%s\n  %s characters, about %s tokens" % (a.out, format(len(out), ","), format(len(out) // 4, ",")))
     else:

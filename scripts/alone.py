@@ -22,7 +22,7 @@ def hold(wait=WAIT):
     if HELD or os.environ.get("BRAIN_ALONE"):  # we have it, or whoever started us does
         return True
     try:
-        file = open(os.path.join(kept.folder(), "brain-save.lock"), "w", encoding="utf-8")
+        file = open(os.path.join(kept.folder(), "brain-save.lock"), "w", encoding="utf-8", newline="\n")
     except (OSError, TypeError):
         return True
     try:

@@ -82,7 +82,7 @@ def door():
 def serve():
     """Turn a text into numbers for whoever asks on this machine, and stop when nobody has asked for a while. It keeps no text."""
     import fcntl
-    with open(door() + ".lock", "w", encoding="utf-8") as lock:
+    with open(door() + ".lock", "w", encoding="utf-8", newline="\n") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:

@@ -64,7 +64,7 @@ def build(tool):
     if why:
         shutil.rmtree(folder, ignore_errors=True)
         return why
-    with open(cache(tool, "ready"), "w", encoding="utf-8") as f:
+    with open(cache(tool, "ready"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(packages))
     return None
 
@@ -73,7 +73,7 @@ def install(tool):
     if ready(tool):
         return True
     os.makedirs(cache(), exist_ok=True)
-    with open(cache(tool + ".lock"), "w", encoding="utf-8") as lock:
+    with open(cache(tool + ".lock"), "w", encoding="utf-8", newline="\n") as lock:
         try:
             import fcntl
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
